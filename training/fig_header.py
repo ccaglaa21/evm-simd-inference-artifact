@@ -11,7 +11,7 @@ HDR_F, HDR_E = "#D6E4F0", "#365C82"      # header cells
 DAT_F, DAT_E = "#F5ECD6", "#8C6E28"      # data lanes
 ACC = "#C85028"                          # accent (swap arrows, halt)
 GREY = "#555555"
-plt.rcParams.update({"font.size": 7, "font.family": "sans-serif"})
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 7, "font.family": "sans-serif"})
 
 def cell(ax, x, y, w, h, text, fc, ec, fs=7, weight="normal"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="square,pad=0", fc=fc, ec=ec, lw=0.7))

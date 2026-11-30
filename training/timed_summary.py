@@ -5,6 +5,7 @@
 # Gas is read from run 1 of the first build after a test that all twelve files carry the same gas table.
 # A time is the median of the three runs of the build (the COMPUTE time of the program: analysis and the
 # copy-and-return program are already subtracted by the program). Ratios are formed from these medians.
+# The last block divides every time ratio by the gas ratio of the same row and path, per build.
 # Every number is read from the output files; nothing is typed in.
 # Usage (from the repository root): python3 training/timed_summary.py
 import statistics
@@ -25,7 +26,7 @@ def tab(path, head):
 
 
 def main():
-    out = []; w = out.append
+    out = []; w = out.append; quot = {label: [] for _, _, label in BUILDS}
     w("SUMMARY OF THE TIMED EXPERIMENTS ON FOUR BUILDS (times: medians of three runs, ms of computation)")
     for title, mid, ghead, nk, paths, _ in PROG:
         f = lambda p, b, r: f"{D}/{p}_run{r}_{mid}{b}.txt"
@@ -48,8 +49,14 @@ def main():
                 runs = {q: [float(t[i][q]) for t in T] for q in paths}; m = {q: statistics.median(runs[q]) for q in paths}
                 sp = max((max(v) - min(v)) / statistics.median(v) for v in runs.values() if statistics.median(v) > 0)
                 for q in others: tr[q].append(m["S"] / m[q] if m[q] > 0 else float("nan"))
+                for q in others: quot[label].append(((m["S"] / m[q]) / (int(G[i]["compute S"]) / int(G[i]["compute " + q])), title.split(" (")[0], "S/" + q, " ".join(row[k] for k in keys)))
                 w(" | ".join("%13s" % row[k] for k in keys) + " | " + " | ".join("%10.4f" % m[q] for q in paths) + " | " + " | ".join("%6.2f" % (m["S"] / m[q] if m[q] > 0 else float("nan")) for q in others) + " | %5.1f%%" % (100 * sp))
             w("Range of the time ratio, %s: " % label + ", ".join("S/%s %.2f to %.2f" % (q, min(tr[q]), max(tr[q])) for q in others))
+    w(""); w("=" * 20 + " TIME RATIO DIVIDED BY GAS RATIO (above 1: the time gain is larger than the gas gain) " + "=" * 20)
+    for _, _, label in BUILDS:
+        v = sorted(quot[label]); lo = v[0]; below = [x for x in v if x[0] < 1.0]
+        w("%16s | comparisons %d | below 1: %d | smallest %.2f (%s, %s, %s) | median %.2f | largest %.2f"
+          % (label, len(v), len(below), lo[0], lo[1], lo[2], lo[3], statistics.median(x[0] for x in v), v[-1][0]))
     w(""); w("spread = largest (max - min) / median of the three runs among the paths of the row")
     w("*** SUMMARY COMPLETE ***")
     text = "\n".join(out) + "\n"; open("outputs/timed_summary.txt", "w").write(text); print(text, end="")

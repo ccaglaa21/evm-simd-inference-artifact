@@ -202,5 +202,11 @@ Time of the computation, AArch64 scalar
          2048 |     0.4816 |     0.7282 |     0.2678 |     0.2816 |     0.1900 |   0.66 |   1.80 |   1.71 |   2.53 |   1.0%
 Range of the time ratio, AArch64 scalar: S/B 0.65 to 0.81, S/N 1.04 to 1.80, S/N16 0.98 to 1.71, S/M 2.42 to 2.53
 
+==================== TIME RATIO DIVIDED BY GAS RATIO (above 1: the time gain is larger than the gas gain) ====================
+     x86-64 AVX2 | comparisons 128 | below 1: 0 | smallest 1.38 (GRAM MATRIX, S/K, random 16 32) | median 2.37 | largest 5.59
+   x86-64 scalar | comparisons 128 | below 1: 6 | smallest 0.84 (DENSE LAYER, S/M, 16) | median 1.14 | largest 3.34
+    AArch64 NEON | comparisons 128 | below 1: 0 | smallest 1.39 (GRAM MATRIX, S/MK, random 128 8) | median 3.12 | largest 5.30
+  AArch64 scalar | comparisons 128 | below 1: 6 | smallest 0.83 (DENSE LAYER, S/M, 16) | median 1.08 | largest 3.30
+
 spread = largest (max - min) / median of the three runs among the paths of the row
 *** SUMMARY COMPLETE ***

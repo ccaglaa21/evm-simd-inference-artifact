@@ -27,7 +27,7 @@ for n in order: print("%-10s covering gas %s price %d" % (n, need[n], price[n]))
 # column in the file (0 x86 avx2, 1 x86 scalar, 2 arm64 neon, 3 arm64 scalar), label, colour
 series = [(0, "x86-64, AVX2", "#1F4E8C", None), (1, "x86-64, scalar fallback", "#1F4E8C", "////"),
           (2, "AArch64, NEON", "#A3202F", None), (3, "AArch64, scalar fallback", "#A3202F", "////")]
-plt.rcParams.update({"font.size": 8, "font.family": "sans-serif", "axes.linewidth": 0.5, "hatch.linewidth": 0.5})
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "font.family": "sans-serif", "axes.linewidth": 0.5, "hatch.linewidth": 0.5})
 fig, ax = plt.subplots(figsize=(7.0, 2.9)); x = np.arange(len(order)); w = 0.19
 for k, (col, label, color, hatch) in enumerate(series):
     ax.bar(x + (k - 1.5) * w, [need[n][col] for n in order], w, label=label, color=color if hatch is None else "white",

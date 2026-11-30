@@ -14,7 +14,7 @@ BLUE, LIGHT = "#0072B2", "#CFE5F2"
 panels = [("(a) group level", "XMACC, XMACC_S", r"$R \cdot \lceil n/8 \rceil$ dispatches", "group"),
           ("(b) row level", "XMACC_N, XMACC_N16, XMACC_V", r"$R$ dispatches", "row"),
           ("(c) matrix level", "XMATMUL", "1 dispatch", "matrix")]
-plt.rcParams.update({"font.size": 8, "font.family": "sans-serif"})
+plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "font.family": "sans-serif"})
 fig, axes = plt.subplots(1, 3, figsize=(7.0, 1.75))
 for ax, (title, names, count, level) in zip(axes, panels):
     for r in range(R):
@@ -31,9 +31,9 @@ for ax, (title, names, count, level) in zip(axes, panels):
     ax.set_xlim(-0.3, GROUPS + 0.3); ax.set_ylim(-1.75, R + 0.75); ax.axis("off")
     ax.text(GROUPS / 2, R + 0.3, title, ha="center", va="bottom", fontsize=8, fontweight="bold")
     ax.text(GROUPS / 2, -0.45, names, ha="center", va="top", fontsize=7, family="monospace")
-    ax.text(GROUPS / 2, -1.15, count, ha="center", va="top", fontsize=7.5)
+    ax.text(GROUPS / 2, -1.2, count, ha="center", va="top", fontsize=7.5)
 axes[0].annotate("", xy=(1, R - 0.1), xytext=(0, R - 0.1), arrowprops=dict(arrowstyle="<->", linewidth=0.5, shrinkA=0, shrinkB=0))
-axes[0].text(0.5, R + 0.02, "8 elements", ha="center", va="bottom", fontsize=6)
-axes[0].text(-0.2, (R - 0.2) / 2, "R rows", ha="right", va="center", fontsize=6.5, rotation=90)
+axes[0].text(0.5, R + 0.02, "8 elements", ha="center", va="bottom", fontsize=7)
+axes[0].text(-0.2, (R - 0.2) / 2, "R rows", ha="right", va="center", fontsize=7, rotation=90)
 fig.tight_layout(pad=0.2, w_pad=1.0); fig.savefig("outputs/fig_levels.pdf"); fig.savefig("/tmp/fig_levels.png", dpi=150)
 print("wrote outputs/fig_levels.pdf")
