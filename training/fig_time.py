@@ -24,8 +24,8 @@ for i, x in enumerate(L):
     if x.startswith("=" * 20 + " TIME RATIO"): sec = None
     if sec and x.startswith("Compute gas"): assert x.endswith("yes"); data[sec]["gas"] = rows_after(i + 1)
     if sec and x.startswith("Time of the computation, "): data[sec][x.split(", ")[1]] = rows_after(i + 1)
-builds = [("x86-64 AVX2", "x86-64, AVX2", "#1F4E8C", "-", "o", None), ("x86-64 scalar", "x86-64, scalar fallback", "#1F4E8C", (0, (4, 2)), "o", "white"),
-          ("AArch64 NEON", "AArch64, NEON", "#A3202F", "-", "s", None), ("AArch64 scalar", "AArch64, scalar fallback", "#A3202F", (0, (4, 2)), "s", "white")]
+builds = [("x86-64 AVX2", "x86-64, AVX2", "#0072B2", "-", "o", None), ("x86-64 scalar", "x86-64, scalar fallback", "#0072B2", (0, (4, 2)), "o", "white"),
+          ("AArch64 NEON", "AArch64, NEON", "#E69F00", "-", "s", None), ("AArch64 scalar", "AArch64, scalar fallback", "#E69F00", (0, (4, 2)), "s", "white")]
 panels = [("dense", "S/M", lambda r: True, "I", "row length $I$ (128 neurons)", "(a) dense layer, Path S / Path M"),
           ("gram", "S/MV", lambda r: r["data"] == "random" and r["R"] == "128", "C", "feature count $C$ ($R = 128$ samples)", "(b) Gram matrix, Path S / Path MV")]
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "font.family": "sans-serif", "axes.linewidth": 0.5})

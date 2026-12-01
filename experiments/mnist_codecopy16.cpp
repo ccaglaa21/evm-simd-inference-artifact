@@ -304,9 +304,9 @@ int main(int argc, char** argv) {
     printf("  single image, cold: total %lld = weight read %lld (%d cold account accesses x 2,600 + %lld copied words x 3) + memory %lld (MSIZE %lld) + the rest %lld\n", GD_c[0], readCold, NDATA, copyWords, mem1, MSD[0], rest);
     printf("  single image, warm: total %lld (weight read %lld)\n", GD_w[0], readWarm);
     printf("  weight-read share of the cold total: %.2f%%\n", 100.0 * readCold / GD_c[0]);
-    printf("  MNIST anchors (mnist_codecopy, 8 lanes per word, XMACC_N): cold 736,301 | warm 668,164 | weight read 90,923 | memory 424,524 | marginal 220,548 | 19 data contracts\n");
+    printf("  MNIST anchors (mnist_codecopy, 8 lanes per word, XMACC_N): cold 736,301 | warm 688,801 | weight read 90,923 | memory 424,524 | marginal 220,548 | 19 data contracts\n");
     printf("  MNIST anchors (mnist_rowmacc, SLOAD weights): cold 32,206,012 | marginal 220,548\n");
-    printf("  cold single-image ratios: 8-lane code-as-storage / 16-lane = %.2fx | SLOAD / 16-lane = %.2fx | marginal 8-lane / 16-lane = %.2fx\n", 715664.0 / GD_c[0], 32206012.0 / GD_c[0], 220548.0 / m01);
+    printf("  cold single-image ratios: 8-lane code-as-storage / 16-lane = %.2fx | SLOAD / 16-lane = %.2fx | marginal 8-lane / 16-lane = %.2fx\n", 736301.0 / GD_c[0], 32206012.0 / GD_c[0], 220548.0 / m01);
     printf("  EIP-7825 cap %lld: single image %s (%.1f%% of the cap) | batch of 16 cold %lld %s\n", CAP, GD_c[0] < CAP ? "FITS in one transaction" : "does NOT fit", 100.0 * GD_c[0] / CAP, GD_c[4], GD_c[4] < CAP ? "fits" : "does not fit");
     printf("  marginal per image %lld | code %zu B | memory map compact (data at %d..%d, scratch to %d)\n", m01, codeD.size(), W1M, DATA_END, PREDS);
     // deployment, from the gas schedule (not measured): code deposit 200 gas per byte + 32,000 per creation

@@ -250,7 +250,7 @@ int main() {
     long long rest = Gc[0] - readCold - mem1;
     const long long CAP = 16777216;
     // anchors measured by mnist_codecopy and mnist_codecopy16 (Path N, weights as code) and by mnist_rowmacc (Path N, weights in storage)
-    const double N8 = 715664.0, N16 = 368032.0, NSTORE = 32206012.0;
+    const double N8 = 736301.0, N16 = 390285.0, NSTORE = 32206012.0;
     printf("\n================ PATH S WITH THE WEIGHTS AS CONTRACT CODE (EXTCODECOPY loader, S2 body) ================\n");
     printf("  single image, cold: total %lld = weight read %lld (%d cold account accesses x 2,600 + %lld copied words x 3) + memory %lld (MSIZE %lld) + the rest %lld\n", Gc[0], readCold, NDATA, copyWords, mem1, MS[0], rest);
     printf("  single image, warm: %lld | batch of 16, cold: %lld | marginal per image %lld | code %zu B\n", Gw[0], Gc[4], m01, codeS.size());

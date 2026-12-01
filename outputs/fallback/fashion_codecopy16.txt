@@ -17,9 +17,9 @@ Bytecode: inference contract 1188 B | 10 data contracts of at most 24576 bytes (
   single image, cold: total 390326 = weight read 47051 (10 cold account accesses x 2,600 + 7017 copied words x 3) + memory 120095 (MSIZE 227552) + the rest 223180
   single image, warm: total 365326 (weight read 22051)
   weight-read share of the cold total: 12.05%
-  MNIST anchors (mnist_codecopy, 8 lanes per word, XMACC_N): cold 736,301 | warm 668,164 | weight read 90,923 | memory 424,524 | marginal 220,548 | 19 data contracts
+  MNIST anchors (mnist_codecopy, 8 lanes per word, XMACC_N): cold 736,301 | warm 688,801 | weight read 90,923 | memory 424,524 | marginal 220,548 | 19 data contracts
   MNIST anchors (mnist_rowmacc, SLOAD weights): cold 32,206,012 | marginal 220,548
-  cold single-image ratios: 8-lane code-as-storage / 16-lane = 1.83x | SLOAD / 16-lane = 82.51x | marginal 8-lane / 16-lane = 0.99x
+  cold single-image ratios: 8-lane code-as-storage / 16-lane = 1.89x | SLOAD / 16-lane = 82.51x | marginal 8-lane / 16-lane = 0.99x
   EIP-7825 cap 16777216: single image FITS in one transaction (2.3% of the cap) | batch of 16 cold 3735518 fits
   marginal per image 222982 | code 1188 B | memory map compact (data at 1568..226080, scratch to 227520)
   deployment (gas schedule, not measured): 10 data contracts, 224522 bytes x 200 + 10 x 32,000 = 45224400 | SLOAD layout of the same words: 7016 x 22,100 = 155053600

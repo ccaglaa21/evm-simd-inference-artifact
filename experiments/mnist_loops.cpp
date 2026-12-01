@@ -323,7 +323,7 @@ int main() {
     printf("\n================ LOOP PER NEURON, UNROLLED INNER BODY ================\n");
     printf("  marginal cost per image: B2 (fixed-width XMACC) %lld | S2 (packed scalar) %lld\n", mB, mS);
     printf("  anchors (marginal, per-group loops): Path B 2,158,766 | byte-extraction scalar 20,038,957 | row-level Path N 220,548\n");
-    printf("  anchors (unrolled, single image, incl. loader): Path B 612,633 | Path S 438,926 | Path N 284,875\n");
+    printf("  anchors (unrolled, single image, incl. loader): Path B 612,633 | Path S 438,926 | Path N 305,395\n");
     printf("  RATIOS: S2/B2 = %.2fx | B2/N = %.2fx | S2/N = %.2fx | per-group B / B2 = %.2fx | byte-extraction scalar / S2 = %.2fx\n",
            (double)mS / mB, (double)mB / 220548.0, (double)mS / 220548.0, 2158766.0 / mB, 20038957.0 / mS);
     printf("  single image: B2 cold %lld, warm %lld | S2 cold %lld, warm %lld | code B2 %zu B, S2 %zu B\n", coldB1, warmB1, coldS1, warmS1, codeB.size(), codeS.size());
