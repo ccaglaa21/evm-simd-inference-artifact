@@ -208,5 +208,15 @@ Range of the time ratio, AArch64 scalar: S/B 0.65 to 0.81, S/N 1.04 to 1.80, S/N
     AArch64 NEON | comparisons 128 | below 1: 0 | smallest 1.39 (GRAM MATRIX, S/MK, random 128 8) | median 3.12 | largest 5.30
   AArch64 scalar | comparisons 128 | below 1: 6 | smallest 0.83 (DENSE LAYER, S/M, 16) | median 1.08 | largest 3.30
 
+==================== SPREAD OF THE THREE RUNS (per row: largest (max - min) / median among the paths of the row) ====================
+     x86-64 AVX2 | rows 32 | median 2.9% | largest 7.3% (GRAM MATRIX, random 128 192) | second largest 7.3% | rows above 10%: 0
+   x86-64 scalar | rows 32 | median 2.4% | largest 277.7% (GRAM MATRIX, random 32 32) | second largest 6.1% | rows above 10%: 1
+    AArch64 NEON | rows 32 | median 1.1% | largest 5.3% (DENSE LAYER, 2048) | second largest 4.4% | rows above 10%: 0
+  AArch64 scalar | rows 32 | median 1.5% | largest 5.1% (GRAM MATRIX, random 64 32) | second largest 5.0% | rows above 10%: 0
+     x86-64 AVX2 | row with the largest spread (GRAM MATRIX, random 128 192): the two closest runs of a path differ by at most 1.3% of the median
+   x86-64 scalar | row with the largest spread (GRAM MATRIX, random 32 32): the two closest runs of a path differ by at most 0.3% of the median
+    AArch64 NEON | row with the largest spread (DENSE LAYER, 2048): the two closest runs of a path differ by at most 0.5% of the median
+  AArch64 scalar | row with the largest spread (GRAM MATRIX, random 64 32): the two closest runs of a path differ by at most 0.1% of the median
+
 spread = largest (max - min) / median of the three runs among the paths of the row
 *** SUMMARY COMPLETE ***

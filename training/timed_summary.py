@@ -26,7 +26,7 @@ def tab(path, head):
 
 
 def main():
-    out = []; w = out.append; quot = {label: [] for _, _, label in BUILDS}
+    out = []; w = out.append; quot = {label: [] for _, _, label in BUILDS}; spr = {label: [] for _, _, label in BUILDS}
     w("SUMMARY OF THE TIMED EXPERIMENTS ON FOUR BUILDS (times: medians of three runs, ms of computation)")
     for title, mid, ghead, nk, paths, _ in PROG:
         f = lambda p, b, r: f"{D}/{p}_run{r}_{mid}{b}.txt"
@@ -48,6 +48,8 @@ def main():
             for i, row in enumerate(T[0]):
                 runs = {q: [float(t[i][q]) for t in T] for q in paths}; m = {q: statistics.median(runs[q]) for q in paths}
                 sp = max((max(v) - min(v)) / statistics.median(v) for v in runs.values() if statistics.median(v) > 0)
+                cl = max(min(sorted(v)[1] - sorted(v)[0], sorted(v)[2] - sorted(v)[1]) / statistics.median(v) for v in runs.values() if statistics.median(v) > 0)
+                spr[label].append((100 * sp, title.split(" (")[0], " ".join(row[k] for k in keys), 100 * cl))
                 for q in others: tr[q].append(m["S"] / m[q] if m[q] > 0 else float("nan"))
                 for q in others: quot[label].append(((m["S"] / m[q]) / (int(G[i]["compute S"]) / int(G[i]["compute " + q])), title.split(" (")[0], "S/" + q, " ".join(row[k] for k in keys)))
                 w(" | ".join("%13s" % row[k] for k in keys) + " | " + " | ".join("%10.4f" % m[q] for q in paths) + " | " + " | ".join("%6.2f" % (m["S"] / m[q] if m[q] > 0 else float("nan")) for q in others) + " | %5.1f%%" % (100 * sp))
@@ -57,6 +59,15 @@ def main():
         v = sorted(quot[label]); lo = v[0]; below = [x for x in v if x[0] < 1.0]
         w("%16s | comparisons %d | below 1: %d | smallest %.2f (%s, %s, %s) | median %.2f | largest %.2f"
           % (label, len(v), len(below), lo[0], lo[1], lo[2], lo[3], statistics.median(x[0] for x in v), v[-1][0]))
+    w(""); w("=" * 20 + " SPREAD OF THE THREE RUNS (per row: largest (max - min) / median among the paths of the row) " + "=" * 20)
+    for _, _, label in BUILDS:
+        v = sorted(spr[label]); hi = v[-1]
+        w("%16s | rows %d | median %.1f%% | largest %.1f%% (%s, %s) | second largest %.1f%% | rows above 10%%: %d"
+          % (label, len(v), statistics.median(x[0] for x in v), hi[0], hi[1], hi[2], v[-2][0], sum(1 for x in v if x[0] > 10.0)))
+    for _, _, label in BUILDS:
+        hi = sorted(spr[label])[-1]
+        w("%16s | row with the largest spread (%s, %s): the two closest runs of a path differ by at most %.1f%% of the median"
+          % (label, hi[1], hi[2], hi[3]))
     w(""); w("spread = largest (max - min) / median of the three runs among the paths of the row")
     w("*** SUMMARY COMPLETE ***")
     text = "\n".join(out) + "\n"; open("outputs/timed_summary.txt", "w").write(text); print(text, end="")

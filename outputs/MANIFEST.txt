@@ -1,25 +1,25 @@
 artifact run_all.sh
-date (UTC): 2026-12-01T07:10:41Z
+date (UTC): 2026-12-02T18:29:17Z
 evmone commit: 4938c0a379da908ff07658a4b970d15fd0a3abb5
 evmc commit:   496ce0f81058378b72d0b592d1c49b935bce3302
 compiler:      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 cpu:           11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
 avx2:          avx2
 
-atv_closed_form              rc=0  time=10s
-atv_cost_split               rc=0  time=23s
-atv_three_paths              rc=0  time=11s
-atv_price_sweep              rc=0  time=23s
-atv_int8                     rc=0  time=7s
+atv_closed_form              rc=0  time=8s
+atv_cost_split               rc=0  time=21s
+atv_three_paths              rc=0  time=9s
+atv_price_sweep              rc=0  time=21s
+atv_int8                     rc=0  time=5s
 atv_solidity_scope           rc=0  time=0s
-gram_select                  rc=0  time=4s
+gram_select                  rc=0  time=3s
 mnist_sload                  rc=0  time=0s
 mnist_layers                 rc=0  time=1s
-mnist_e2e_cb                 rc=0  time=1s
+mnist_e2e_cb                 rc=0  time=0s
 mnist_loader_loop            rc=0  time=0s
 mnist_unrolled_simd          rc=0  time=0s
-mnist_batch_marginal         rc=0  time=2s
-mnist_deploy_cb              rc=0  time=1s
+mnist_batch_marginal         rc=0  time=1s
+mnist_deploy_cb              rc=0  time=2s
 mnist_swar_baseline          rc=0  time=0s
 mnist_rowmacc                rc=0  time=0s
 mnist_codecopy               rc=0  time=0s
@@ -28,7 +28,7 @@ mnist_loops                  rc=0  time=0s
 mnist_swar_codecopy          rc=0  time=0s
 test_fullnet_500_acc         rc=0  time=1s
 fashion_onchain_acc          rc=0  time=1s
-seedchk_evm                  rc=0  time=0s
+seedchk_evm                  rc=0  time=1s
 fashion_codecopy16           rc=0  time=0s  (mnist_codecopy16 fashion)
 test_security_opcodes        rc=0  time=0s
 test_security_matrix         rc=0  time=0s
@@ -44,12 +44,12 @@ sec_jumpdest                 rc=0  time=0s
 sec_fuzz                     rc=0  time=0s
 sec_fuzz_lanes               rc=0  time=0s
 sec_saturate                 rc=0  time=0s
-int8_accuracy.py             rc=0  time=1s
-int8_accuracy_fashion.py     rc=0  time=0s
-fashion_diag.py              rc=0  time=1s
-overflow_bound.py            rc=0  time=30s
-bias_scale.py                rc=0  time=13s
-output_bias.py               rc=0  time=9s
+int8_accuracy.py             rc=0  time=0s
+int8_accuracy_fashion.py     rc=0  time=1s
+fashion_diag.py              rc=0  time=0s
+overflow_bound.py            rc=0  time=25s
+bias_scale.py                rc=0  time=10s
+output_bias.py               rc=0  time=6s
 atv_wallclock.txt            kept from an earlier run (RUN_TIMING not set)
 rowmacc_wallclock.txt        kept from an earlier run (RUN_TIMING not set)
 rowmacc_scaling.txt          kept from an earlier run (RUN_SCALING not set)
@@ -58,15 +58,15 @@ seed_sweep_fashion.txt       kept from an earlier run (RUN_SWEEPS not set)
 seed_sweep_fashion_cal.txt   kept from an earlier run (RUN_SWEEPS not set)
 fallback library:            build_noavx2/lib/libevmone.so (compiled with -O3 -fno-tree-vectorize -fno-tree-slp-vectorize: no -mavx2, no SIMDPP_ARCH_X86_AVX2)
 ymm (256-bit AVX) instructions:  fallback library 0, AVX2 library 2545 (objdump -d | grep -c ymm)
-atv_closed_form              rc=0  time=9s
-atv_cost_split               rc=0  time=29s
-atv_three_paths              rc=0  time=12s
-atv_price_sweep              rc=0  time=28s
-atv_int8                     rc=0  time=6s
+atv_closed_form              rc=0  time=7s
+atv_cost_split               rc=0  time=21s
+atv_three_paths              rc=0  time=9s
+atv_price_sweep              rc=0  time=21s
+atv_int8                     rc=0  time=5s
 atv_solidity_scope           rc=0  time=0s
-gram_select                  rc=0  time=8s
+gram_select                  rc=0  time=6s
 mnist_sload                  rc=0  time=0s
-mnist_layers                 rc=0  time=2s
+mnist_layers                 rc=0  time=1s
 mnist_e2e_cb                 rc=0  time=0s
 mnist_loader_loop            rc=0  time=1s
 mnist_unrolled_simd          rc=0  time=0s
@@ -74,13 +74,13 @@ mnist_batch_marginal         rc=0  time=1s
 mnist_deploy_cb              rc=0  time=2s
 mnist_swar_baseline          rc=0  time=0s
 mnist_rowmacc                rc=0  time=0s
-mnist_codecopy               rc=0  time=1s
+mnist_codecopy               rc=0  time=0s
 mnist_codecopy16             rc=0  time=0s
 mnist_loops                  rc=0  time=0s
 mnist_swar_codecopy          rc=0  time=0s
-test_fullnet_500_acc         rc=0  time=2s
+test_fullnet_500_acc         rc=0  time=1s
 fashion_onchain_acc          rc=0  time=1s
-seedchk_evm                  rc=0  time=1s
+seedchk_evm                  rc=0  time=0s
 test_security_opcodes        rc=0  time=0s
 test_security_matrix         rc=0  time=0s
 sec_oob                      rc=0  time=0s
@@ -90,7 +90,7 @@ sec_xtranspose_big           rc=0  time=0s
 sec_xmacc_n                  rc=0  time=0s
 sec_xmacc_v                  rc=0  time=0s
 sec_xmatmul                  rc=0  time=0s
-sec_fuzz_views               rc=0  time=0s
+sec_fuzz_views               rc=0  time=1s
 sec_jumpdest                 rc=0  time=0s
 sec_fuzz                     rc=0  time=0s
 sec_fuzz_lanes               rc=0  time=0s
@@ -112,24 +112,24 @@ sec_xmacc_v                  rc=0  time=0s
 sec_xmatmul                  rc=0  time=0s
 sec_fuzz_views               rc=0  time=2s
 sec_jumpdest                 rc=0  time=0s
-sec_fuzz                     rc=0  time=1s
-sec_fuzz_lanes               rc=0  time=0s
+sec_fuzz                     rc=0  time=0s
+sec_fuzz_lanes               rc=0  time=1s
 sec_saturate                 rc=0  time=0s
-atv_three_paths              rc=0  time=80s
-atv_closed_form              rc=0  time=48s
+atv_three_paths              rc=0  time=71s
+atv_closed_form              rc=0  time=49s
 mnist_unrolled_simd          rc=0  time=1s
-mnist_swar_baseline          rc=0  time=1s
+mnist_swar_baseline          rc=0  time=0s
 mnist_rowmacc                rc=0  time=1s
 mnist_codecopy16             rc=0  time=0s
-mnist_loops                  rc=0  time=3s
+mnist_loops                  rc=0  time=4s
 test_fullnet_500_acc         rc=0  time=15s
 sanitized library (scalar): compiled with -fno-tree-vectorize -fno-tree-slp-vectorize -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer; ymm instructions 0
 test_security_opcodes        rc=0  time=0s
 test_security_matrix         rc=0  time=0s
-sec_oob                      rc=0  time=0s
+sec_oob                      rc=0  time=1s
 sec_xgather                  rc=0  time=0s
 sec_xgather2                 rc=0  time=0s
-sec_xtranspose_big           rc=0  time=1s
+sec_xtranspose_big           rc=0  time=0s
 sec_xmacc_n                  rc=0  time=0s
 sec_xmacc_v                  rc=0  time=0s
 sec_xmatmul                  rc=0  time=0s
@@ -138,20 +138,21 @@ sec_jumpdest                 rc=0  time=0s
 sec_fuzz                     rc=0  time=1s
 sec_fuzz_lanes               rc=0  time=0s
 sec_saturate                 rc=0  time=0s
-atv_three_paths              rc=0  time=89s
-atv_closed_form              rc=0  time=52s
+atv_three_paths              rc=0  time=95s
+atv_closed_form              rc=0  time=54s
 mnist_unrolled_simd          rc=0  time=1s
 mnist_swar_baseline          rc=0  time=1s
 mnist_rowmacc                rc=0  time=1s
 mnist_codecopy16             rc=0  time=1s
 mnist_loops                  rc=0  time=4s
-test_fullnet_500_acc         rc=0  time=18s
+test_fullnet_500_acc         rc=0  time=17s
 sanitizer summary:           44 clean and identical, 0 with reports or differences (see SANITIZE_SUMMARY.txt)
-precompile_bound.py          rc=0  time=1s
+precompile_bound.py          rc=0  time=0s
 
 sha256 of outputs:
 6ff5e86ab2cede04f5d4da3068ae62cacda6b7a598d1a0eb096660c5136ba420  FALLBACK_COMPARISON.txt
 fde67aedc47ca35bca35ba8c567b43d01b9c5dc3398187af41e369318785cf9a  SANITIZE_SUMMARY.txt
+f3d18cc02cec744bf421b7b0046aa8e2eb3d23e28b3ba37cf02b1fe09941e328  argmax_updates.txt
 8a1d1c0585654a8c4ef5ac96d80ac73c192ecbf7bacfe8fea8c4194ceea6c1c8  atv_closed_form.txt
 a18c3c692057af15361e821938a3374cf26ad03c309a5662c977f59bafa56f56  atv_cost_split.txt
 96e1112e803d882c42f89c565192504dcb5d596674daf1b04f563a46db031678  atv_int8.txt
@@ -184,6 +185,7 @@ efbf4605730be2fe5c9144e56141860003102dd18835597ce3dd20d833c90910  mnist_swar_bas
 28e8abb03efe6c9f5df7a8f9c95c8e164f17af6db88fd43845ddcc47107b3527  overflow_bound.txt
 83dc9a40777d0579ca9900d6aa9a99bc32e30934e7c066efd811e15af6915924  precompile_bound.txt
 c444dac7ecd26508b699ed6f01de0ae324f2e080ac4cc2e94b39492a8d0a2712  price_calibration.txt
+4994f735a0ee4f8cc152c95afba415739aeca1cd229a7090075c40e0bb127f15  price_sensitivity.txt
 559165754666eade65273b7b91ce76d6c24811f225f0c1cf0262175ee34eba3b  price_validation.txt
 943305f181959d2ef77cdd284b6bb02533361e3f96ae225b29656398b0ba5abd  rowmacc_scaling.txt
 c8b4f8647e9326c71befbfd9ebc9b120fdd43ae9c86bad6dc0ce48fd3e6f48e7  rowmacc_wallclock.txt
@@ -204,12 +206,14 @@ b49f03b156dd70162d6387b9d644afb71f227961b088cf76d01e101d5d9e3ef8  sec_xmatmul.tx
 27c621176632f5fd3d2b59346d012a02a344a81e4c971b08bd2a40c242627563  seed_sweep_fashion_cal.txt
 cf88d0a3c98c96d6bf1c92eef74d4e91aa92234e0d207538e62159e362879402  seedchk_evm.txt
 c29cedd5a002c9c6722d4ce565cfb16556cb7be768a2214ba7ea4634d9fcd2a2  seedchk_write.txt
+e67b48d723088e4122c74df3c8ed2dbb81fe02290baf991aecc64eb0c1ca9391  symmetric_bound.txt
 d3d7dfe500d8b60fe0327850a0ecb1f89a02d0afe88721dfd35777b8343a0947  test_fullnet_500_acc.txt
 dc0b1ac7f6bdd472730de07382cbff6cd0bac4e27aa34e41a9c241abf4777962  test_security_matrix.txt
 def3a315105da66540dc96c91dd8f3fb9ff26cf89ecb29a57f4d470d583d48e7  test_security_opcodes.txt
-f66544d3bc0443e9122f0655469285e9df1f2a0bd7b9e9553662cf533b4a0f4d  timed_summary.txt
+57d275e485ce522003cb37f2aff91302c760ae49e7bc30120326449c870a490f  timed_summary.txt
 cbeb192927acf348b5656af3e85f1bc0e5c7cfa1088b1688193230aa2939d7d2  train_deep.txt
 fd9491ef0306a9be762f9875e4148d1ccf96b5157684016f2f528398b7b2bf62  train_deep_fashion.txt
+2b3d3607e5b08171cf49c6719964e7b1983806c3ca8d86feebf8c6a90f1c37ed  tx_overhead.txt
 8a1d1c0585654a8c4ef5ac96d80ac73c192ecbf7bacfe8fea8c4194ceea6c1c8  fallback/atv_closed_form.txt
 a18c3c692057af15361e821938a3374cf26ad03c309a5662c977f59bafa56f56  fallback/atv_cost_split.txt
 96e1112e803d882c42f89c565192504dcb5d596674daf1b04f563a46db031678  fallback/atv_int8.txt

@@ -1,0 +1,21 @@
+WHOLE TRANSACTION OF THE NETWORK CONTRACTS (weights as contract code, cold, first test image)
+intrinsic gas 21000 | call data 16 gas per non-zero byte and 4 per zero byte | cap 16777216 | non-zero pixels of the image: 116 of 784
+ path | call data bytes | non-zero | call data gas | intrinsic + call data | execution gas | share of cap | transaction gas | share of cap
+    S |            3136 |      116 |         13936 |                 34936 |        955787 |        5.70% |          990723 |        5.91%
+    N |            3136 |      116 |         13936 |                 34936 |        736301 |        4.39% |          771237 |        4.60%
+  N16 |            1568 |      116 |          7664 |                 28664 |        390285 |        2.33% |          418949 |        2.50%
+ratio Path S / Path N16: execution gas 2.45 | whole transaction 2.36
+ratio Path S / Path N:   execution gas 1.30 | whole transaction 1.28
+
+CALL-DATA FLOOR OF EIP-7623: gas = 21000 + max(4 * tokens + execution, 10 * tokens), tokens = zero bytes + 4 * non-zero bytes
+transaction                    |   tokens | execution gas | 6 * tokens | execution / 6 tokens | floor decides
+network, Path S                |     3484 |        955787 |      20904 |                45.7 | no
+network, Path N                |     3484 |        736301 |      20904 |                35.2 | no
+network, Path N16              |     1916 |        390285 |      11496 |                33.9 | no
+Gram matrix, Path V, C = 104   |   103900 |      14028032 |     623400 |                22.5 | no
+Gram matrix, Path K, C = 208   |   207765 |      15384080 |    1246590 |                12.3 | no
+Gram matrix, Path MV, C = 232  |   231693 |      14426307 |    1390158 |                10.4 | no
+Gram matrix, Path MK, C = 232  |   231693 |      15109764 |    1390158 |                10.9 | no
+Gram matrix, Path S, C = 184   |   230816 |      15545947 |    1384896 |                11.2 | no
+the floor decides the gas of 0 of the 8 transactions
+*** TX OVERHEAD COMPLETE ***
