@@ -25,7 +25,7 @@ for i, x in enumerate(L):
     if sec and x.startswith("Compute gas"): assert x.endswith("yes"); data[sec]["gas"] = rows_after(i + 1)
     if sec and x.startswith("Time of the computation, "): data[sec][x.split(", ")[1]] = rows_after(i + 1)
 builds = [("x86-64 AVX2", "x86-64, AVX2", "#0072B2", "-", "o", None), ("x86-64 scalar", "x86-64, scalar fallback", "#0072B2", (0, (4, 2)), "o", "white"),
-          ("AArch64 NEON", "AArch64, NEON", "#E69F00", "-", "s", None), ("AArch64 scalar", "AArch64, scalar fallback", "#E69F00", (0, (4, 2)), "s", "white")]
+          ("AArch64 NEON", "AArch64, NEON", "#C8312B", "-", "s", None), ("AArch64 scalar", "AArch64, scalar fallback", "#C8312B", (0, (4, 2)), "s", "white")]
 panels = [("dense", "S/M", lambda r: True, "I", "row length $I$ (128 neurons)", "(a) dense layer, Path S / Path M"),
           ("gram", "S/MV", lambda r: r["data"] == "random" and r["R"] == "128", "C", "feature count $C$ ($R = 128$ samples)", "(b) Gram matrix, Path S / Path MV")]
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "font.family": "sans-serif", "axes.linewidth": 0.5})
@@ -43,7 +43,7 @@ for ax, (sec, ratio, keep, xkey, xlabel, title) in zip(axes, panels):
     ax.set_xlabel(xlabel); ax.set_title(title, fontsize=8, loc="left", pad=3); ax.set_ylim(0, 13)
     ax.grid(axis="y", linewidth=0.3, color="0.85"); ax.set_axisbelow(True); ax.tick_params(width=0.5, length=2.5)
     for s in ("top", "right"): ax.spines[s].set_visible(False)
-axes[0].set_ylabel("ratio of Path S to the matrix-level path")
+axes[0].set_ylabel("ratio of Path S to the\nmatrix-level path")
 axes[1].legend(frameon=False, fontsize=7, loc="upper left", ncol=2, handlelength=2.6, columnspacing=1.0, borderaxespad=0.1)
 fig.tight_layout(pad=0.3, w_pad=1.2); fig.savefig("outputs/fig_time.pdf")
 print("wrote outputs/fig_time.pdf")

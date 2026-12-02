@@ -27,7 +27,7 @@ for x in L[i + 2:]:
     if len(f) < len(hdr): break
     assert f[12] == "yes"; cap[f[0]] = (int(f[6]), int(f[8]))
 C = [int(r["C"]) for r in per]
-BLACK, RED, BLUE = "black", "#E69F00", "#0072B2"
+BLACK, RED, BLUE = "black", "#C8312B", "#0072B2"
 paths = [("S", "S, packed scalar", BLACK, "s", (0, (4, 2)), "white"), ("V", "V, row level, view", RED, "o", (0, (1, 1.5)), "white"),
          ("K", "K, row level, copy", RED, "o", "-", None), ("MK", "MK, matrix level, copy", BLUE, "D", (0, (4, 2)), "white"),
          ("MV", "MV, matrix level, view", BLUE, "D", "-", None)]
@@ -49,7 +49,7 @@ a.legend(frameon=False, fontsize=7, loc="lower left", bbox_to_anchor=(-0.02, 1.0
 finish(fig, a, "outputs/fig_gram_gas.pdf")
 
 fig, b = plt.subplots(figsize=(3.35, 2.3))             # one column
-order = sorted(cap, key=lambda p: cap[p]); col = {"S": BLACK, "V": RED, "K": RED, "MK": BLUE, "MV": BLUE}; hat = {"V": "////", "MK": "////"}
+order = sorted(cap, key=lambda p: cap[p]); col = {"S": "#4D4D4D", "V": RED, "K": RED, "MK": BLUE, "MV": BLUE}; hat = {"V": "////", "MK": "////"}
 for k, p in enumerate(order):
     c, mac = cap[p]
     b.bar(k, c, 0.62, color="white" if p in hat else col[p], edgecolor=col[p], hatch=hat.get(p), linewidth=0.6)

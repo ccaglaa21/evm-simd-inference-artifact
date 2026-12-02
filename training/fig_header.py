@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 HDR_F, HDR_E = "#CFE5F2", "#0072B2"      # header cells
-DAT_F, DAT_E = "#FBEBC8", "#B57D00"      # data lanes
-ACC = "#D55E00"                          # accent (swap arrows, halt)
+DAT_F, DAT_E = "#EDEDED", "#7A7A7A"      # data lanes
+ACC = "#C8312B"                          # accent (swap arrows, halt)
 GREY = "#555555"
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 7, "font.family": "sans-serif"})
 
@@ -83,7 +83,7 @@ box(1, 66, 40, 30, "operands from the stack\n$\\mathit{off}$, $r$, $s$ and the h
 box(53, 66, 46, 30, "highest byte touched\n$\\mathit{off}+32+2\\,\\alpha(r,s{+}7)$, in 256 bits", HDR_F, HDR_E)
 box(32, 14, 36, 30, "standard memory check\nexpansion charged", HDR_F, HDR_E)
 box(1, 14, 26, 30, "instruction body\nreads and writes", DAT_F, DAT_E)
-box(73, 14, 26, 30, "out of gas\nno access", "#F9DCCB", ACC)
+box(73, 14, 26, 30, "out of gas\nno access", "#F6D5D2", ACC)
 arrow((41, 81), (53, 81))
 ax.plot([76, 76, 50, 50], [66, 55, 55, 44], color="black", lw=0.8)
 arrow((50, 46), (50, 44))

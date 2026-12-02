@@ -12,7 +12,7 @@ def grab(filename, pattern):
     text = open("outputs/" + filename).read()
     return int(re.search(pattern, text).group(1))
 
-BLACK, RED = "#333333", "#E69F00"
+BLACK, RED = "#4D4D4D", "#C8312B"
 bars = [   # label, gas, colour, hatch
     ("Path S,\nstorage",          grab("mnist_loops.txt",         r"\[S2 N= 1\] cold/warm = (\d+)/"),           BLACK, None),
     ("Path N,\nstorage",          grab("mnist_rowmacc.txt",       r"\[N= 1\] N-deployable cold/warm = (\d+)/"), RED,   None),

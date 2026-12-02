@@ -19,7 +19,7 @@ for x in L[i + 3:]:
     rows.append(dict(zip(hdr, f)))
 I = [int(r["I"]) for r in rows]
 paths = [("S", "Path S, packed scalar", "black", "s", (0, (4, 2))), ("B", "Path B, group level", "#8C8C8C", "^", "-"),
-         ("N", "Path N, row level", "#E69F00", "o", "-"), ("M", "Path M, matrix level", "#0072B2", "D", "-")]
+         ("N", "Path N, row level", "#C8312B", "o", "-"), ("M", "Path M, matrix level", "#0072B2", "D", "-")]
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "font.family": "sans-serif", "axes.linewidth": 0.5})
 fig, ax = plt.subplots(figsize=(3.35, 2.5))
 for key, label, color, marker, ls in paths:
