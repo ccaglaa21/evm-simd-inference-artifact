@@ -9,6 +9,7 @@
 #   3. x86-64: how does a scalar build that is compiled for the native instruction set compare with the scalar
 #      fallback build of the paper (reference rate, coverage of the 91 priced cases, time ratios of the paths)?
 #   4. Does a session that is pinned to one core give the same time ratios as the session of the paper?
+#   5. How much memory can one call pay for under the per-transaction cap?
 #   Input:  outputs/extra_runs/<machine>_run<1,2,3>_extra_<build>.txt, _std_unpatched.txt, _std_patched.txt,
 #           _price_native.txt, _gram_native.txt, _native.txt; outputs/pinned_runs/* ; outputs/scaling_runs/*
 #   Output: outputs/price_extra.txt
@@ -138,6 +139,10 @@ def main():
                         sp.append(max((max(float(t[i][q]) for t in R) - min(float(t[i][q]) for t in R)) / m[q] for q in paths))
                     line.append("%s: " % tag + ", ".join("S/%s %.2f to %.2f" % (q, min(x), max(x)) for q, x in tr.items()) + " (spread of a size: median %.1f%%, largest %.1f%%)" % (100 * med(sp), 100 * max(sp)))
                 w("   %s, %-7s | " % (title, b) + " | ".join(line))
+    # ---- 5. bound on the memory of one call ----
+    cap = (1 << 24) - 21000; a = 0
+    while 3 * (a + 1) + (a + 1) * (a + 1) // 512 <= cap: a += 1
+    w(""); w("5. MEMORY BOUND: a call that spends the whole per-transaction cap of 2^24 gas, less the intrinsic 21000, on memory expansion (3a + a^2/512) reaches %d words = %d bytes (%.2f MiB); the hostile view of price_bench has 1835008 bytes" % (a, 32 * a, 32 * a / 2**20))
     w(""); w("*** EXTRA ANALYSIS COMPLETE ***")
     t = "\n".join(out) + "\n"; open("outputs/price_extra.txt", "w").write(t); print(t, end="")
 

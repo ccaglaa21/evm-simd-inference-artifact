@@ -10,7 +10,7 @@
 # References. (1) the reference step of the paper. (2) Path S of the dense layer and (3) Path S of the Gram
 # matrix, with the rate of a build taken as the median, over the measured sizes, of the compute time of
 # Path S divided by its compute gas. (4) MULMOD and (5) KECCAK256 of one word, each with the instructions
-# that place its operands, at their current prices. (6) the reference step with a margin of 10 per cent on
+# that place its operands, at their current prices. (6) and (7) the reference step with a margin of 10 and of 20 per cent on
 # the covering gas of every measured case.
 # CHECK. Reference (1) without a margin must give the constants of the patches, and the closed forms of
 # price_sensitivity.py must give the measured compute gas of every row. The script stops if a check fails.
@@ -76,7 +76,8 @@ def main():
     def ref_op(word): return lambda pb, t, C: [t[k] / gas_of[word] for k in C if k[0] == "REF_OP" and word in k[1]][0]
     cases = [("reference step (paper)", ref_step, 0.0), ("Path S, dense layer", path_S("dense"), 0.0),
              ("Path S, Gram matrix", path_S("gram"), 0.0), ("MULMOD", ref_op("MULMOD"), 0.0),
-             ("KECCAK256 of one word", ref_op("KECCAK256"), 0.0), ("reference step, margin 10%", ref_step, 0.10)]
+             ("KECCAK256 of one word", ref_op("KECCAK256"), 0.0), ("reference step, margin 10%", ref_step, 0.10),
+             ("reference step, margin 20%", ref_step, 0.20)]
     res = [(name,) + schedule(rate, m) for name, rate, m in cases]
     base = res[0][1]
     ok = ok and all(base[k] == v for k, v in ps.PATCHES.items())

@@ -29,6 +29,14 @@ Source: outputs/extra_runs (run_extra.sh), outputs/pinned_runs (run_views.sh pin
                                network of Path M: layer 1 of Path M 0.891, layer 2 of Path M 0.933, layer 3 of Path M 0.997
                                XMACC_V: 13 cases, 0.293 to 1.156
                                XMATMUL: 16 cases, 0.785 to 1.033
+              AArch64 NEON | r 0.575 ns per gas | cases 29 | largest 0.733 (XMACC_V, two unit-stride rows, n=15) | median 0.236 | cases above 1: 0
+                               network of Path M: layer 1 of Path M 0.171, layer 2 of Path M 0.233, layer 3 of Path M 0.339
+                               XMACC_V: 13 cases, 0.156 to 0.733
+                               XMATMUL: 16 cases, 0.162 to 0.584
+   AArch64 scalar fallback | r 0.559 ns per gas | cases 29 | largest 0.990 (XMACC_V, two unit-stride rows, n=15) | median 0.788 | cases above 1: 0
+                               network of Path M: layer 1 of Path M 0.776, layer 2 of Path M 0.842, layer 3 of Path M 0.797
+                               XMACC_V: 13 cases, 0.269 to 0.990
+                               XMATMUL: 16 cases, 0.617 to 0.843
 
 2. STANDARD INSTRUCTIONS, x86-64, option line of the vector build: patched library divided by unpatched library (medians of three runs; above 1 means the patched library is slower)
    case | ns per repetition, unpatched | patched | ratio | analysis and call setup in ms, unpatched | patched | ratio
@@ -44,6 +52,21 @@ Source: outputs/extra_runs (run_extra.sh), outputs/pinned_runs (run_views.sh pin
    REF_LOOP, JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI, n=65536 | 13.132 | 13.850 | 1.055 | 0.00005 | 0.00005 | 1.000
    REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 | 16.663 | 16.822 | 1.010 | 0.01873 | 0.01866 | 0.996
    execution time ratio: median 1.038, 0.945 to 1.125 | analysis time ratio: median 1.049, 0.996 to 1.547
+
+2. STANDARD INSTRUCTIONS, AArch64, option line of the vector build: patched library divided by unpatched library (medians of three runs; above 1 means the patched library is slower)
+   case | ns per repetition, unpatched | patched | ratio | analysis and call setup in ms, unpatched | patched | ratio
+   REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512 | 11.433 | 11.485 | 1.005 | 0.00317 | 0.00365 | 1.151
+   REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096 | 11.595 | 11.634 | 1.003 | 0.02502 | 0.02903 | 1.160
+   REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768 | 11.482 | 11.595 | 1.010 | 0.19967 | 0.23071 | 1.155
+   REF_OP, DUP, ADD, n=0 | 3.287 | 4.844 | 1.474 | 0.01242 | 0.03122 | 2.514
+   REF_OP, DUP, MUL, n=0 | 7.500 | 7.353 | 0.980 | 0.01238 | 0.03122 | 2.522
+   REF_OP, DUP, DUP, DUP, MULMOD, POP, n=0 | 54.902 | 54.891 | 1.000 | 0.03072 | 0.07804 | 2.540
+   REF_OP, PUSH, PUSH, KECCAK256 of one word, POP, n=0 | 185.789 | 185.129 | 0.996 | 0.08629 | 0.09441 | 1.094
+   REF_WALK, PUSH MLOAD POP, sequential words, n=448 | 2.956 | 2.842 | 0.961 | 0.08781 | 0.10292 | 1.172
+   REF_WALK, PUSH MLOAD POP, all addresses of the hostile view, n=448 | 4.368 | 4.316 | 0.988 | 0.08784 | 0.10297 | 1.172
+   REF_LOOP, JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI, n=65536 | 9.194 | 9.062 | 0.986 | 0.00004 | 0.00004 | 1.000
+   REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 | 11.623 | 11.579 | 0.996 | 0.02490 | 0.02900 | 1.165
+   execution time ratio: median 0.996, 0.961 to 1.474 | analysis time ratio: median 1.165, 1.000 to 2.540
 
 3. NATIVE SCALAR BUILD, x86-64 (-march=native, auto-vectorizer off, hand-written vector paths off)
    reference rate r 0.948 ns per gas | priced cases 91 | largest coverage 1.043 (XMACC_V, two unit-stride rows of a 1.5 MB matrix, n=262144) | median 0.795 | cases above 1: 1
@@ -66,5 +89,7 @@ Source: outputs/extra_runs (run_extra.sh), outputs/pinned_runs (run_views.sh pin
    GRAM MATRIX, scalar  | pinned: S/V 0.72 to 1.57, S/K 0.89 to 1.86, S/MV 2.61 to 3.24, S/MK 1.96 to 2.77 (spread of a size: median 2.1%, largest 25.7%) | paper: S/V 0.72 to 1.56, S/K 0.89 to 1.85, S/MV 2.63 to 3.27, S/MK 1.97 to 2.75 (spread of a size: median 2.0%, largest 277.7%)
    DENSE LAYER, avx2    | pinned: S/B 1.41 to 2.11, S/N 1.47 to 7.30, S/N16 1.50 to 7.92, S/M 4.31 to 7.08 (spread of a size: median 7.2%, largest 20.2%) | paper: S/B 1.36 to 2.20, S/N 1.43 to 7.50, S/N16 1.46 to 7.72, S/M 4.29 to 7.22 (spread of a size: median 3.8%, largest 7.1%)
    DENSE LAYER, scalar  | pinned: S/B 0.83 to 1.03, S/N 1.05 to 2.14, S/N16 1.05 to 1.90, S/M 2.52 to 2.83 (spread of a size: median 2.3%, largest 4.3%) | paper: S/B 0.85 to 1.00, S/N 0.98 to 2.14, S/N16 0.98 to 1.87, S/M 2.46 to 2.88 (spread of a size: median 3.6%, largest 5.1%)
+
+5. MEMORY BOUND: a call that spends the whole per-transaction cap of 2^24 gas, less the intrinsic 21000, on memory expansion (3a + a^2/512) reaches 91859 words = 2939488 bytes (2.80 MiB); the hostile view of price_bench has 1835008 bytes
 
 *** EXTRA ANALYSIS COMPLETE ***

@@ -10,6 +10,7 @@ Path S, Gram matrix          |           0.650 |           0.698 |           0.6
 MULMOD                       |           3.067 |           3.265 |           3.274 |           3.275
 KECCAK256 of one word        |           5.957 |           6.110 |           5.807 |           5.785
 reference step, margin 10%   |           0.726 |           0.766 |           0.726 |           0.701
+reference step, margin 20%   |           0.726 |           0.766 |           0.726 |           0.701
 
 SCHEDULE (XMACC_N and XMATMUL: call, entry, group of eight, strided or packed element)
 reference                    | XMACC | XRELU | XSUM32 | XMACC_N          | XMATMUL           
@@ -19,6 +20,7 @@ Path S, Gram matrix          |    25 |    14 |     15 | 27, 0, 13, 0     | 298, 
 MULMOD                       |     5 |     3 |      4 | 6, 0, 3, 0       | 63, 2, 2, 2       
 KECCAK256 of one word        |     3 |     2 |      2 | 3, 0, 2, 0       | 34, 1, 1, 1       
 reference step, margin 10%   |    25 |    15 |     15 | 27, 0, 13, 0     | 293, 8, 9, 7      
+reference step, margin 20%   |    28 |    16 |     16 | 30, 0, 14, 0     | 327, 6, 10, 7     
 
 RANGE OF THE GAS RATIO OF PATH S TO EACH PATH (Path S uses standard instructions and does not change)
 reference                    | dense S/B     | dense S/N     | dense S/M     | Gram S/V      | Gram S/K      | Gram S/MV    
@@ -28,5 +30,6 @@ Path S, Gram matrix          | 0.56 to 0.75  | 0.85 to 1.56  | 2.28 to 2.78  | 0
 MULMOD                       | 1.21 to 1.56  | 2.16 to 6.62  | 10.18 to 11.20 | 1.04 to 2.24  | 1.83 to 4.07  | 10.09 to 13.11
 KECCAK256 of one word        | 1.37 to 1.79  | 2.72 to 9.85  | 20.33 to 22.03 | 1.11 to 2.41  | 2.28 to 5.07  | 20.17 to 26.15
 reference step, margin 10%   | 0.56 to 0.75  | 0.85 to 1.56  | 2.27 to 2.59  | 0.27 to 0.59  | 0.77 to 1.59  | 2.27 to 3.11 
+reference step, margin 20%   | 0.51 to 0.70  | 0.80 to 1.45  | 2.05 to 2.57  | 0.27 to 0.58  | 0.72 to 1.48  | 2.08 to 3.11 
 
 *** ANCHOR ANALYSIS COMPLETE ***
