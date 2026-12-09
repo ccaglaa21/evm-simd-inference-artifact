@@ -1,0 +1,215 @@
+WHOLE-TRANSACTION GAS OF EVERY PATH (the input of the path as call data)
+gas = 21000 + max(4 * tokens + execution, 10 * tokens), tokens = zero bytes + 4 * non-zero bytes (EIP-7623); without the floor the call data costs 16 per non-zero byte and 4 per zero byte
+Source: outputs/scaling_runs/x86_run1_avx2.txt, outputs/scaling_runs/x86_run1_gram_avx2.txt (execution gas and compute gas), data/ (images)
+
+==================== DENSE LAYER (rowmacc_scaling): 128 neurons x I inputs, weights and input as call data ====================
+     I | path |  call data |  non-zero |     tokens | execution gas | transaction gas | floor
+    16 |    S |       8256 |      4104 |      20568 |         11661 |          226680 |   yes
+    16 |    B |       8256 |      4043 |      20385 |         14157 |          224850 |   yes
+    16 |    N |       8256 |      4043 |      20385 |         12493 |          224850 |   yes
+    16 |  N16 |       4128 |      4043 |      16257 |         12581 |          183570 |   yes
+    16 |    M |       4192 |      4051 |      16345 |          4554 |          184450 |   yes
+    16 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.79 / 0.82 / 1.01, S/N 0.92 / 0.93 / 1.01, S/N16 0.84 / 0.93 / 1.23, S/M 2.92 / 2.56 / 1.23 | sizes add up to 24832 bytes: yes
+    32 |    S |      16512 |      8208 |      41136 |         18883 |          432360 |   yes
+    32 |    B |      16512 |      8078 |      40746 |         25184 |          428460 |   yes
+    32 |    N |      16512 |      8078 |      40746 |         17632 |          428460 |   yes
+    32 |  N16 |       8256 |      8078 |      32490 |         16589 |          345900 |   yes
+    32 |    M |       8320 |      8086 |      32578 |          7795 |          346780 |   yes
+    32 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.70 / 0.75 / 1.01, S/N 1.09 / 1.07 / 1.01, S/N16 1.02 / 1.14 / 1.25, S/M 2.63 / 2.42 / 1.25 | sizes add up to 49600 bytes: yes
+    64 |    S |      33024 |     16416 |      82272 |         34107 |          843720 |   yes
+    64 |    B |      33024 |     16160 |      81504 |         48018 |          836040 |   yes
+    64 |    N |      33024 |     16160 |      81504 |         28690 |          836040 |   yes
+    64 |  N16 |      16512 |     16160 |      64992 |         24800 |          670920 |   yes
+    64 |    M |      16576 |     16168 |      65080 |         14472 |          671800 |   yes
+    64 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.64 / 0.71 / 1.01, S/N 1.28 / 1.19 / 1.01, S/N16 1.21 / 1.38 / 1.26, S/M 2.45 / 2.36 / 1.26 | sizes add up to 99136 bytes: yes
+   128 |    S |      66048 |     32832 |     164544 |         67676 |         1666440 |   yes
+   128 |    B |      66048 |     32320 |     163008 |         96806 |         1651080 |   yes
+   128 |    N |      66048 |     32320 |     163008 |         53926 |         1651080 |   yes
+   128 |  N16 |      33024 |     32320 |     129984 |         42002 |         1320840 |   yes
+   128 |    M |      33088 |     32328 |     130072 |         28606 |         1321720 |   yes
+   128 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.61 / 0.70 / 1.01, S/N 1.43 / 1.25 / 1.01, S/N16 1.39 / 1.61 / 1.26, S/M 2.35 / 2.37 / 1.26 | sizes add up to 198208 bytes: yes
+   256 |    S |     132096 |     65663 |     329085 |        147293 |         3311850 |   yes
+   256 |    B |     132096 |     64639 |     326013 |        206864 |         3281130 |   yes
+   256 |    N |     132096 |     64639 |     326013 |        116880 |         3281130 |   yes
+   256 |  N16 |      66048 |     64639 |     259965 |         79526 |         2620650 |   yes
+   256 |    M |      66112 |     64647 |     260053 |         59994 |         2621530 |   yes
+   256 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.59 / 0.71 / 1.01, S/N 1.54 / 1.26 / 1.01, S/N16 1.51 / 1.85 / 1.26, S/M 2.30 / 2.46 / 1.26 | sizes add up to 396352 bytes: yes
+   512 |    S |     264192 |    131326 |     658170 |        357987 |         6602700 |   yes
+   512 |    B |     264192 |    129278 |     652026 |        476902 |         6541260 |   yes
+   512 |    N |     264192 |    129278 |     652026 |        292710 |         6541260 |   yes
+   512 |  N16 |     132096 |    129278 |     519930 |        167056 |         5220300 |   yes
+   512 |    M |     132160 |    129286 |     520018 |        135252 |         5221180 |   yes
+   512 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.59 / 0.75 / 1.01, S/N 1.62 / 1.22 / 1.01, S/N16 1.60 / 2.14 / 1.26, S/M 2.29 / 2.65 / 1.26 | sizes add up to 792640 bytes: yes
+   784 |    S |     404544 |    201093 |    1007823 |        656224 |        10099230 |   yes
+   784 |    B |     404544 |    197960 |     998424 |        836751 |        10005240 |   yes
+   784 |    N |     404544 |    197960 |     998424 |        552463 |        10005240 |   yes
+   784 |  N16 |     202272 |    197960 |     796152 |        278289 |         7982520 |   yes
+   784 |    M |     202336 |    197972 |     796252 |        233447 |         7983520 |   yes
+   784 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.59 / 0.78 / 1.01, S/N 1.66 / 1.19 / 1.01, S/N16 1.65 / 2.36 / 1.27, S/M 2.30 / 2.81 / 1.27 | sizes add up to 1213696 bytes: yes
+  1024 |    S |     528384 |    262652 |    1316340 |        979068 |        13184400 |   yes
+  1024 |    B |     528384 |    258556 |    1304052 |       1216670 |        13061520 |   yes
+  1024 |    N |     528384 |    258556 |    1304052 |        844062 |        13061520 |   yes
+  1024 |  N16 |     264192 |    258556 |    1039860 |        392038 |        10419600 |   yes
+  1024 |    M |     264256 |    258564 |    1039948 |        335690 |        10420480 |   yes
+  1024 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.59 / 0.80 / 1.01, S/N 1.66 / 1.16 / 1.01, S/N16 1.65 / 2.50 / 1.27, S/M 2.28 / 2.92 / 1.27 | sizes add up to 1585216 bytes: yes
+  2048 |    S |    1056768 |    525304 |    2632680 |       3019996 |        26347800 |   yes
+  2048 |    B |    1056768 |    517112 |    2608104 |       3494974 |        26102040 |   yes
+  2048 |    N |    1056768 |    517112 |    2608104 |       2745534 |        26102040 |   yes
+  2048 |  N16 |     528384 |    517112 |    2079720 |       1041694 |        20818200 |   yes
+  2048 |    M |     528448 |    517120 |    2079808 |        936259 |        20819080 |   yes
+  2048 | ratio of Path S to the path, compute gas / execution gas / whole transaction: S/B 0.59 / 0.86 / 1.01, S/N 1.69 / 1.10 / 1.01, S/N16 1.68 / 2.90 / 1.27, S/M 2.28 / 3.23 / 1.27 | sizes add up to 3170368 bytes: yes
+Range over the 9 row lengths, compute gas      : S/B 0.59 to 0.79, S/N 0.92 to 1.69, S/N16 0.84 to 1.68, S/M 2.28 to 2.92
+Range over the 9 row lengths, execution gas    : S/B 0.70 to 0.86, S/N 0.93 to 1.26, S/N16 0.93 to 2.90, S/M 2.36 to 3.23
+Range over the 9 row lengths, whole transaction: S/B 1.01 to 1.01, S/N 1.01 to 1.01, S/N16 1.23 to 1.27, S/M 1.23 to 1.27
+The floor decides the gas of 45 of the 45 transactions
+
+==================== GRAM MATRIX (gram_views): G = A^T A, R rows, C features, the matrix as call data ====================
+         data |    R |    C | path |  call data |  non-zero |     tokens | execution gas | transaction gas | floor
+       random |  128 |    8 |    V |       2080 |      1990 |       8050 |         81875 |          135075 |    no
+       random |  128 |    8 |    K |       2080 |      1990 |       8050 |         31917 |          101500 |   yes
+       random |  128 |    8 |   MV |       2080 |      1990 |       8050 |         16618 |          101500 |   yes
+       random |  128 |    8 |   MK |       2080 |      1990 |       8050 |         26052 |          101500 |   yes
+       random |  128 |    8 |    S |       4096 |      1969 |      10003 |         49883 |          121030 |   yes
+       random |  128 |    8 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.61 / 0.90, S/K 1.56 / 1.19, S/MV 3.00 / 1.19, S/MK 1.91 / 1.19
+       random |  128 |   16 |    V |       4128 |      3965 |      16023 |        326740 |          411832 |    no
+       random |  128 |   16 |    K |       4128 |      3965 |      16023 |         95912 |          181230 |   yes
+       random |  128 |   16 |   MV |       4128 |      3965 |      16023 |         52587 |          181230 |   yes
+       random |  128 |   16 |   MK |       4128 |      3965 |      16023 |         71615 |          181230 |   yes
+       random |  128 |   16 |    S |       8192 |      3959 |      20069 |        146107 |          247383 |    no
+       random |  128 |   16 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.45 / 0.60, S/K 1.52 / 1.37, S/MV 2.78 / 1.37, S/MK 2.04 / 1.37
+       random |  128 |   24 |    V |       6176 |      5958 |      24050 |        735030 |          852230 |    no
+       random |  128 |   24 |    K |       6176 |      5958 |      24050 |        192499 |          309699 |    no
+       random |  128 |   24 |   MV |       6176 |      5958 |      24050 |        108621 |          261500 |   yes
+       random |  128 |   24 |   MK |       6176 |      5958 |      24050 |        137482 |          261500 |   yes
+       random |  128 |   24 |    S |      12288 |      5941 |      30111 |        289600 |          431044 |    no
+       random |  128 |   24 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.39 / 0.51, S/K 1.50 / 1.39, S/MV 2.67 / 1.65, S/MK 2.11 / 1.65
+       random |  128 |   32 |    V |       8224 |      7924 |      31996 |       1307320 |         1456304 |    no
+       random |  128 |   32 |    K |       8224 |      7924 |      31996 |        322352 |          471336 |    no
+       random |  128 |   32 |   MV |       8224 |      7924 |      31996 |        185295 |          340960 |   yes
+       random |  128 |   32 |   MK |       8224 |      7924 |      31996 |        224327 |          373311 |    no
+       random |  128 |   32 |    S |      16384 |      7920 |      40144 |        481046 |          662622 |    no
+       random |  128 |   32 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.37 / 0.46, S/K 1.49 / 1.41, S/MV 2.60 / 1.94, S/MK 2.14 / 1.77
+       random |  128 |   40 |    V |      10272 |      9913 |      40011 |       2044378 |         2225422 |    no
+       random |  128 |   40 |    K |      10272 |      9913 |      40011 |        486333 |          667377 |    no
+       random |  128 |   40 |   MV |      10272 |      9913 |      40011 |        283377 |          464421 |    no
+       random |  128 |   40 |   MK |      10272 |      9913 |      40011 |        333012 |          514056 |    no
+       random |  128 |   40 |    S |      20480 |      9904 |      50192 |        721324 |          943092 |    no
+       random |  128 |   40 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.35 / 0.42, S/K 1.48 / 1.41, S/MV 2.55 / 2.03, S/MK 2.17 / 1.83
+       random |  128 |   48 |    V |      12320 |     11885 |      47975 |       2947165 |         3160065 |    no
+       random |  128 |   48 |    K |      12320 |     11885 |      47975 |        685500 |          898400 |    no
+       random |  128 |   48 |   MV |      12320 |     11885 |      47975 |        403828 |          616728 |    no
+       random |  128 |   48 |   MK |      12320 |     11885 |      47975 |        464595 |          677495 |    no
+       random |  128 |   48 |    S |      24576 |     11879 |      60213 |       1011502 |         1273354 |    no
+       random |  128 |   48 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.34 / 0.40, S/K 1.48 / 1.42, S/MV 2.50 / 2.06, S/MK 2.18 / 1.88
+       random |  128 |   64 |    V |      16416 |     15844 |      63948 |       5254725 |         5531517 |    no
+       random |  128 |   64 |    K |      16416 |     15844 |      63948 |       1194572 |         1471364 |    no
+       random |  128 |   64 |   MV |      16416 |     15844 |      63948 |        716636 |          993428 |    no
+       random |  128 |   64 |   MK |      16416 |     15844 |      63948 |        801635 |         1078427 |    no
+       random |  128 |   64 |    S |      32768 |     15840 |      80288 |       1746800 |         2088952 |    no
+       random |  128 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.33 / 0.38, S/K 1.46 / 1.42, S/MV 2.44 / 2.10, S/MK 2.18 / 1.94
+       random |  128 |   96 |    V |      24608 |     23764 |      95900 |      11922138 |        12326738 |    no
+       random |  128 |   96 |    K |      24608 |     23764 |      95900 |       2702712 |         3107312 |    no
+       random |  128 |   96 |   MV |      24608 |     23764 |      95900 |       1674225 |         2078825 |    no
+       random |  128 |   96 |   MK |      24608 |     23764 |      95900 |       1818255 |         2222855 |    no
+       random |  128 |   96 |    S |      49152 |     23760 |     120432 |       3884574 |         4387302 |    no
+       random |  128 |   96 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.33 / 0.36, S/K 1.44 / 1.41, S/MV 2.32 / 2.11, S/MK 2.14 / 1.97
+       random |  128 |  128 |    V |      32800 |     31684 |     127852 |      21438583 |        21970991 |    no
+       random |  128 |  128 |    K |      32800 |     31684 |     127852 |       4981940 |         5514348 |    no
+       random |  128 |  128 |   MV |      32800 |     31684 |     127852 |       3187086 |         3719494 |    no
+       random |  128 |  128 |   MK |      32800 |     31684 |     127852 |       3409355 |         3941763 |    no
+       random |  128 |  128 |    S |      65536 |     31680 |     160576 |       7030402 |         7693706 |    no
+       random |  128 |  128 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.33 / 0.35, S/K 1.41 / 1.40, S/MV 2.21 / 2.07, S/MK 2.06 / 1.95
+       random |  128 |  192 |    V |      49184 |     47524 |     191756 |      49780425 |        50568449 |    no
+       random |  128 |  192 |    K |      49184 |     47524 |     191756 |      12640092 |        13428116 |    no
+       random |  128 |  192 |   MV |      49184 |     47524 |     191756 |       8640480 |         9428504 |    no
+       random |  128 |  192 |   MK |      49184 |     47524 |     191756 |       9101427 |         9889451 |    no
+       random |  128 |  192 |    S |      98304 |     47520 |     240864 |      17136105 |        18120561 |    no
+       random |  128 |  192 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.34 / 0.36, S/K 1.36 / 1.35, S/MV 1.98 / 1.92, S/MK 1.88 / 1.83
+       random |  128 |  256 |    V |      65568 |     63364 |     255660 |      92295483 |        93339123 |    no
+       random |  128 |  256 |    K |      65568 |     63364 |     255660 |      26233412 |        27277052 |    no
+       random |  128 |  256 |   MV |      65568 |     63364 |     255660 |      19092050 |        20135690 |    no
+       random |  128 |  256 |   MK |      65568 |     63364 |     255660 |      19942235 |        20985875 |    no
+       random |  128 |  256 |    S |     131072 |     63360 |     321152 |      34135204 |        35440812 |    no
+       random |  128 |  256 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.37 / 0.38, S/K 1.30 / 1.30, S/MV 1.79 / 1.76, S/MK 1.71 / 1.69
+       random |   16 |   32 |    V |       1056 |       981 |       3999 |        244089 |          281085 |    no
+       random |   16 |   32 |    K |       1056 |       981 |       3999 |        120916 |          157912 |    no
+       random |   16 |   32 |   MV |       1056 |       981 |       3999 |         32400 |           69396 |    no
+       random |   16 |   32 |   MK |       1056 |       981 |       3999 |         37227 |           74223 |    no
+       random |   16 |   32 |    S |       2048 |       992 |       5024 |        100836 |          141932 |    no
+       random |   16 |   32 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.41 / 0.50, S/K 0.83 / 0.90, S/MV 3.11 / 2.05, S/MK 2.71 / 1.91
+       random |   32 |   32 |    V |       2080 |      1989 |       8047 |        395967 |          449155 |    no
+       random |   32 |   32 |    K |       2080 |      1989 |       8047 |        149645 |          202833 |    no
+       random |   32 |   32 |   MV |       2080 |      1989 |       8047 |         54230 |          107418 |    no
+       random |   32 |   32 |   MK |       2080 |      1989 |       8047 |         63908 |          117096 |    no
+       random |   32 |   32 |    S |       4096 |      1973 |      10015 |        155077 |          216137 |    no
+       random |   32 |   32 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.39 / 0.48, S/K 1.04 / 1.07, S/MV 2.86 / 2.01, S/MK 2.43 / 1.85
+       random |   64 |   32 |    V |       4128 |      3962 |      16014 |        699735 |          784791 |    no
+       random |   64 |   32 |    K |       4128 |      3962 |      16014 |        207150 |          292206 |    no
+       random |   64 |   32 |   MV |       4128 |      3962 |      16014 |         97902 |          182958 |    no
+       random |   64 |   32 |   MK |       4128 |      3962 |      16014 |        117317 |          202373 |    no
+       random |   64 |   32 |    S |       8192 |      3962 |      20078 |        263633 |          364945 |    no
+       random |   64 |   32 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.38 / 0.47, S/K 1.27 / 1.25, S/MV 2.69 / 1.99, S/MK 2.25 / 1.80
+       random |  256 |   32 |    V |      16416 |     15844 |      63948 |       2522681 |         2799473 |    no
+       random |  256 |   32 |    K |      16416 |     15844 |      63948 |        553524 |          830316 |    no
+       random |  256 |   32 |   MV |      16416 |     15844 |      63948 |        360272 |          660480 |   yes
+       random |  256 |   32 |   MK |      16416 |     15844 |      63948 |        439115 |          715907 |    no
+       random |  256 |   32 |    S |      32768 |     15840 |      80288 |        917072 |         1259224 |    no
+       random |  256 |   32 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.36 / 0.45, S/K 1.66 / 1.52, S/MV 2.55 / 1.91, S/MK 2.09 / 1.76
+        MNIST |   64 |   64 |    V |       8224 |      2039 |      14341 |       2823876 |         2902240 |    no
+        MNIST |   64 |   64 |    K |       8224 |      2039 |      14341 |        793416 |          871780 |    no
+        MNIST |   64 |   64 |   MV |       8224 |      2039 |      14341 |        391131 |          469495 |    no
+        MNIST |   64 |   64 |   MK |       8224 |      2039 |      14341 |        433247 |          511611 |    no
+        MNIST |   64 |   64 |    S |      16384 |      2035 |      22489 |        894298 |         1005254 |    no
+        MNIST |   64 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.13 / 1.15, S/MV 2.29 / 2.14, S/MK 2.06 / 1.96
+        MNIST |  128 |   64 |    V |      16416 |      4362 |      29502 |       5254725 |         5393733 |    no
+        MNIST |  128 |   64 |    K |      16416 |      4362 |      29502 |       1194572 |         1333580 |    no
+        MNIST |  128 |   64 |   MV |      16416 |      4362 |      29502 |        716636 |          855644 |    no
+        MNIST |  128 |   64 |   MK |      16416 |      4362 |      29502 |        801635 |          940643 |    no
+        MNIST |  128 |   64 |    S |      32768 |      4358 |      45842 |       1659314 |         1863682 |    no
+        MNIST |  128 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.39 / 1.40, S/MV 2.32 / 2.18, S/MK 2.07 / 1.98
+        MNIST |  256 |   64 |    V |      32800 |      8900 |      59500 |      10117191 |        10376191 |    no
+        MNIST |  256 |   64 |    K |      32800 |      8900 |      59500 |       1999956 |         2258956 |    no
+        MNIST |  256 |   64 |   MV |      32800 |      8900 |      59500 |       1368414 |         1627414 |    no
+        MNIST |  256 |   64 |   MK |      32800 |      8900 |      59500 |       1541483 |         1800483 |    no
+        MNIST |  256 |   64 |    S |      65536 |      8896 |      92224 |       3193234 |         3583130 |    no
+        MNIST |  256 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.60 / 1.59, S/MV 2.33 / 2.20, S/MK 2.07 / 1.99
+        MNIST |  500 |   64 |    V |      64032 |     17308 |     115956 |      19409583 |        19894407 |    no
+        MNIST |  500 |   64 |    K |      64032 |     17308 |     115956 |       3567045 |         4051869 |    no
+        MNIST |  500 |   64 |   MV |      64032 |     17308 |     115956 |       2632134 |         3116958 |    no
+        MNIST |  500 |   64 |   MK |      64032 |     17308 |     115956 |       2981596 |         3466420 |    no
+        MNIST |  500 |   64 |    S |     128000 |     17303 |     179909 |       6131628 |         6872264 |    no
+        MNIST |  500 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.72 / 1.70, S/MV 2.33 / 2.20, S/MK 2.06 / 1.98
+        MNIST |  128 |  256 |    V |      65568 |     14417 |     108819 |      92295483 |        92751759 |    no
+        MNIST |  128 |  256 |    K |      65568 |     14417 |     108819 |      26233412 |        26689688 |    no
+        MNIST |  128 |  256 |   MV |      65568 |     14417 |     108819 |      19092050 |        19548326 |    no
+        MNIST |  128 |  256 |   MK |      65568 |     14417 |     108819 |      19942235 |        20398511 |    no
+        MNIST |  128 |  256 |    S |     131072 |     14413 |     174311 |      32827826 |        33546070 |    no
+        MNIST |  128 |  256 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.36 / 0.36, S/K 1.25 / 1.26, S/MV 1.72 / 1.72, S/MK 1.65 / 1.64
+Fashion-MNIST |  128 |   64 |    V |      16416 |      7489 |      38883 |       5254725 |         5431257 |    no
+Fashion-MNIST |  128 |   64 |    K |      16416 |      7489 |      38883 |       1194572 |         1371104 |    no
+Fashion-MNIST |  128 |   64 |   MV |      16416 |      7489 |      38883 |        716636 |          893168 |    no
+Fashion-MNIST |  128 |   64 |   MK |      16416 |      7489 |      38883 |        801635 |          978167 |    no
+Fashion-MNIST |  128 |   64 |    S |      32768 |      7485 |      55223 |       1659314 |         1901206 |    no
+Fashion-MNIST |  128 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.39 / 1.39, S/MV 2.32 / 2.13, S/MK 2.07 / 1.94
+Fashion-MNIST |  500 |   64 |    V |      64032 |     29438 |     152346 |      19409583 |        20039967 |    no
+Fashion-MNIST |  500 |   64 |    K |      64032 |     29438 |     152346 |       3567045 |         4197429 |    no
+Fashion-MNIST |  500 |   64 |   MV |      64032 |     29438 |     152346 |       2632134 |         3262518 |    no
+Fashion-MNIST |  500 |   64 |   MK |      64032 |     29438 |     152346 |       2981596 |         3611980 |    no
+Fashion-MNIST |  500 |   64 |    S |     128000 |     29433 |     216299 |       6131628 |         7017824 |    no
+Fashion-MNIST |  500 |   64 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.32 / 0.35, S/K 1.72 / 1.67, S/MV 2.33 / 2.15, S/MK 2.06 / 1.94
+Fashion-MNIST |  128 |  256 |    V |      65568 |     25940 |     143388 |      92295483 |        92890035 |    no
+Fashion-MNIST |  128 |  256 |    K |      65568 |     25940 |     143388 |      26233412 |        26827964 |    no
+Fashion-MNIST |  128 |  256 |   MV |      65568 |     25940 |     143388 |      19092050 |        19686602 |    no
+Fashion-MNIST |  128 |  256 |   MK |      65568 |     25940 |     143388 |      19942235 |        20536787 |    no
+Fashion-MNIST |  128 |  256 |    S |     131072 |     25936 |     208880 |      32827826 |        33684346 |    no
+Fashion-MNIST |  128 |  256 | ratio of Path S to the path, execution gas / whole transaction: S/V 0.36 / 0.36, S/K 1.25 / 1.26, S/MV 1.72 / 1.71, S/MK 1.65 / 1.64
+Range over the 23 shapes, execution gas    : S/V 0.32 to 0.61, S/K 0.83 to 1.72, S/MV 1.72 to 3.11, S/MK 1.65 to 2.71
+Range over the 23 shapes, whole transaction: S/V 0.35 to 0.90, S/K 0.90 to 1.70, S/MV 1.19 to 2.20, S/MK 1.19 to 1.99
+The floor decides the gas of 11 of the 115 transactions
+CHECK, Path V  at C = 104: intrinsic gas counted here 436600, printed by gram_views 436600: equal
+CHECK, Path K  at C = 208: intrinsic gas counted here 852060, printed by gram_views 852060: equal
+CHECK, Path MV at C = 232: intrinsic gas counted here 947772, printed by gram_views 947772: equal
+CHECK, Path MK at C = 232: intrinsic gas counted here 947772, printed by gram_views 947772: equal
+CHECK, Path S  at C = 184: intrinsic gas counted here 944264, printed by gram_views 944264: equal
+
+*** TX PATHS COMPLETE: the call-data sizes add up in every dense-layer row and the 5 intrinsic-gas values are equal ***
