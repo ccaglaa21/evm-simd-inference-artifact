@@ -1,0 +1,32 @@
+PRICE ANCHOR: the gas schedule and the gas ratios under other references and under a safety margin
+Source: outputs/price_calibration_runs (first session), outputs/timed_summary.txt (measured compute gas and time)
+CHECK, the reference step without margin gives the constants of the patches and the closed forms give the measured compute gas in 9 dense-layer rows and 23 Gram rows: PASSED
+
+RATE OF THE REFERENCE (ns per gas)
+reference                    | x86-64 AVX2     | x86-64 scalar   | AArch64 NEON    | AArch64 scalar 
+reference step (paper)       |           0.726 |           0.766 |           0.726 |           0.701
+Path S, dense layer          |           0.691 |           0.762 |           0.689 |           0.678
+Path S, Gram matrix          |           0.650 |           0.698 |           0.661 |           0.655
+MULMOD                       |           3.067 |           3.265 |           3.274 |           3.275
+KECCAK256 of one word        |           5.957 |           6.110 |           5.807 |           5.785
+reference step, margin 10%   |           0.726 |           0.766 |           0.726 |           0.701
+
+SCHEDULE (XMACC_N and XMATMUL: call, entry, group of eight, strided or packed element)
+reference                    | XMACC | XRELU | XSUM32 | XMACC_N          | XMATMUL           
+reference step (paper)       |    23 |    14 |     14 | 24, 0, 12, 0     | 270, 5, 9, 6      
+Path S, dense layer          |    24 |    14 |     14 | 25, 0, 12, 0     | 272, 5, 9, 6      
+Path S, Gram matrix          |    25 |    14 |     15 | 27, 0, 13, 0     | 298, 6, 9, 6      
+MULMOD                       |     5 |     3 |      4 | 6, 0, 3, 0       | 63, 2, 2, 2       
+KECCAK256 of one word        |     3 |     2 |      2 | 3, 0, 2, 0       | 34, 1, 1, 1       
+reference step, margin 10%   |    25 |    15 |     15 | 27, 0, 13, 0     | 293, 8, 9, 7      
+
+RANGE OF THE GAS RATIO OF PATH S TO EACH PATH (Path S uses standard instructions and does not change)
+reference                    | dense S/B     | dense S/N     | dense S/M     | Gram S/V      | Gram S/K      | Gram S/MV    
+reference step (paper)       | 0.59 to 0.79  | 0.92 to 1.69  | 2.28 to 2.92  | 0.28 to 0.60  | 0.82 to 1.72  | 2.32 to 3.53 
+Path S, dense layer          | 0.57 to 0.77  | 0.91 to 1.68  | 2.28 to 2.92  | 0.27 to 0.59  | 0.81 to 1.60  | 2.32 to 3.53 
+Path S, Gram matrix          | 0.56 to 0.75  | 0.85 to 1.56  | 2.28 to 2.78  | 0.27 to 0.59  | 0.77 to 1.59  | 2.31 to 3.40 
+MULMOD                       | 1.21 to 1.56  | 2.16 to 6.62  | 10.18 to 11.20 | 1.04 to 2.24  | 1.83 to 4.07  | 10.09 to 13.11
+KECCAK256 of one word        | 1.37 to 1.79  | 2.72 to 9.85  | 20.33 to 22.03 | 1.11 to 2.41  | 2.28 to 5.07  | 20.17 to 26.15
+reference step, margin 10%   | 0.56 to 0.75  | 0.85 to 1.56  | 2.27 to 2.59  | 0.27 to 0.59  | 0.77 to 1.59  | 2.27 to 3.11 
+
+*** ANCHOR ANALYSIS COMPLETE ***
