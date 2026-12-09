@@ -151,8 +151,32 @@ int main() {
         bool ok = lanes_ok(rn, ref) && lanes_ok(rb, ref) && rn.out == rb.out;
         char d[200]; std::snprintf(d, sizeof d, "XMACC_N over 16 groups == 16 x XMACC == saturating reference (%d of 8 lanes at a clamp): %s", clamped, ok ? "yes" : "no"); report("T6", ok, d); }
 
-    // ---------------- T7: gas ----------------
-    { char d[120]; std::snprintf(d, sizeof d, "gas of every program equals the static count: %d of %d", gasok, gastot); report("T7", gasok == gastot, d); }
+    // ---------------- T7: the view instructions XMACC_V and XMATMUL ----------------
+    {   // two views of one row and 24 columns (three groups of eight), 16-bit little-endian elements behind a header.
+        // Every element of A is -32768. case 0: B = -32768, every lane gets 3 x 2^30 and clamps high.
+        // case 1: B = 32767, every lane gets 3 x -(2^30-2^15) and clamps low. case 2: lanes 0..3 as case 0 and lanes
+        // 4..7 as case 1, so the lane sum of XMATMUL is 4 x (2^31-1) + 4 x (-2^31) = -4, which is in range and exact.
+        const uint64_t A = 0, B = 0x100, DST = 0x400; bool ok = true; char got[3][40];
+        for (int cs = 0; cs < 3; ++cs) {
+            int16_t a[24], b[24]; for (int t = 0; t < 24; ++t) { a[t] = -32768; b[t] = cs == 0 ? -32768 : cs == 1 ? 32767 : (t % 8 < 4 ? -32768 : 32767); }
+            int32_t exp[8]; for (int j = 0; j < 8; ++j) exp[j] = cs == 0 ? MAXI : cs == 1 ? MINI : (j < 4 ? MAXI : MINI);
+            const uint32_t expSum = cs == 0 ? (uint32_t)MAXI : cs == 1 ? (uint32_t)MINI : (uint32_t)(int32_t)-4;
+            uint8_t hdr[32]; std::memset(hdr, 0, 32); uint64_t f[4] = {1, 24, 24, 1}; for (int i = 0; i < 4; ++i) std::memcpy(hdr + 8 * i, &f[i], 8);
+            uint8_t ea[64], eb[64]; std::memset(ea, 0, 64); std::memset(eb, 0, 64); for (int t = 0; t < 24; ++t) { std::memcpy(ea + 2 * t, &a[t], 2); std::memcpy(eb + 2 * t, &b[t], 2); }
+            Code k; k.W32(hdr); k.PUSH(A); k.MSTORE(); k.W32(ea); k.PUSH(A + 32); k.MSTORE(); k.W32(ea + 32); k.PUSH(A + 64); k.MSTORE();
+            k.W32(hdr); k.PUSH(B); k.MSTORE(); k.W32(eb); k.PUSH(B + 32); k.MSTORE(); k.W32(eb + 32); k.PUSH(B + 64); k.MSTORE();
+            Code kv = k, km = k; uint8_t accw[32]; std::memset(accw, 0, 32);
+            kv.W32(accw); kv.PUSH(0); kv.PUSH(B); kv.PUSH(0); kv.PUSH(A); kv.op(0xEA, 50 + 10 * 3); kv.PUSH(DST); kv.MSTORE(); kv.RET(DST, 32);   // row_b, off_b, row_a, off_a
+            km.PUSH(DST); km.PUSH(B); km.PUSH(A); km.op(0xE9, 270 + 5 + 9 * 3); km.RET(DST, 32);                                               // dst, off_b, off_a
+            Res rv = run(kv, GAS_BIG), rm = run(km, GAS_BIG); gascheck(kv, rv, DST + 32); gascheck(km, rm, DST + 32);
+            bool okv = lanes_ok(rv, exp); bool okm = rm.st == EVMC_SUCCESS && rm.out.size() == 32; uint32_t u = 0;
+            if (okm) { for (int i = 0; i < 28; ++i) if (rm.out[i] != 0) okm = false; for (int i = 28; i < 32; ++i) u = (u << 8) | rm.out[i]; okm = okm && u == expSum; }
+            ok = ok && okv && okm; std::snprintf(got[cs], sizeof got[cs], "%d", (int32_t)u);
+        }
+        char d[320]; std::snprintf(d, sizeof d, "XMACC_V lanes clamp to 2^31-1 and -2^31 over three groups, and XMATMUL writes %s, %s and %s (exact -4) as 32-bit patterns without sign extension: %s", got[0], got[1], got[2], ok ? "yes" : "no"); report("T7", ok, d); }
+
+    // ---------------- T8: gas ----------------
+    { char d[120]; std::snprintf(d, sizeof d, "gas of every program equals the static count: %d of %d", gasok, gastot); report("T8", gasok == gastot, d); }
 
     std::printf("\n--- SUMMARY --- %d/%d passed%s\n", pass, total, pass == total ? "  *** ALL CHECKS PASSED ***" : "  *** INSPECT ***");
     return pass == total ? 0 : 1;

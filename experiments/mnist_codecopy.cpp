@@ -16,6 +16,7 @@
 #include <evmc/mocked_host.hpp>
 #include <dlfcn.h>
 #endif
+#include "net_timing.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -320,6 +321,10 @@ int main() {
     printf("  deployment (gas schedule, not measured): %d data contracts, %lld bytes x 200 + %d x 32,000 = %lld | SLOAD layout: %d x 22,100 = %lld\n", NDATA, depBytes, NDATA, depCode, matWords, depSlots);
     if (fail) printf("\n*** AT LEAST ONE CHECK FAILED -> numbers are UNRELIABLE, do NOT record ***\n");
     else printf("\n*** ALL CHECKS PASSED -> numbers are valid ***\n");
+    if (std::getenv("NET_TIMING")) {   // execution time, see net_timing.hpp; off by default
+        std::vector<uint8_t> cds[17]; for (int N : {1, 2, 4, 8, 16}) for (int r = 0; r < N; ++r) imgWords(0, cds[N]);
+        netTiming("N", m01, [&](int N) { run(codeD, cds[N], pr, w0); });
+    }
     vm->destroy(vm); dlclose(h); return fail ? 1 : 0;
 #endif
 }

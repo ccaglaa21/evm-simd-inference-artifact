@@ -29,6 +29,8 @@ Blockchain Smart Contracts* (Gebze Technical University, May 2026).
 | `Dockerfile`, `run_selftest.sh` | isolated build of the patched interpreter and a self-test |
 | `run_all.sh` | compiles and runs the gas, accuracy and safety programs, one output file per program |
 | `run_views.sh` | three complete runs of the timed experiments on the vector build and on the scalar fallback build |
+| `run_autovec.sh` | three runs of the same timed experiments on a fifth build per machine: default compile options, auto-vectorizer on, no hand-written vector path (`outputs/autovec_runs/`, analysed by `training/price_autovec.py`) |
+| `run_nettime.sh` | three runs of the four network contracts (Paths S, N, N16, M) with their timing block on the vector, scalar fallback and auto-vectorized builds (`outputs/net_runs/`, summarised by `training/net_time_summary.py`) |
 | `compare_outputs.sh` | compares the outputs of a run on another machine with `outputs/`, file by file |
 | `.github/workflows/arm64.yml` | builds and runs everything on a 64-bit ARM runner of GitHub Actions and compares the outputs with `outputs/` |
 | `outputs/` | outputs of the reported runs (see *Machines and runs*) |
