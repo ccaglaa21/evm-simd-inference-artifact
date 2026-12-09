@@ -33,6 +33,7 @@ Blockchain Smart Contracts* (Gebze Technical University, May 2026).
 | `run_autovec.sh` | three runs of the same timed experiments on a fifth build per machine: default compile options, auto-vectorizer on, no hand-written vector path (`outputs/autovec_runs/`, analysed by `training/price_autovec.py`) |
 | `run_nettime.sh` | three runs of the four network contracts (Paths S, N, N16, M) with their timing block on the vector, scalar fallback and auto-vectorized builds (`outputs/net_runs/`, summarised by `training/net_time_summary.py`) |
 | `run_pre.sh` | three runs of the precompile measurement on the same three builds: `pre_bench` (XMATMUL and a reference precompile with the same row kernel on the same shapes) and the network contracts of Path M and Path P (`outputs/pre_runs/`, analysed by `training/price_precompile.py`) |
+| `run_extra.sh` | three runs of the additional timed cases (`price_extra`): `XMACC_V` and `XMATMUL` with a partial last group, the standard instructions on an unpatched evmone and, on x86-64, a scalar build compiled for the native instruction set (`outputs/extra_runs/`, analysed by `training/price_extra.py`, which also reads a pinned session of `run_views.sh` in `outputs/pinned_runs/`) |
 | `compare_outputs.sh` | compares the outputs of a run on another machine with `outputs/`, file by file |
 | `.github/workflows/arm64.yml` | builds and runs everything on a 64-bit ARM runner of GitHub Actions and compares the outputs with `outputs/` |
 | `outputs/` | outputs of the reported runs (see *Machines and runs*) |

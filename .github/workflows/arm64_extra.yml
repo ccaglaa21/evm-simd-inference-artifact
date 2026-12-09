@@ -1,0 +1,44 @@
+# Runs run_extra.sh on a 64-bit ARM machine (GitHub-hosted runner): the additional timed cases (rows with a partial
+# last group) on the NEON build and the scalar fallback build, and the cases of standard instructions on an unpatched
+# evmone. Started by hand only. It commits outputs/extra_runs/arm64_* and nothing else.
+name: arm64-extra
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: |
+          uname -m
+          lscpu | grep -E "Architecture|Model name|Vendor ID" | cut -c1-300
+      - name: Build the image
+        run: docker build -t evmone-simd .
+      - name: Additional timed cases, three runs
+        run: |
+          mkdir -p out_extra
+          docker run --rm -v "$PWD/out_extra:/out" evmone-simd sh /work/evmone/run_extra.sh > run_extra.log 2>&1 || { tail -n 40 run_extra.log; exit 1; }
+          tail -n 30 run_extra.log
+      - name: Collect the outputs
+        run: |
+          mkdir -p outputs/extra_runs
+          cp out_extra/arm64_*.txt outputs/extra_runs/
+          { uname -m; lscpu; } > outputs/extra_runs/arm64_MACHINE.txt
+          ls -la outputs/extra_runs
+      - name: Commit the outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/extra_runs/arm64_*
+          git commit -m "Outputs of the 64-bit ARM runner (additional timed cases), written by the arm64-extra workflow"
+          git push
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out_arm64_extra
+          path: outputs/extra_runs
