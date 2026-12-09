@@ -1,0 +1,58 @@
+EXECUTION TIME OF THE NETWORK CONTRACTS (MNIST, weights as contract code), medians of three runs
+Source: outputs/net_runs/<machine>_run<1,2,3>_net_<path>_<build>.txt (run_nettime.sh)
+
+============ x86-64 AVX2 ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.32907 |         5.14965 |              0.321372 |       1.00 |       427813 |       1.00 |   9.1%
+    N |        0.08672 |         1.23425 |              0.076502 |       4.20 |       220748 |       1.94 |   6.2%
+  N16 |        0.08299 |         1.27101 |              0.079201 |       4.06 |       223141 |       1.92 |   4.4%
+    M |        0.06491 |         0.95794 |              0.059535 |       5.40 |       165043 |       2.59 |   1.9%
+ns per gas of the marginal cost: Path S 0.751, Path N 0.347, Path N16 0.355, Path M 0.361
+time ratio divided by gas ratio: S/N 2.17, S/N16 2.12, S/M 2.08
+
+============ x86-64 scalar fallback ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.31659 |         4.89965 |              0.305659 |       1.00 |       427813 |       1.00 |   7.3%
+    N |        0.16310 |         2.44696 |              0.152257 |       2.01 |       220748 |       1.94 |   7.4%
+  N16 |        0.18327 |         2.86954 |              0.179056 |       1.71 |       223141 |       1.92 |   3.7%
+    M |        0.11510 |         1.79363 |              0.111928 |       2.73 |       165043 |       2.59 |   4.8%
+ns per gas of the marginal cost: Path S 0.714, Path N 0.690, Path N16 0.802, Path M 0.678
+time ratio divided by gas ratio: S/N 1.04, S/N16 0.89, S/M 1.05
+
+============ x86-64 auto-vectorized ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.33999 |         5.26693 |              0.328463 |       1.00 |       427813 |       1.00 |   2.2%
+    N |        0.17622 |         2.64552 |              0.164620 |       2.00 |       220748 |       1.94 |   4.2%
+  N16 |        0.18357 |         2.84509 |              0.177435 |       1.85 |       223141 |       1.92 |   4.2%
+    M |        0.11683 |         1.78514 |              0.111363 |       2.95 |       165043 |       2.59 |   0.4%
+ns per gas of the marginal cost: Path S 0.768, Path N 0.746, Path N16 0.795, Path M 0.675
+time ratio divided by gas ratio: S/N 1.03, S/N16 0.97, S/M 1.14
+
+============ AArch64 NEON ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.24483 |         3.71729 |              0.231498 |       1.00 |       427813 |       1.00 |   0.0%
+    N |        0.07221 |         0.98987 |              0.061177 |       3.78 |       220748 |       1.94 |   0.2%
+  N16 |        0.06494 |         0.95597 |              0.059400 |       3.90 |       223141 |       1.92 |   0.1%
+    M |        0.03623 |         0.50035 |              0.030945 |       7.48 |       165043 |       2.59 |   0.4%
+ns per gas of the marginal cost: Path S 0.541, Path N 0.277, Path N16 0.266, Path M 0.187
+time ratio divided by gas ratio: S/N 1.95, S/N16 2.03, S/M 2.89
+
+============ AArch64 scalar fallback ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.24105 |         3.65501 |              0.227597 |       1.00 |       427813 |       1.00 |   0.3%
+    N |        0.11968 |         1.74472 |              0.108336 |       2.10 |       220748 |       1.94 |   0.1%
+  N16 |        0.12314 |         1.88488 |              0.117449 |       1.94 |       223141 |       1.92 |   1.1%
+    M |        0.07839 |         1.17605 |              0.073177 |       3.11 |       165043 |       2.59 |   0.4%
+ns per gas of the marginal cost: Path S 0.532, Path N 0.491, Path N16 0.526, Path M 0.443
+time ratio divided by gas ratio: S/N 1.08, S/N16 1.01, S/M 1.20
+
+============ AArch64 auto-vectorized ============
+ path |    ms, 1 image |   ms, 16 images | marginal ms per image | time S/path | marginal gas | gas S/path | spread
+    S |        0.24260 |         3.68241 |              0.229330 |       1.00 |       427813 |       1.00 |   0.1%
+    N |        0.12100 |         1.76818 |              0.109812 |       2.09 |       220748 |       1.94 |   0.6%
+  N16 |        0.12618 |         1.93613 |              0.120664 |       1.90 |       223141 |       1.92 |   0.2%
+    M |        0.07875 |         1.18278 |              0.073599 |       3.12 |       165043 |       2.59 |   0.1%
+ns per gas of the marginal cost: Path S 0.536, Path N 0.497, Path N16 0.541, Path M 0.446
+time ratio divided by gas ratio: S/N 1.08, S/N16 0.99, S/M 1.20
+
+*** NET TIME SUMMARY COMPLETE: every run passed its checks and the marginal gas is the same in all runs ***

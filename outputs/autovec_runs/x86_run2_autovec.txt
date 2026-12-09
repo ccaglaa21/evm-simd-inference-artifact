@@ -1,0 +1,286 @@
+---- I = 16 ----
+Bytecode: S=4682 B=2959 N=1938 N16=1936 M=31 bytes | calldata 24832 bytes | 128 neurons x 16 inputs = 2048 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 2253 (8-lane map) | gas 1317 (16-lane map) | gas 1331 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 11661
+  [S total] med=0.0000087 s  min=0.0000081  max=0.0000096  CV=3.0%  (samples=31, inner-reps=907)
+  [S analysis] med=0.0000023 s  min=0.0000023  max=0.0000024  CV=0.9%  (samples=31, inner-reps=3753)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 14157
+  [B total] med=0.0000081 s  min=0.0000077  max=0.0000082  CV=1.2%  (samples=31, inner-reps=1285)
+  [B analysis] med=0.0000015 s  min=0.0000015  max=0.0000016  CV=1.1%  (samples=31, inner-reps=5435)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 12493
+  [N total] med=0.0000104 s  min=0.0000103  max=0.0000104  CV=0.4%  (samples=31, inner-reps=988)
+  [N analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=0.8%  (samples=31, inner-reps=7447)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 12581
+  [N16 total] med=0.0000094 s  min=0.0000090  max=0.0000095  CV=0.9%  (samples=31, inner-reps=1117)
+  [N16 analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.1%  (samples=31, inner-reps=7458)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 4554
+  [M total] med=0.0000027 s  min=0.0000026  max=0.0000029  CV=1.6%  (samples=31, inner-reps=3993)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=0.9%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 4554 | measured 4554: equal
+  [H total] med=0.0000004 s  min=0.0000004  max=0.0000004  CV=1.2%  (samples=31, inner-reps=8518)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.1%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000002 s  min=0.0000002  max=0.0000003  CV=1.0%  (samples=31, inner-reps=11849)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.0%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000003 s  min=0.0000003  max=0.0000003  CV=0.9%  (samples=31, inner-reps=20000)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.7%  (samples=31, inner-reps=20000)
+---- I = 32 ----
+Bytecode: S=7000 B=5010 N=1941 N16=1940 M=31 bytes | calldata 49600 bytes | 128 neurons x 32 inputs = 4096 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 4320 (8-lane map) | gas 2253 (16-lane map) | gas 2268 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 18883
+  [S total] med=0.0000144 s  min=0.0000142  max=0.0000154  CV=1.3%  (samples=31, inner-reps=679)
+  [S analysis] med=0.0000034 s  min=0.0000034  max=0.0000036  CV=1.1%  (samples=31, inner-reps=2627)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 25184
+  [B total] med=0.0000143 s  min=0.0000137  max=0.0000145  CV=0.9%  (samples=31, inner-reps=718)
+  [B analysis] med=0.0000025 s  min=0.0000025  max=0.0000026  CV=1.1%  (samples=31, inner-reps=3425)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 17632
+  [N total] med=0.0000127 s  min=0.0000125  max=0.0000128  CV=0.5%  (samples=31, inner-reps=808)
+  [N analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.0%  (samples=31, inner-reps=7257)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 16589
+  [N16 total] med=0.0000120 s  min=0.0000115  max=0.0000121  CV=0.9%  (samples=31, inner-reps=892)
+  [N16 analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.0%  (samples=31, inner-reps=7268)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 7795
+  [M total] med=0.0000044 s  min=0.0000042  max=0.0000046  CV=1.6%  (samples=31, inner-reps=2466)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=0.8%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 7795 | measured 7795: equal
+  [H total] med=0.0000006 s  min=0.0000006  max=0.0000006  CV=1.3%  (samples=31, inner-reps=5852)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.2%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000003 s  min=0.0000003  max=0.0000004  CV=1.8%  (samples=31, inner-reps=7452)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.1%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000003 s  min=0.0000003  max=0.0000003  CV=1.2%  (samples=31, inner-reps=16234)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.3%  (samples=31, inner-reps=20000)
+---- I = 64 ----
+Bytecode: S=11639 B=9112 N=1944 N16=1944 M=33 bytes | calldata 99136 bytes | 128 neurons x 64 inputs = 8192 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 9234 (8-lane map) | gas 4320 (16-lane map) | gas 4337 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 34107
+  [S total] med=0.0000252 s  min=0.0000251  max=0.0000257  CV=0.4%  (samples=31, inner-reps=387)
+  [S analysis] med=0.0000056 s  min=0.0000055  max=0.0000058  CV=1.0%  (samples=31, inner-reps=1645)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 48018
+  [B total] med=0.0000274 s  min=0.0000262  max=0.0000277  CV=0.9%  (samples=31, inner-reps=372)
+  [B analysis] med=0.0000045 s  min=0.0000045  max=0.0000048  CV=1.3%  (samples=31, inner-reps=1961)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 28690
+  [N total] med=0.0000179 s  min=0.0000175  max=0.0000183  CV=0.8%  (samples=31, inner-reps=586)
+  [N analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.1%  (samples=31, inner-reps=7332)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 24800
+  [N16 total] med=0.0000169 s  min=0.0000161  max=0.0000170  CV=1.0%  (samples=31, inner-reps=636)
+  [N16 analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.0%  (samples=31, inner-reps=7327)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 14472
+  [M total] med=0.0000077 s  min=0.0000073  max=0.0000079  CV=1.2%  (samples=31, inner-reps=1427)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.0%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 14472 | measured 14472: equal
+  [H total] med=0.0000016 s  min=0.0000015  max=0.0000017  CV=1.5%  (samples=31, inner-reps=2452)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.6%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000006 s  min=0.0000005  max=0.0000006  CV=1.9%  (samples=31, inner-reps=5255)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.7%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000006 s  min=0.0000006  max=0.0000006  CV=1.1%  (samples=31, inner-reps=9709)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.9%  (samples=31, inner-reps=20000)
+---- I = 128 ----
+Bytecode: S=22211 B=18474 N=2075 N16=1947 M=36 bytes | calldata 198208 bytes | 128 neurons x 128 inputs = 16384 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 22182 (8-lane map) | gas 9234 (16-lane map) | gas 9255 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 67676
+  [S total] med=0.0000486 s  min=0.0000484  max=0.0000506  CV=0.8%  (samples=31, inner-reps=191)
+  [S analysis] med=0.0000114 s  min=0.0000113  max=0.0000120  CV=1.0%  (samples=31, inner-reps=938)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 96806
+  [B total] med=0.0000536 s  min=0.0000513  max=0.0000543  CV=1.0%  (samples=31, inner-reps=192)
+  [B analysis] med=0.0000093 s  min=0.0000093  max=0.0000099  CV=1.3%  (samples=31, inner-reps=887)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 53926
+  [N total] med=0.0000276 s  min=0.0000270  max=0.0000278  CV=0.5%  (samples=31, inner-reps=382)
+  [N analysis] med=0.0000012 s  min=0.0000011  max=0.0000012  CV=0.9%  (samples=31, inner-reps=7210)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 42002
+  [N16 total] med=0.0000269 s  min=0.0000255  max=0.0000271  CV=1.1%  (samples=31, inner-reps=403)
+  [N16 analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.0%  (samples=31, inner-reps=7588)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 28606
+  [M total] med=0.0000150 s  min=0.0000139  max=0.0000154  CV=1.6%  (samples=31, inner-reps=741)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.1%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 28606 | measured 28606: equal
+  [H total] med=0.0000033 s  min=0.0000032  max=0.0000035  CV=1.5%  (samples=31, inner-reps=1221)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.1%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000016 s  min=0.0000015  max=0.0000018  CV=3.3%  (samples=31, inner-reps=905)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.3%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000016 s  min=0.0000016  max=0.0000017  CV=1.6%  (samples=31, inner-reps=3964)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.5%  (samples=31, inner-reps=20000)
+---- I = 256 ----
+Bytecode: S=44867 B=38970 N=2139 N16=2078 M=39 bytes | calldata 396352 bytes | 128 neurons x 256 inputs = 32768 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 60560 (8-lane map) | gas 22182 (16-lane map) | gas 22211 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 147293
+  [S total] med=0.0000934 s  min=0.0000929  max=0.0000983  CV=1.0%  (samples=31, inner-reps=99)
+  [S analysis] med=0.0000203 s  min=0.0000202  max=0.0000214  CV=1.0%  (samples=31, inner-reps=459)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 206864
+  [B total] med=0.0001048 s  min=0.0001001  max=0.0001060  CV=1.0%  (samples=31, inner-reps=106)
+  [B analysis] med=0.0000182 s  min=0.0000182  max=0.0000193  CV=1.1%  (samples=31, inner-reps=506)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 116880
+  [N total] med=0.0000468 s  min=0.0000449  max=0.0000472  CV=0.8%  (samples=31, inner-reps=227)
+  [N analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.3%  (samples=31, inner-reps=6667)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 79526
+  [N16 total] med=0.0000470 s  min=0.0000445  max=0.0000472  CV=1.0%  (samples=31, inner-reps=232)
+  [N16 analysis] med=0.0000012 s  min=0.0000011  max=0.0000012  CV=1.2%  (samples=31, inner-reps=7321)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 59994
+  [M total] med=0.0000289 s  min=0.0000270  max=0.0000291  CV=1.2%  (samples=31, inner-reps=378)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.2%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 59994 | measured 59994: equal
+  [H total] med=0.0000063 s  min=0.0000062  max=0.0000067  CV=1.6%  (samples=31, inner-reps=691)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.0%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000034 s  min=0.0000033  max=0.0000037  CV=2.2%  (samples=31, inner-reps=1395)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.8%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000034 s  min=0.0000033  max=0.0000037  CV=1.9%  (samples=31, inner-reps=1581)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.2%  (samples=31, inner-reps=20000)
+---- I = 512 ----
+Bytecode: S=90947 B=79962 N=2171 N16=2142 M=39 bytes | calldata 792640 bytes | 128 neurons x 512 inputs = 65536 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 187238 (8-lane map) | gas 60560 (16-lane map) | gas 60605 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 357987
+  [S total] med=0.0001903 s  min=0.0001887  max=0.0001946  CV=0.6%  (samples=31, inner-reps=51)
+  [S analysis] med=0.0000393 s  min=0.0000390  max=0.0000414  CV=1.1%  (samples=31, inner-reps=238)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 476902
+  [B total] med=0.0002076 s  min=0.0001976  max=0.0002128  CV=1.1%  (samples=31, inner-reps=54)
+  [B analysis] med=0.0000348 s  min=0.0000347  max=0.0000371  CV=1.2%  (samples=31, inner-reps=250)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 292710
+  [N total] med=0.0000854 s  min=0.0000837  max=0.0000871  CV=0.6%  (samples=31, inner-reps=125)
+  [N analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.3%  (samples=31, inner-reps=7088)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 167056
+  [N16 total] med=0.0000855 s  min=0.0000810  max=0.0000859  CV=1.0%  (samples=31, inner-reps=128)
+  [N16 analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.3%  (samples=31, inner-reps=7169)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 135252
+  [M total] med=0.0000565 s  min=0.0000529  max=0.0000572  CV=1.3%  (samples=31, inner-reps=198)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.7%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 135252 | measured 135252: equal
+  [H total] med=0.0000125 s  min=0.0000122  max=0.0000137  CV=2.0%  (samples=31, inner-reps=280)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.3%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000064 s  min=0.0000063  max=0.0000071  CV=2.2%  (samples=31, inner-reps=685)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.9%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000064 s  min=0.0000063  max=0.0000071  CV=2.1%  (samples=31, inner-reps=863)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.8%  (samples=31, inner-reps=20000)
+---- I = 784 ----
+Bytecode: S=140627 B=123516 N=2182 N16=2164 M=39 bytes | calldata 1213696 bytes | 128 neurons x 784 inputs = 100352 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 394767 (8-lane map) | gas 119569 (16-lane map) | gas 119632 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 656224
+  [S total] med=0.0002925 s  min=0.0002905  max=0.0002972  CV=0.6%  (samples=31, inner-reps=35)
+  [S analysis] med=0.0000592 s  min=0.0000589  max=0.0000617  CV=1.0%  (samples=31, inner-reps=158)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 836751
+  [B total] med=0.0003219 s  min=0.0003107  max=0.0003250  CV=0.8%  (samples=31, inner-reps=34)
+  [B analysis] med=0.0000519 s  min=0.0000516  max=0.0000549  CV=1.1%  (samples=31, inner-reps=173)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 552463
+  [N total] med=0.0001298 s  min=0.0001242  max=0.0001307  CV=0.8%  (samples=31, inner-reps=84)
+  [N analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.2%  (samples=31, inner-reps=6766)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 278289
+  [N16 total] med=0.0001270 s  min=0.0001198  max=0.0001294  CV=1.2%  (samples=31, inner-reps=86)
+  [N16 analysis] med=0.0000011 s  min=0.0000011  max=0.0000012  CV=1.3%  (samples=31, inner-reps=7397)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 233447
+  [M total] med=0.0000851 s  min=0.0000794  max=0.0000869  CV=1.4%  (samples=31, inner-reps=132)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.0%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 233447 | measured 233447: equal
+  [H total] med=0.0000218 s  min=0.0000215  max=0.0000235  CV=1.6%  (samples=31, inner-reps=222)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.9%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000097 s  min=0.0000094  max=0.0000108  CV=2.4%  (samples=31, inner-reps=476)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.3%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000098 s  min=0.0000095  max=0.0000109  CV=2.1%  (samples=31, inner-reps=536)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.6%  (samples=31, inner-reps=20000)
+---- I = 1024 ----
+Bytecode: S=183107 B=161946 N=2187 N16=2174 M=39 bytes | calldata 1585216 bytes | 128 neurons x 1024 inputs = 131072 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 640286 (8-lane map) | gas 187238 (16-lane map) | gas 187315 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 979068
+  [S total] med=0.0003857 s  min=0.0003837  max=0.0003914  CV=0.5%  (samples=31, inner-reps=26)
+  [S analysis] med=0.0000768 s  min=0.0000760  max=0.0000804  CV=1.0%  (samples=31, inner-reps=119)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 1216670
+  [B total] med=0.0004247 s  min=0.0004128  max=0.0004342  CV=0.9%  (samples=31, inner-reps=26)
+  [B analysis] med=0.0000671 s  min=0.0000666  max=0.0000712  CV=1.1%  (samples=31, inner-reps=133)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 844062
+  [N total] med=0.0001707 s  min=0.0001621  max=0.0001746  CV=1.1%  (samples=31, inner-reps=63)
+  [N analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.2%  (samples=31, inner-reps=6808)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 392038
+  [N16 total] med=0.0001652 s  min=0.0001558  max=0.0001694  CV=1.3%  (samples=31, inner-reps=66)
+  [N16 analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.1%  (samples=31, inner-reps=7098)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 335690
+  [M total] med=0.0001102 s  min=0.0001025  max=0.0001107  CV=1.3%  (samples=31, inner-reps=102)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=0.9%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 335690 | measured 335690: equal
+  [H total] med=0.0000326 s  min=0.0000320  max=0.0000349  CV=1.5%  (samples=31, inner-reps=151)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.1%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000127 s  min=0.0000125  max=0.0000139  CV=1.9%  (samples=31, inner-reps=326)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.2%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000126 s  min=0.0000123  max=0.0000139  CV=2.2%  (samples=31, inner-reps=396)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.6%  (samples=31, inner-reps=20000)
+---- I = 2048 ----
+Bytecode: S=367427 B=325914 N=2323 N16=2190 M=39 bytes | calldata 3170368 bytes | 128 neurons x 2048 inputs = 262144 multiply-accumulates
+  [H] harness (copies and return only): PASSED | gas 2345150 (8-lane map) | gas 640286 (16-lane map) | gas 640428 (matrix-view map)
+  [S] bit-exact against the C++ reference (128 outputs): PASSED | gas 3019996
+  [S total] med=0.0007968 s  min=0.0007906  max=0.0008192  CV=0.8%  (samples=31, inner-reps=13)
+  [S analysis] med=0.0001519 s  min=0.0001505  max=0.0001581  CV=0.9%  (samples=31, inner-reps=59)
+  [B] bit-exact against the C++ reference (128 outputs): PASSED | gas 3494974
+  [B total] med=0.0008834 s  min=0.0008529  max=0.0008978  CV=1.0%  (samples=31, inner-reps=12)
+  [B analysis] med=0.0001318 s  min=0.0001310  max=0.0001394  CV=1.1%  (samples=31, inner-reps=67)
+  [N] bit-exact against the C++ reference (128 outputs): PASSED | gas 2745534
+  [N total] med=0.0003552 s  min=0.0003409  max=0.0003641  CV=0.9%  (samples=31, inner-reps=30)
+  [N analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.5%  (samples=31, inner-reps=6208)
+  [N16] bit-exact against the C++ reference (128 outputs): PASSED | gas 1041694
+  [N16 total] med=0.0003307 s  min=0.0003189  max=0.0003342  CV=0.7%  (samples=31, inner-reps=32)
+  [N16 analysis] med=0.0000012 s  min=0.0000012  max=0.0000012  CV=1.4%  (samples=31, inner-reps=6274)
+  [M] bit-exact against the C++ reference (128 outputs): PASSED | gas 936259
+  [M total] med=0.0002253 s  min=0.0002127  max=0.0002279  CV=1.1%  (samples=31, inner-reps=50)
+  [M analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.0%  (samples=31, inner-reps=20000)
+  [M] static gas count of the program (copies, one XMATMUL, memory): 936259 | measured 936259: equal
+  [H total] med=0.0000871 s  min=0.0000853  max=0.0000944  CV=2.9%  (samples=31, inner-reps=57)
+  [H analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.9%  (samples=31, inner-reps=20000)
+  [H16 total] med=0.0000320 s  min=0.0000310  max=0.0000366  CV=2.9%  (samples=31, inner-reps=123)
+  [H16 analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.7%  (samples=31, inner-reps=20000)
+  [Hm total] med=0.0000328 s  min=0.0000319  max=0.0000373  CV=2.7%  (samples=31, inner-reps=146)
+  [Hm analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.8%  (samples=31, inner-reps=20000)
+
+[CHECK] I = 784 reproduces the gas of rowmacc_wallclock (656224, 836751, 552463, 278289): PASSED
+
+================ ROW-LENGTH SCALING (128 neurons x I inputs) ================
+TOTAL GAS (identical on every build)
+     I |    mult-acc |        gas S |        gas B |        gas N |      gas N16 |        gas M |  S/N |  B/N | S/N16 |   S/M
+    16 |        2048 |        11661 |        14157 |        12493 |        12581 |         4554 | 0.93 | 1.13 |  0.93 |  2.56
+    32 |        4096 |        18883 |        25184 |        17632 |        16589 |         7795 | 1.07 | 1.43 |  1.14 |  2.42
+    64 |        8192 |        34107 |        48018 |        28690 |        24800 |        14472 | 1.19 | 1.67 |  1.38 |  2.36
+   128 |       16384 |        67676 |        96806 |        53926 |        42002 |        28606 | 1.25 | 1.80 |  1.61 |  2.37
+   256 |       32768 |       147293 |       206864 |       116880 |        79526 |        59994 | 1.26 | 1.77 |  1.85 |  2.46
+   512 |       65536 |       357987 |       476902 |       292710 |       167056 |       135252 | 1.22 | 1.63 |  2.14 |  2.65
+   784 |      100352 |       656224 |       836751 |       552463 |       278289 |       233447 | 1.19 | 1.51 |  2.36 |  2.81
+  1024 |      131072 |       979068 |      1216670 |       844062 |       392038 |       335690 | 1.16 | 1.44 |  2.50 |  2.92
+  2048 |      262144 |      3019996 |      3494974 |      2745534 |      1041694 |       936259 | 1.10 | 1.27 |  2.90 |  3.23
+COMPUTE GAS = total gas minus harness gas (identical on every build)
+     I |  harness 8 | harness 16 |  harness M |    compute S |    compute B |    compute N |  compute N16 |    compute M |  S/N |  B/N | S/N16 |   S/M |   N/M | N gas/MAC | N16 gas/MAC | M gas/MAC
+    16 |       2253 |       1317 |       1331 |         9408 |        11904 |        10240 |        11264 |         3223 | 0.92 | 1.16 |  0.84 |  2.92 |  3.18 |     5.000 |       5.500 |     1.574
+    32 |       4320 |       2253 |       2268 |        14563 |        20864 |        13312 |        14336 |         5527 | 1.09 | 1.57 |  1.02 |  2.63 |  2.41 |     3.250 |       3.500 |     1.349
+    64 |       9234 |       4320 |       4337 |        24873 |        38784 |        19456 |        20480 |        10135 | 1.28 | 1.99 |  1.21 |  2.45 |  1.92 |     2.375 |       2.500 |     1.237
+   128 |      22182 |       9234 |       9255 |        45494 |        74624 |        31744 |        32768 |        19351 | 1.43 | 2.35 |  1.39 |  2.35 |  1.64 |     1.938 |       2.000 |     1.181
+   256 |      60560 |      22182 |      22211 |        86733 |       146304 |        56320 |        57344 |        37783 | 1.54 | 2.60 |  1.51 |  2.30 |  1.49 |     1.719 |       1.750 |     1.153
+   512 |     187238 |      60560 |      60605 |       170749 |       289664 |       105472 |       106496 |        74647 | 1.62 | 2.75 |  1.60 |  2.29 |  1.41 |     1.609 |       1.625 |     1.139
+   784 |     394767 |     119569 |     119632 |       261457 |       441984 |       157696 |       158720 |       113815 | 1.66 | 2.80 |  1.65 |  2.30 |  1.39 |     1.571 |       1.582 |     1.134
+  1024 |     640286 |     187238 |     187315 |       338782 |       576384 |       203776 |       204800 |       148375 | 1.66 | 2.83 |  1.65 |  2.28 |  1.37 |     1.555 |       1.562 |     1.132
+  2048 |    2345150 |     640286 |     640428 |       674846 |      1149824 |       400384 |       401408 |       295831 | 1.69 | 2.87 |  1.68 |  2.28 |  1.35 |     1.527 |       1.531 |     1.129
+TIME, TOTAL of one call in ms (median; bytecode analysis, copies, computation and return)
+     I |        S |        B |        N |      N16 |        M | copy-return 8 | copy-return 16 | copy-return M
+    16 |   0.0087 |   0.0081 |   0.0104 |   0.0094 |   0.0027 |        0.0004 |         0.0002 |        0.0003
+    32 |   0.0144 |   0.0143 |   0.0127 |   0.0120 |   0.0044 |        0.0006 |         0.0003 |        0.0003
+    64 |   0.0252 |   0.0274 |   0.0179 |   0.0169 |   0.0077 |        0.0016 |         0.0006 |        0.0006
+   128 |   0.0486 |   0.0536 |   0.0276 |   0.0269 |   0.0150 |        0.0033 |         0.0016 |        0.0016
+   256 |   0.0934 |   0.1048 |   0.0468 |   0.0470 |   0.0289 |        0.0063 |         0.0034 |        0.0034
+   512 |   0.1903 |   0.2076 |   0.0854 |   0.0855 |   0.0565 |        0.0125 |         0.0064 |        0.0064
+   784 |   0.2925 |   0.3219 |   0.1298 |   0.1270 |   0.0851 |        0.0218 |         0.0097 |        0.0098
+  1024 |   0.3857 |   0.4247 |   0.1707 |   0.1652 |   0.1102 |        0.0326 |         0.0127 |        0.0126
+  2048 |   0.7968 |   0.8834 |   0.3552 |   0.3307 |   0.2253 |        0.0871 |         0.0320 |        0.0328
+TIME, ANALYSIS in ms (median; the same bytecode behind a STOP: code analysis and call setup, nothing executed) and its share of the total
+     I |        S |        B |        N |      N16 |        M | share S | share B | share N | share N16 | share M
+    16 |   0.0023 |   0.0015 |   0.0011 |   0.0011 |   0.0000 |   26.7% |   19.0% |   10.9% |     12.0% |    1.5%
+    32 |   0.0034 |   0.0025 |   0.0011 |   0.0011 |   0.0000 |   23.7% |   17.5% |    9.0% |      9.6% |    0.9%
+    64 |   0.0056 |   0.0045 |   0.0011 |   0.0011 |   0.0000 |   22.3% |   16.5% |    6.4% |      6.8% |    0.5%
+   128 |   0.0114 |   0.0093 |   0.0012 |   0.0011 |   0.0000 |   23.5% |   17.4% |    4.2% |      4.3% |    0.3%
+   256 |   0.0203 |   0.0182 |   0.0012 |   0.0012 |   0.0000 |   21.8% |   17.4% |    2.5% |      2.4% |    0.1%
+   512 |   0.0393 |   0.0348 |   0.0012 |   0.0012 |   0.0000 |   20.6% |   16.8% |    1.3% |      1.3% |    0.1%
+   784 |   0.0592 |   0.0519 |   0.0012 |   0.0011 |   0.0000 |   20.2% |   16.1% |    0.9% |      0.9% |    0.0%
+  1024 |   0.0768 |   0.0671 |   0.0012 |   0.0012 |   0.0000 |   19.9% |   15.8% |    0.7% |      0.7% |    0.0%
+  2048 |   0.1519 |   0.1318 |   0.0012 |   0.0012 |   0.0000 |   19.1% |   14.9% |    0.3% |      0.3% |    0.0%
+TIME, COMPUTE in ms = (total - analysis) of the path minus (total - analysis) of its copy-and-return program
+     I |        S |        B |        N |      N16 |        M |   S/N |   B/N | S/N16 |   S/M |   N/M | ns/MAC S | ns/MAC B | ns/MAC N | ns/MAC N16 | ns/MAC M | ns/gas S | ns/gas B | ns/gas N | ns/gas N16 | ns/gas M
+    16 |   0.0060 |   0.0062 |   0.0089 |   0.0081 |   0.0025 |  0.68 |  0.70 |  0.75 |  2.43 |  3.59 |    2.950 |    3.040 |    4.350 |      3.952 |    1.212 |    0.642 |    0.523 |    0.870 |      0.719 |    0.770
+    32 |   0.0104 |   0.0112 |   0.0110 |   0.0106 |   0.0041 |  0.94 |  1.02 |  0.98 |  2.56 |  2.71 |    2.541 |    2.746 |    2.692 |      2.580 |    0.993 |    0.715 |    0.539 |    0.828 |      0.737 |    0.736
+    64 |   0.0180 |   0.0213 |   0.0152 |   0.0152 |   0.0072 |  1.18 |  1.40 |  1.19 |  2.51 |  2.12 |    2.203 |    2.602 |    1.860 |      1.858 |    0.877 |    0.725 |    0.550 |    0.783 |      0.743 |    0.709
+   128 |   0.0339 |   0.0410 |   0.0233 |   0.0242 |   0.0134 |  1.46 |  1.76 |  1.40 |  2.54 |  1.74 |    2.071 |    2.503 |    1.419 |      1.479 |    0.815 |    0.746 |    0.550 |    0.732 |      0.740 |    0.690
+   256 |   0.0668 |   0.0803 |   0.0393 |   0.0425 |   0.0255 |  1.70 |  2.04 |  1.57 |  2.62 |  1.54 |    2.039 |    2.449 |    1.200 |      1.297 |    0.779 |    0.770 |    0.549 |    0.698 |      0.741 |    0.676
+   512 |   0.1385 |   0.1603 |   0.0718 |   0.0779 |   0.0501 |  1.93 |  2.23 |  1.78 |  2.76 |  1.43 |    2.114 |    2.446 |    1.095 |      1.189 |    0.765 |    0.811 |    0.553 |    0.681 |      0.732 |    0.671
+   784 |   0.2115 |   0.2483 |   0.1069 |   0.1163 |   0.0754 |  1.98 |  2.32 |  1.82 |  2.81 |  1.42 |    2.108 |    2.474 |    1.066 |      1.159 |    0.751 |    0.809 |    0.562 |    0.678 |      0.733 |    0.662
+  1024 |   0.2764 |   0.3251 |   0.1370 |   0.1513 |   0.0976 |  2.02 |  2.37 |  1.83 |  2.83 |  1.40 |    2.109 |    2.480 |    1.045 |      1.155 |    0.745 |    0.816 |    0.564 |    0.672 |      0.739 |    0.658
+  2048 |   0.5578 |   0.6645 |   0.2669 |   0.2976 |   0.1925 |  2.09 |  2.49 |  1.87 |  2.90 |  1.39 |    2.128 |    2.535 |    1.018 |      1.135 |    0.734 |    0.827 |    0.578 |    0.667 |      0.741 |    0.651
+
+*** ALL CHECKS PASSED -> gas is valid; timing numbers are valid for this build ***

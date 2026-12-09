@@ -1,0 +1,47 @@
+A PRECOMPILED MATRIX PRODUCT PRICED BY THE RULE OF THE PAPER, NEXT TO XMATMUL
+Source: outputs/pre_runs/<machine>_run<1,2,3>_pre_<build>.txt (pre_bench), medians of three runs
+Builds measured: x86-64 AVX2, x86-64 scalar fallback, x86-64 auto-vectorized, AArch64 NEON, AArch64 scalar fallback, AArch64 auto-vectorized
+Builds that the constants cover: x86-64 AVX2, x86-64 scalar fallback, AArch64 NEON, AArch64 scalar fallback
+Cases: 42, the same list in all files: yes
+
+REFERENCE RATE r (ns per gas of the reference step)
+                 x86-64 AVX2 | 0.738
+      x86-64 scalar fallback | 0.821
+      x86-64 auto-vectorized | 0.808
+                AArch64 NEON | 0.573
+     AArch64 scalar fallback | 0.564
+     AArch64 auto-vectorized | 0.559
+
+TIME OF THE PRECOMPILE DIVIDED BY THE TIME OF XMATMUL ON THE SAME SHAPE (below 1: the precompile is faster)
+                 x86-64 AVX2 | all 19 shapes: median 1.014, 0.807 to 1.246 | shapes of at most eight groups (4): 0.81, 0.85, 0.87, 0.88
+      x86-64 scalar fallback | all 19 shapes: median 0.991, 0.379 to 1.154 | shapes of at most eight groups (4): 0.38, 0.48, 0.48, 0.47
+      x86-64 auto-vectorized | all 19 shapes: median 1.010, 0.360 to 1.144 | shapes of at most eight groups (4): 0.36, 0.46, 0.46, 0.46
+                AArch64 NEON | all 19 shapes: median 1.003, 0.698 to 1.308 | shapes of at most eight groups (4): 0.70, 0.71, 0.75, 0.77
+     AArch64 scalar fallback | all 19 shapes: median 0.994, 0.743 to 1.214 | shapes of at most eight groups (4): 0.74, 0.80, 0.87, 0.87
+     AArch64 auto-vectorized | all 19 shapes: median 0.954, 0.721 to 1.151 | shapes of at most eight groups (4): 0.72, 0.78, 0.83, 0.84
+Smallest case (one entry, one group), ns per repetition, XMATMUL and precompile: x86-64 AVX2 106.7 and 86.0; x86-64 scalar fallback 238.4 and 90.3; x86-64 auto-vectorized 228.1 and 82.2; AArch64 NEON 97.2 and 67.8; AArch64 scalar fallback 96.7 and 71.9; AArch64 auto-vectorized 99.8 and 72.0
+
+CONSTANTS FROM THIS SESSION (call, per entry, per entry and group of eight; mean ratio of charged gas to covering gas)
+XMATMUL      | 282 | 5 | 9 | 1.063   (constants of the patches: 270, 5, 9)
+precompile   | 121 | 7 | 9 | 1.082   (a call adds 100 gas for the warm address and the pushes of its operands)
+constants of experiments/xpre_host.hpp: 270, 5, 9 | equal to the derived constants of the precompile: no (the contract of Path P charges the header constants; the gas below is recomputed with the derived ones)
+
+GAS OF THE THREE PRODUCTS OF THE NETWORK (128 x 786, 64 x 130 and 10 x 66 elements)
+XMATMUL, constants of the patches 126470 | XMATMUL, constants of this session 126506 | precompile, constants of this session 126427 plus 3 x 100 for the calls = 126727
+
+NETWORK CONTRACTS, MARGINAL COST PER IMAGE (every run passed its checks: yes)
+Path M as measured (constants of the patches): 165043 gas, of which 38573 standard instructions
+Path M with the XMATMUL constants of this session: 165079 gas
+Path P with the precompile constants of this session: 165330 gas (standard instructions 38603, calls 300, precompile 126427)
+gas of Path P divided by gas of Path M, both with the constants of this session: 1.0015
+     marginal time per image |   Path M, ms |   Path P, ms | P / M
+                 x86-64 AVX2 |     0.064081 |     0.064064 | 1.000
+      x86-64 scalar fallback |     0.119710 |     0.111265 | 0.929
+      x86-64 auto-vectorized |     0.119082 |     0.111735 | 0.938
+                AArch64 NEON |     0.031010 |     0.031267 | 1.008
+     AArch64 scalar fallback |     0.072646 |     0.073040 | 1.005
+     AArch64 auto-vectorized |     0.073208 |     0.072895 | 0.996
+
+LIMIT. The test host has no state, no journal and no snapshot, so the time of a call is a lower bound for a client and the comparison favours the precompile.
+
+*** PRECOMPILE ANALYSIS COMPLETE ***

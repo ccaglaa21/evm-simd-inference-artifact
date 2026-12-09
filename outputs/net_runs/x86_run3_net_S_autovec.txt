@@ -1,0 +1,28 @@
+Bytecode: Path S contract with EXTCODECOPY loader 4480 B | 19 data contracts of at most 24576 bytes (449984 data bytes, 14062 words)
+
+[CHECK 1] 20 images, C++ == contract (Path S, code-as-storage, EXTCODECOPY loader): 20/20 PASSED
+[CHECK 5] EIP-170 (<24,576): contract 4480 B, largest data contract 24576 B PASSED
+[N= 1] cold/warm = 956662/909162 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 454688 (expected 454688) OK | repeat identical
+[N= 2] cold/warm = 1384534/1337034 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 454720 (expected 454720) OK | repeat identical
+[N= 4] cold/warm = 2240277/2192777 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 454784 (expected 454784) OK | repeat identical
+[N= 8] cold/warm = 3951763/3904263 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 454912 (expected 454912) OK | repeat identical
+[N=16] cold/warm = 7374735/7327235 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 455168 (expected 455168) OK | repeat identical
+[CHECK 6] marginal per image (memory-stripped): 427813 427813 427813 427813 -> EXACTLY CONSTANT | equals the S2 marginal of mnist_loops (427,813): yes
+
+================ PATH S WITH THE WEIGHTS AS CONTRACT CODE (EXTCODECOPY loader, S2 body) ================
+  single image, cold: total 956662 = weight read 91589 (19 cold account accesses x 2,600 + 14063 copied words x 3) + memory 436954 (MSIZE 454688) + the rest 428119
+  single image, warm: 909162 | batch of 16, cold: 7374735 | marginal per image 427813 | code 4480 B
+  share of the EIP-7825 per-transaction cap (16,777,216): 5.7%
+  anchors, Path N cold single image: weights in storage 32,228,181 | weights as code, 8 lanes 737,107 | weights as code, 16 lanes 390,823
+  RATIOS (cold single image, weights as code): Path S / Path N (8 lanes) = 1.30x | Path S / Path N (16 lanes) = 2.45x
+  RATIOS (storage pattern alone): Path N in storage / Path S as code = 33.69x | Path N in storage / Path N as code (8 lanes) = 43.72x
+
+*** ALL CHECKS PASSED -> numbers are valid ***
+
+TIME OF THE NETWORK CONTRACT (NET_TIMING is set): one call with a batch of N images, warm data contracts
+  [Path S,  1 images] med=0.0003424 s  min=0.0003287  max=0.0003500  CV=1.4%  (samples=31, inner-reps=29)
+  [Path S,  2 images] med=0.0006799 s  min=0.0006711  max=0.0007020  CV=0.9%  (samples=31, inner-reps=15)
+  [Path S,  4 images] med=0.0013451 s  min=0.0013189  max=0.0014025  CV=1.1%  (samples=31, inner-reps=8)
+  [Path S,  8 images] med=0.0026732 s  min=0.0026420  max=0.0026909  CV=0.5%  (samples=31, inner-reps=4)
+  [Path S, 16 images] med=0.0053278 s  min=0.0052538  max=0.0055368  CV=1.1%  (samples=31, inner-reps=2)
+NETTIME | path S | ms of one call at N = 1, 2, 4, 8, 16 | 0.34242 | 0.67995 | 1.34510 | 2.67323 | 5.32776 | marginal ms per image | 0.332356 | marginal gas per image | 427813 | ns per gas | 0.7769

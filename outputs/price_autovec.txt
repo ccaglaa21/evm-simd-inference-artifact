@@ -1,0 +1,145 @@
+FIFTH BUILD: default compile options with the auto-vectorizer on, without the hand-written vector paths
+Source: outputs/price_calibration_runs (four builds of the paper), outputs/autovec_runs (run_autovec.sh), outputs/timed_summary.txt (measured compute gas)
+Auto-vectorized builds found: x86-64, auto-vectorized build, AArch64, auto-vectorized build
+CHECK, the case list is the same in all files, the schedule of the four builds equals the constants of the patches, and the closed forms equal the measured compute gas in 9 dense-layer rows and 23 Gram rows: PASSED
+x86 | Auto-vectorized build of x86_64: add_compile_options(-O3 -fopt-info-vec-optimized), g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+x86 | ymm instructions: auto-vectorized library 0, vector library 2559
+x86 | Loops that the compiler vectorized in the file of the added instructions (lib/evmone/instructions.hpp): 79
+x86 | Loops that the compiler vectorized in all files of the library: 936
+arm64 | Auto-vectorized build of aarch64: add_compile_options(-O3 -DEVMONE_NO_NEON -fopt-info-vec-optimized), g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+arm64 | sqadd instructions: auto-vectorized library 0, vector library 16
+arm64 | Loops that the compiler vectorized in the file of the added instructions (lib/evmone/instructions.hpp): 38
+arm64 | Loops that the compiler vectorized in all files of the library: 418
+
+REFERENCE RATE r (ns per gas of the scalar multiply-accumulate step, smallest of three program lengths)
+                x86-64, AVX2 build | 0.726
+     x86-64, scalar fallback build | 0.766
+               AArch64, NEON build | 0.726
+    AArch64, scalar fallback build | 0.701
+     x86-64, auto-vectorized build | 0.831
+    AArch64, auto-vectorized build | 0.708
+
+1. TIME OF THE ADDED INSTRUCTIONS, x86-64, auto-vectorized build: median over the cases of each instruction (smallest to largest)
+           | cases | scalar fallback / auto-vectorized  | auto-vectorized / vector build    
+XMACC      |     1 | 0.93 (0.93 to 0.93)                | 4.60 (4.60 to 4.60)               
+XMACC_S    |     2 | 0.88 (0.85 to 0.91)                | 0.93 (0.92 to 0.93)               
+XRELU      |     1 | 2.81 (2.81 to 2.81)                | 1.82 (1.82 to 1.82)               
+XSUM32     |     1 | 0.91 (0.91 to 0.91)                | 0.40 (0.40 to 0.40)               
+XPACK      |     1 | 2.40 (2.40 to 2.40)                | 0.35 (0.35 to 0.35)               
+XGT_IMM    |     1 | 0.93 (0.93 to 0.93)                | 5.74 (5.74 to 5.74)               
+XADD_IMM   |     1 | 1.01 (1.01 to 1.01)                | 4.53 (4.53 to 4.53)               
+XSUB_IMM   |     1 | 0.98 (0.98 to 0.98)                | 4.61 (4.61 to 4.61)               
+XMUL_IMM   |     1 | 1.87 (1.87 to 1.87)                | 1.30 (1.30 to 1.30)               
+XTRANSPOSE |     1 | 1.72 (1.72 to 1.72)                | 1.14 (1.14 to 1.14)               
+XBCAST     |     1 | 1.33 (1.33 to 1.33)                | 0.79 (0.79 to 0.79)               
+XGATHER    |     4 | 0.93 (0.93 to 0.93)                | 1.09 (1.09 to 1.16)               
+XMACC_N    |    11 | 0.85 (0.54 to 0.92)                | 4.04 (3.32 to 4.30)               
+XMACC_N16  |    10 | 0.91 (0.73 to 0.94)                | 4.66 (3.24 to 4.91)               
+XMACC_V    |    24 | 0.95 (0.93 to 0.96)                | 1.96 (1.19 to 3.57)               
+XMATMUL    |    30 | 0.94 (0.85 to 0.97)                | 2.54 (1.39 to 2.96)               
+all        |    91 | 0.94 (0.54 to 2.81)                | 2.60 (0.35 to 5.74)               
+Reference step (standard instructions), 4096 steps: scalar fallback / auto-vectorized 0.93, auto-vectorized / vector build 1.16
+
+2. COVERAGE BY THE SCHEDULE OF THE PAPER, x86-64, auto-vectorized build: time of a case divided by the time that its gas covers at the reference rate of the build (at most 1 means covered)
+cases 91 | largest 1.699 (XMACC_N, groups of eight elements, n=1) | median 0.856 | cases above 1: 7
+    above 1: 1.699  XMACC_N, groups of eight elements, n=1
+    above 1: 1.475  XMACC_N, groups of eight elements, n=2
+    above 1: 1.259  XMACC_N, groups of eight elements, n=4
+    above 1: 1.157  XMACC_N16, words of sixteen elements, n=1
+    above 1: 1.096  XMACC_N16, words of sixteen elements, n=2
+    above 1: 1.086  XMACC_N, groups of eight elements, n=8
+    above 1: 1.040  XMACC_N16, words of sixteen elements, n=4
+
+1. TIME OF THE ADDED INSTRUCTIONS, AArch64, auto-vectorized build: median over the cases of each instruction (smallest to largest)
+           | cases | scalar fallback / auto-vectorized  | auto-vectorized / vector build    
+XMACC      |     1 | 0.70 (0.70 to 0.70)                | 5.10 (5.10 to 5.10)               
+XMACC_S    |     2 | 1.19 (1.19 to 1.20)                | 0.98 (0.98 to 0.99)               
+XRELU      |     1 | 0.51 (0.51 to 0.51)                | 6.13 (6.13 to 6.13)               
+XSUM32     |     1 | 0.96 (0.96 to 0.96)                | 1.05 (1.05 to 1.05)               
+XPACK      |     1 | 1.58 (1.58 to 1.58)                | 1.00 (1.00 to 1.00)               
+XGT_IMM    |     1 | 0.70 (0.70 to 0.70)                | 6.14 (6.14 to 6.14)               
+XADD_IMM   |     1 | 0.70 (0.70 to 0.70)                | 5.07 (5.07 to 5.07)               
+XSUB_IMM   |     1 | 0.68 (0.68 to 0.68)                | 5.66 (5.66 to 5.66)               
+XMUL_IMM   |     1 | 2.01 (2.01 to 2.01)                | 1.00 (1.00 to 1.00)               
+XTRANSPOSE |     1 | 0.99 (0.99 to 0.99)                | 1.00 (1.00 to 1.00)               
+XBCAST     |     1 | 0.96 (0.96 to 0.96)                | 1.11 (1.11 to 1.11)               
+XGATHER    |     4 | 1.00 (0.99 to 1.01)                | 1.00 (0.99 to 1.01)               
+XMACC_N    |    11 | 0.98 (0.80 to 1.00)                | 3.85 (2.96 to 3.97)               
+XMACC_N16  |    10 | 0.95 (0.67 to 0.99)                | 4.46 (4.29 to 4.76)               
+XMACC_V    |    24 | 1.01 (0.99 to 1.05)                | 1.44 (1.01 to 5.30)               
+XMATMUL    |    30 | 0.98 (0.92 to 1.07)                | 3.25 (1.07 to 4.69)               
+all        |    91 | 0.99 (0.51 to 2.01)                | 3.27 (0.98 to 6.14)               
+Reference step (standard instructions), 4096 steps: scalar fallback / auto-vectorized 0.99, auto-vectorized / vector build 0.96
+
+2. COVERAGE BY THE SCHEDULE OF THE PAPER, AArch64, auto-vectorized build: time of a case divided by the time that its gas covers at the reference rate of the build (at most 1 means covered)
+cases 91 | largest 1.818 (XRELU, fixed price, n=0) | median 0.904 | cases above 1: 17
+    above 1: 1.818  XRELU, fixed price, n=0
+    above 1: 1.404  XSUB_IMM, fixed price, n=0
+    above 1: 1.395  XMACC, fixed price, n=0
+    above 1: 1.380  XADD_IMM, fixed price, n=0
+    above 1: 1.362  XGT_IMM, fixed price, n=0
+    above 1: 1.174  XMACC_N16, words of sixteen elements, n=1
+    above 1: 1.173  XMACC_N16, words of sixteen elements, n=2
+    above 1: 1.145  XMACC_N, groups of eight elements, n=1
+    above 1: 1.120  XMACC_N16, words of sixteen elements, n=4
+    above 1: 1.075  XMACC_N, groups of eight elements, n=2
+    above 1: 1.074  XMACC_N16, words of sixteen elements, n=8
+    above 1: 1.037  XMACC_N16, words of sixteen elements, n=16
+
+3. SCHEDULE AND GAS RATIOS (Path S to each path, smallest to largest over the measured sizes)
+builds that the schedule covers                | XMACC | XMATMUL (call,entry,group,strided) | dense S/B     | dense S/N     | dense S/M     | Gram S/V      | Gram S/K      | Gram S/MV    
+four builds (paper)                            |    23 | 270, 5, 9, 6                       | 0.59 to 0.79  | 0.92 to 1.69  | 2.28 to 2.92  | 0.28 to 0.60  | 0.82 to 1.72  | 2.32 to 3.53 
+four builds and the auto-vectorized            |    33 | 270, 5, 9, 6                       | 0.46 to 0.65  | 0.69 to 1.67  | 2.28 to 2.92  | 0.28 to 0.60  | 0.82 to 1.72  | 2.32 to 3.53 
+vector and auto-vectorized, no scalar fallback |    33 | 271, 4, 9, 6                       | 0.46 to 0.65  | 0.69 to 1.67  | 2.28 to 3.04  | 0.28 to 0.60  | 0.83 to 1.72  | 2.34 to 3.67 
+
+SCHEDULES IN FULL (fixed work: gas; size-dependent: call, entry, group of eight, strided or packed element)
+           | four builds (paper)                            | four builds and the auto-vectorized            | vector and auto-vectorized, no scalar fallback
+XMACC      | 23                                             | 33                                             | 33                                            
+XMACC_S    | 74                                             | 74                                             | 74                                            
+XRELU      | 14                                             | 26                                             | 26                                            
+XSUM32     | 14                                             | 14                                             | 14                                            
+XPACK      | 15                                             | 15                                             | 15                                            
+XGT_IMM    | 19                                             | 26                                             | 26                                            
+XADD_IMM   | 17                                             | 24                                             | 24                                            
+XSUB_IMM   | 17                                             | 24                                             | 24                                            
+XMUL_IMM   | 21                                             | 21                                             | 11                                            
+XTRANSPOSE | 22                                             | 22                                             | 12                                            
+XBCAST     | 18                                             | 18                                             | 18                                            
+XMACC_N    | 24, 0, 12, 0                                   | 50, 0, 12, 0                                   | 50, 0, 12, 0                                  
+XMACC_N16  | 32, 0, 12, 0                                   | 49, 0, 12, 0                                   | 49, 0, 12, 0                                  
+XMACC_V    | 50, 0, 10, 4                                   | 50, 0, 10, 4                                   | 49, 0, 10, 4                                  
+XMATMUL    | 270, 5, 9, 6                                   | 270, 5, 9, 6                                   | 271, 4, 9, 6                                  
+
+4. TIME OF THE PATHS, GRAM MATRIX (gram_views), x86: time of Path S divided by the time of the path, smallest to largest over the sizes (medians of three runs)
+   auto-vectorized build | S/V 0.72 to 1.66, S/K 0.87 to 1.95, S/MV 2.72 to 3.23, S/MK 2.03 to 2.79
+   scalar fallback build | S/V 0.72 to 1.56, S/K 0.89 to 1.85, S/MV 2.63 to 3.27, S/MK 1.97 to 2.75
+            vector build | S/V 0.90 to 2.60, S/K 1.14 to 4.06, S/MV 5.34 to 6.39, S/MK 2.68 to 6.09
+Time of the same path on two builds, smallest to largest over the sizes:
+   scalar fallback / auto-vectorized | V 0.93 to 0.97, K 0.92 to 0.97, MV 0.91 to 0.97, MK 0.93 to 0.97, S 0.88 to 0.96
+      auto-vectorized / vector build | V 1.37 to 1.89, K 1.43 to 2.41, MV 1.83 to 2.63, MK 1.51 to 2.55, S 1.09 to 1.24
+
+4. TIME OF THE PATHS, DENSE LAYER (rowmacc_scaling), x86: time of Path S divided by the time of the path, smallest to largest over the sizes (medians of three runs)
+   auto-vectorized build | S/B 0.82 to 0.96, S/N 0.69 to 2.11, S/N16 0.80 to 1.90, S/M 2.50 to 2.86
+   scalar fallback build | S/B 0.85 to 1.00, S/N 0.98 to 2.14, S/N16 0.98 to 1.87, S/M 2.46 to 2.88
+            vector build | S/B 1.36 to 2.20, S/N 1.43 to 7.50, S/N16 1.46 to 7.72, S/M 4.29 to 7.22
+Time of the same path on two builds, smallest to largest over the sizes:
+   scalar fallback / auto-vectorized | S 0.91 to 0.99, B 0.87 to 0.94, N 0.64 to 0.93, N16 0.74 to 0.95, M 0.92 to 0.95
+      auto-vectorized / vector build | S 0.95 to 1.20, B 1.55 to 3.02, N 2.24 to 4.12, N16 1.98 to 4.72, M 1.86 to 2.93
+
+4. TIME OF THE PATHS, GRAM MATRIX (gram_views), arm64: time of Path S divided by the time of the path, smallest to largest over the sizes (medians of three runs)
+   auto-vectorized build | S/V 0.81 to 1.64, S/K 1.01 to 1.81, S/MV 2.48 to 3.47, S/MK 1.85 to 2.88
+   scalar fallback build | S/V 0.82 to 1.67, S/K 1.02 to 1.85, S/MV 2.51 to 3.57, S/MK 1.89 to 2.97
+            vector build | S/V 0.91 to 2.24, S/K 1.23 to 5.18, S/MV 6.88 to 10.32, S/MK 2.68 to 9.04
+Time of the same path on two builds, smallest to largest over the sizes:
+   scalar fallback / auto-vectorized | V 0.99 to 1.01, K 0.99 to 1.01, MV 0.98 to 1.00, MK 0.98 to 1.00, S 0.99 to 1.02
+      auto-vectorized / vector build | V 1.12 to 1.44, K 1.20 to 2.74, MV 2.04 to 3.98, MK 1.44 to 3.60, S 0.96 to 0.99
+
+4. TIME OF THE PATHS, DENSE LAYER (rowmacc_scaling), arm64: time of Path S divided by the time of the path, smallest to largest over the sizes (medians of three runs)
+   auto-vectorized build | S/B 0.56 to 0.66, S/N 0.90 to 1.80, S/N16 0.75 to 1.69, S/M 2.15 to 2.57
+   scalar fallback build | S/B 0.65 to 0.81, S/N 1.04 to 1.80, S/N16 0.98 to 1.71, S/M 2.42 to 2.53
+            vector build | S/B 1.50 to 1.75, S/N 1.90 to 6.53, S/N16 1.90 to 7.38, S/M 4.38 to 12.08
+Time of the same path on two builds, smallest to largest over the sizes:
+   scalar fallback / auto-vectorized | S 1.00 to 1.01, B 0.81 to 0.87, N 0.87 to 1.00, N16 0.76 to 0.99, M 0.88 to 1.01
+      auto-vectorized / vector build | S 0.98 to 0.99, B 2.24 to 2.99, N 2.07 to 3.65, N16 2.50 to 4.30, M 2.00 to 4.64
+
+*** AUTOVEC ANALYSIS COMPLETE ***

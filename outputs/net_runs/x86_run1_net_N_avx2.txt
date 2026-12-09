@@ -1,0 +1,34 @@
+Bytecode: inference contract 1404 B | 19 data contracts of at most 24576 bytes (443200 data bytes, 13850 words) | XMACC_N priced at 24 gas per call and 12 per group
+
+[CHECK 1] 20 images, C++ == contract (code-as-storage, EXTCODECOPY loader): 20/20 PASSED
+[CHECK 7] 20 images, the ten output scores (output-layer bias included) == C++: 20/20 PASSED
+[CHECK 5] EIP-170 (<24,576): inference contract 1404 B, largest data contract 24576 B PASSED
+[N= 1] cold/warm = 737107/689607 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 448160 (expected 448160) OK | repeat identical
+[N= 2] cold/warm = 957913/910413 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 448192 (expected 448192) OK | repeat identical
+[N= 4] cold/warm = 1399525/1352025 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 448256 (expected 448256) OK | repeat identical
+[N= 8] cold/warm = 2282748/2235248 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 448384 (expected 448384) OK | repeat identical
+[N=16] cold/warm = 4049194/4001694 | cold-warm 47500 (expected 19 x 2,500 = 47500) OK | MSIZE 448640 (expected 448640) OK | repeat identical
+[CHECK 2] cold-warm == data contracts x 2,500 at every batch size: PASSED
+[CHECK 3] MSIZE == expected at every batch size: PASSED
+[CHECK 4] repeat runs identical: PASSED
+[CHECK 6] marginal per image (memory-stripped): 220748 220748 220748 220748 -> EXACTLY CONSTANT | equals the Path N marginal of mnist_rowmacc (220,748): yes
+
+================ CODE-AS-STORAGE WEIGHTS (EXTCODECOPY loader, Path N body) ================
+  single image, cold: total 737107 = weight read 90953 (19 cold account accesses x 2,600 + 13851 copied words x 3) + memory 425100 (MSIZE 448160) + the rest 221054
+  single image, warm: total 689607 (weight read 43453)
+  weight-read share of the cold total: 12.34%
+  anchors (mnist_rowmacc, SLOAD weights, same body): cold 32,228,181 | warm 4,528,181 | SLOAD cold read 13,850 x 2,100 = 29,085,000 | marginal 220,748
+  cold single-image ratio, SLOAD / code-as-storage: 43.72x
+  EIP-7825 cap 16777216: single image FITS in one transaction (4.4% of the cap) | batch of 16 cold 4049194 fits
+  marginal per image 220748 | code 1404 B | memory map compact (data at 3136..446336, scratch to 448128)
+  deployment (gas schedule, not measured): 19 data contracts, 443219 bytes x 200 + 19 x 32,000 = 89251800 | SLOAD layout: 13850 x 22,100 = 306085000
+
+*** ALL CHECKS PASSED -> numbers are valid ***
+
+TIME OF THE NETWORK CONTRACT (NET_TIMING is set): one call with a batch of N images, warm data contracts
+  [Path N,  1 images] med=0.0000867 s  min=0.0000832  max=0.0000879  CV=1.3%  (samples=31, inner-reps=111)
+  [Path N,  2 images] med=0.0001644 s  min=0.0001627  max=0.0001735  CV=1.3%  (samples=31, inner-reps=62)
+  [Path N,  4 images] med=0.0003171 s  min=0.0003137  max=0.0003212  CV=0.5%  (samples=31, inner-reps=30)
+  [Path N,  8 images] med=0.0006234 s  min=0.0006184  max=0.0006413  CV=0.9%  (samples=31, inner-reps=17)
+  [Path N, 16 images] med=0.0012343 s  min=0.0012246  max=0.0012853  CV=0.8%  (samples=31, inner-reps=9)
+NETTIME | path N | ms of one call at N = 1, 2, 4, 8, 16 | 0.08672 | 0.16435 | 0.31706 | 0.62341 | 1.23425 | marginal ms per image | 0.076502 | marginal gas per image | 220748 | ns per gas | 0.3466
