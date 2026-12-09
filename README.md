@@ -20,6 +20,7 @@ Blockchain Smart Contracts* (Gebze Technical University, May 2026).
 | `xmacc_n.patch` (330 lines) | row-level instructions `XMACC_N` and `XMACC_N16` |
 | `xmacc_v.patch` (250 lines) | row-level view instruction `XMACC_V` |
 | `xmatmul.patch` (241 lines) | matrix-level instruction `XMATMUL` |
+| `xprecompile.patch` (90 lines) | measurement only: an exported function with the row kernel of `XMATMUL` behind a call interface, which the test host of `experiments/xpre_host.hpp` maps to an address as a reference precompile. It adds no instruction and changes no gas output |
 | `evmc_changes.patch` | one opcode constant added to the EVMC header (not used by the interpreter) |
 | `numpy_simd.hpp` | `MatrixHeader` operations, copied into `lib/evmone/` before the patches are applied |
 | `libsimdpp-2.1/` | header-only SIMD library, vendored from github.com/p12tic/libsimdpp at `55860b50` (Boost Software License 1.0) |
@@ -31,6 +32,7 @@ Blockchain Smart Contracts* (Gebze Technical University, May 2026).
 | `run_views.sh` | three complete runs of the timed experiments on the vector build and on the scalar fallback build |
 | `run_autovec.sh` | three runs of the same timed experiments on a fifth build per machine: default compile options, auto-vectorizer on, no hand-written vector path (`outputs/autovec_runs/`, analysed by `training/price_autovec.py`) |
 | `run_nettime.sh` | three runs of the four network contracts (Paths S, N, N16, M) with their timing block on the vector, scalar fallback and auto-vectorized builds (`outputs/net_runs/`, summarised by `training/net_time_summary.py`) |
+| `run_pre.sh` | three runs of the precompile measurement on the same three builds: `pre_bench` (XMATMUL and a reference precompile with the same row kernel on the same shapes) and the network contracts of Path M and Path P (`outputs/pre_runs/`, analysed by `training/price_precompile.py`) |
 | `compare_outputs.sh` | compares the outputs of a run on another machine with `outputs/`, file by file |
 | `.github/workflows/arm64.yml` | builds and runs everything on a 64-bit ARM runner of GitHub Actions and compares the outputs with `outputs/` |
 | `outputs/` | outputs of the reported runs (see *Machines and runs*) |
