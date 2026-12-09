@@ -1,0 +1,45 @@
+# Runs run_autovec.sh on a 64-bit ARM machine (GitHub-hosted runner): the timed experiments, three runs, on the
+# auto-vectorized build (default compile options, the hand-written NEON path switched off, the auto-vectorizer of
+# the compiler on). Started by hand only. It commits outputs/autovec_runs/arm64_* and nothing else, so the
+# committed files of outputs/scaling_runs and outputs/arm64 stay as they are.
+name: arm64-autovec
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: |
+          uname -m
+          lscpu | grep -E "Architecture|Model name|Vendor ID" | cut -c1-300
+      - name: Build the image
+        run: docker build -t evmone-simd .
+      - name: Timed experiments on the auto-vectorized build, three runs
+        run: |
+          mkdir -p out_autovec
+          docker run --rm -v "$PWD/out_autovec:/out" -v "$PWD/outputs/scaling_runs:/ref:ro" evmone-simd sh /work/evmone/run_autovec.sh > run_autovec.log 2>&1 || { tail -n 40 run_autovec.log; exit 1; }
+          tail -n 30 run_autovec.log
+      - name: Collect the outputs
+        run: |
+          mkdir -p outputs/autovec_runs
+          cp out_autovec/arm64_*.txt outputs/autovec_runs/
+          { uname -m; lscpu; } > outputs/autovec_runs/arm64_MACHINE.txt
+          ls -la outputs/autovec_runs
+      - name: Commit the outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/autovec_runs/arm64_*
+          git commit -m "Outputs of the 64-bit ARM runner (auto-vectorized build), written by the arm64-autovec workflow"
+          git push
+      - name: Upload the outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: out_arm64_autovec
+          path: outputs/autovec_runs
