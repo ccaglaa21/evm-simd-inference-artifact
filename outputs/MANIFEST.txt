@@ -1,12 +1,12 @@
 artifact run_all.sh
-date (UTC): 2026-12-09T11:38:52Z
+date (UTC): 2026-12-09T20:18:42Z
 evmone commit: 4938c0a379da908ff07658a4b970d15fd0a3abb5
 evmc commit:   496ce0f81058378b72d0b592d1c49b935bce3302
 compiler:      g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 cpu:           11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
 avx2:          avx2
 
-atv_closed_form              rc=0  time=8s
+atv_closed_form              rc=0  time=13s
 atv_cost_split               rc=0  time=26s
 atv_three_paths              rc=0  time=11s
 atv_price_sweep              rc=0  time=28s
@@ -14,12 +14,12 @@ atv_int8                     rc=0  time=6s
 atv_solidity_scope           rc=0  time=0s
 gram_select                  rc=0  time=5s
 mnist_sload                  rc=0  time=0s
-mnist_layers                 rc=0  time=2s
+mnist_layers                 rc=0  time=1s
 mnist_e2e_cb                 rc=0  time=1s
 mnist_loader_loop            rc=0  time=0s
-mnist_unrolled_simd          rc=0  time=0s
+mnist_unrolled_simd          rc=0  time=1s
 mnist_batch_marginal         rc=0  time=2s
-mnist_deploy_cb              rc=0  time=3s
+mnist_deploy_cb              rc=0  time=2s
 mnist_swar_baseline          rc=0  time=0s
 mnist_rowmacc                rc=0  time=0s
 mnist_codecopy               rc=0  time=0s
@@ -29,15 +29,15 @@ mnist_loops                  rc=0  time=0s
 mnist_swar_codecopy          rc=0  time=0s
 test_fullnet_500_acc         rc=0  time=1s
 fashion_onchain_acc          rc=0  time=1s
-seedchk_evm                  rc=0  time=1s
+seedchk_evm                  rc=0  time=0s
 fashion_codecopy16           rc=0  time=0s  (mnist_codecopy16 fashion)
-fashion_matmul               rc=0  time=0s  (mnist_matmul fashion)
+fashion_matmul               rc=0  time=1s  (mnist_matmul fashion)
 test_security_opcodes        rc=0  time=0s
 test_security_matrix         rc=0  time=0s
 sec_oob                      rc=0  time=0s
 sec_xgather                  rc=0  time=0s
 sec_xgather2                 rc=0  time=0s
-sec_xtranspose_big           rc=0  time=1s
+sec_xtranspose_big           rc=0  time=0s
 sec_xmacc_n                  rc=0  time=0s
 sec_xmacc_v                  rc=0  time=0s
 sec_xmatmul                  rc=0  time=0s
@@ -49,22 +49,110 @@ sec_saturate                 rc=0  time=0s
 int8_accuracy.py             rc=0  time=1s
 int8_accuracy_fashion.py     rc=0  time=0s
 fashion_diag.py              rc=0  time=1s
-overflow_bound.py            rc=0  time=39s
-bias_scale.py                rc=0  time=14s
-output_bias.py               rc=0  time=9s
+overflow_bound.py            rc=0  time=37s
+bias_scale.py                rc=0  time=15s
+output_bias.py               rc=0  time=7s
 atv_wallclock.txt            kept from an earlier run (RUN_TIMING not set)
 rowmacc_wallclock.txt        kept from an earlier run (RUN_TIMING not set)
 rowmacc_scaling.txt          kept from an earlier run (RUN_SCALING not set)
-train_deep.py                rc=0  time=246s
-train_deep_fashion.py        rc=0  time=257s
-seedchk_write.py             rc=0  time=210s
-deep_reference.py            rc=0  time=234s
-regenerated weight files:   /out/data_regen/ (copy them into data/ and rerun the artifact)
-seed_sweep.py                rc=0  time=1175s
-seed_sweep_fashion.py        rc=0  time=1042s
-seed_sweep_fashion_cal.py    rc=0  time=1045s
-FALLBACK_COMPARISON.txt      kept from an earlier run (RUN_FALLBACK not set)
-SANITIZE_SUMMARY.txt         kept from an earlier run (RUN_SANITIZE not set)
+seed_sweep.txt               kept from an earlier run (RUN_SWEEPS not set)
+seed_sweep_fashion.txt       kept from an earlier run (RUN_SWEEPS not set)
+seed_sweep_fashion_cal.txt   kept from an earlier run (RUN_SWEEPS not set)
+fallback library:            build_noavx2/lib/libevmone.so (compiled with -O3 -fno-tree-vectorize -fno-tree-slp-vectorize: no -mavx2, no SIMDPP_ARCH_X86_AVX2)
+ymm (256-bit AVX) instructions:  fallback library 0, AVX2 library 2559 (objdump -d | grep -c ymm)
+atv_closed_form              rc=0  time=7s
+atv_cost_split               rc=0  time=22s
+atv_three_paths              rc=0  time=9s
+atv_price_sweep              rc=0  time=24s
+atv_int8                     rc=0  time=6s
+atv_solidity_scope           rc=0  time=0s
+gram_select                  rc=0  time=7s
+mnist_sload                  rc=0  time=0s
+mnist_layers                 rc=0  time=1s
+mnist_e2e_cb                 rc=0  time=1s
+mnist_loader_loop            rc=0  time=0s
+mnist_unrolled_simd          rc=0  time=0s
+mnist_batch_marginal         rc=0  time=2s
+mnist_deploy_cb              rc=0  time=2s
+mnist_swar_baseline          rc=0  time=0s
+mnist_rowmacc                rc=0  time=0s
+mnist_codecopy               rc=0  time=0s
+mnist_codecopy16             rc=0  time=0s
+mnist_matmul                 rc=0  time=0s
+mnist_loops                  rc=0  time=1s
+mnist_swar_codecopy          rc=0  time=0s
+test_fullnet_500_acc         rc=0  time=0s
+fashion_onchain_acc          rc=0  time=1s
+seedchk_evm                  rc=0  time=1s
+test_security_opcodes        rc=0  time=0s
+test_security_matrix         rc=0  time=0s
+sec_oob                      rc=0  time=0s
+sec_xgather                  rc=0  time=0s
+sec_xgather2                 rc=0  time=0s
+sec_xtranspose_big           rc=0  time=0s
+sec_xmacc_n                  rc=0  time=0s
+sec_xmacc_v                  rc=0  time=0s
+sec_xmatmul                  rc=0  time=0s
+sec_fuzz_views               rc=0  time=0s
+sec_jumpdest                 rc=0  time=0s
+sec_fuzz                     rc=0  time=0s
+sec_fuzz_lanes               rc=0  time=0s
+sec_saturate                 rc=0  time=0s
+fashion_codecopy16           rc=0  time=0s  (mnist_codecopy16 fashion)
+fashion_matmul               rc=0  time=0s  (mnist_matmul fashion)
+fallback/atv_wallclock.txt   kept from an earlier run (RUN_TIMING not set)
+fallback/rowmacc_wallclock.txt kept from an earlier run (RUN_TIMING not set)
+fallback/rowmacc_scaling.txt kept from an earlier run (RUN_SCALING not set)
+fallback comparison:         41 identical, 0 different (see FALLBACK_COMPARISON.txt)
+sanitized library (avx2): compiled with -march=native -mavx2 -mfma -DSIMDPP_ARCH_X86_AVX2 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer; ymm instructions 3663
+test_security_opcodes        rc=0  time=0s
+test_security_matrix         rc=0  time=0s
+sec_oob                      rc=0  time=0s
+sec_xgather                  rc=0  time=0s
+sec_xgather2                 rc=0  time=0s
+sec_xtranspose_big           rc=0  time=0s
+sec_xmacc_n                  rc=0  time=0s
+sec_xmacc_v                  rc=0  time=1s
+sec_xmatmul                  rc=0  time=0s
+sec_fuzz_views               rc=0  time=2s
+sec_jumpdest                 rc=0  time=0s
+sec_fuzz                     rc=0  time=0s
+sec_fuzz_lanes               rc=0  time=1s
+sec_saturate                 rc=0  time=0s
+atv_three_paths              rc=0  time=93s
+atv_closed_form              rc=0  time=54s
+mnist_unrolled_simd          rc=0  time=1s
+mnist_swar_baseline          rc=0  time=0s
+mnist_rowmacc                rc=0  time=2s
+mnist_codecopy16             rc=0  time=0s
+mnist_matmul                 rc=0  time=0s
+mnist_loops                  rc=0  time=4s
+test_fullnet_500_acc         rc=0  time=16s
+sanitized library (scalar): compiled with -fno-tree-vectorize -fno-tree-slp-vectorize -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer; ymm instructions 0
+test_security_opcodes        rc=0  time=0s
+test_security_matrix         rc=0  time=0s
+sec_oob                      rc=0  time=0s
+sec_xgather                  rc=0  time=0s
+sec_xgather2                 rc=0  time=0s
+sec_xtranspose_big           rc=0  time=0s
+sec_xmacc_n                  rc=0  time=0s
+sec_xmacc_v                  rc=0  time=1s
+sec_xmatmul                  rc=0  time=0s
+sec_fuzz_views               rc=0  time=2s
+sec_jumpdest                 rc=0  time=0s
+sec_fuzz                     rc=0  time=1s
+sec_fuzz_lanes               rc=0  time=0s
+sec_saturate                 rc=0  time=0s
+atv_three_paths              rc=0  time=80s
+atv_closed_form              rc=0  time=65s
+mnist_unrolled_simd          rc=0  time=2s
+mnist_swar_baseline          rc=0  time=0s
+mnist_rowmacc                rc=0  time=2s
+mnist_codecopy16             rc=0  time=1s
+mnist_matmul                 rc=0  time=0s
+mnist_loops                  rc=0  time=6s
+test_fullnet_500_acc         rc=0  time=22s
+sanitizer summary:           46 clean and identical, 0 with reports or differences (see SANITIZE_SUMMARY.txt)
 precompile_bound.py          rc=0  time=0s
 
 sha256 of outputs:
@@ -101,11 +189,15 @@ b0782a837ad5c32b9492b246b6f46654c61a7573982d02716db8b680b553bf68  mnist_matmul.t
 efbf4605730be2fe5c9144e56141860003102dd18835597ce3dd20d833c90910  mnist_swar_baseline.txt
 971b928fb5a70defd502eca5b39857795952ce0d93e45579eeaf3ab1738c1629  mnist_swar_codecopy.txt
 172daaf18c8658f97ee8ceff68a13ed46fa91171a6acc999a44ea2338a887054  mnist_unrolled_simd.txt
+832835e45b7aec641676d0d4dabfcf2d9561fc8442876d59c236eb472dba1aa6  net_time_summary.txt
 65fc88ac84954979f771c9e207b3959e3d6142f800a9d1b0994af2576d895f0b  output_bias.txt
 92d4fdeea72b0fb00f9b8d10ff0de85c02d4c4bca838c84681fe8c6d81e11b19  overflow_bound.txt
 d43089403f3d9d835c1eff51c255a284537a87628137c7b7c263cf6950d37dc9  precompile_bound.txt
-6a8a902966a04bfee5829bc767fa457edaaadf091fd48ba90e6199da8a952608  price_anchor.txt
+edc55b53f8848b0061a0f2cf30dc88a4ab231c0f084d7ac11d225a088dad9ce4  price_anchor.txt
+f4a65396d3d83c7d31c1b6c03c5521a740d49fd7151c33b5043691e8c71a1dd7  price_autovec.txt
 c444dac7ecd26508b699ed6f01de0ae324f2e080ac4cc2e94b39492a8d0a2712  price_calibration.txt
+989b3f579aa6808fddcd7cc6618de20f5048dc6cb16dc8272f149ab10f7b4fe4  price_extra.txt
+a081422cc7f66936949b889750ab4eadbb48c7cad7043a9fc5a8bc7935ff2796  price_precompile.txt
 4994f735a0ee4f8cc152c95afba415739aeca1cd229a7090075c40e0bb127f15  price_sensitivity.txt
 559165754666eade65273b7b91ce76d6c24811f225f0c1cf0262175ee34eba3b  price_validation.txt
 943305f181959d2ef77cdd284b6bb02533361e3f96ae225b29656398b0ba5abd  rowmacc_scaling.txt
