@@ -1,0 +1,259 @@
+---- reference: standard instructions ----
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512] repetitions 512 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 70459 | static count + memory 70459: equal | copy-and-return gas 60210 | fingerprint dfd0fed073d930d3 | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512 total] med=0.000011856 s  min=0.000011829  max=0.000011933  CV=0.2%  (samples=31, inner-reps=813)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512 analysis] med=0.000003611 s  min=0.000003600  max=0.000003653  CV=0.4%  (samples=31, inner-reps=2105)
+  [copy-and-return total] med=0.000002394 s  min=0.000002384  max=0.000002401  CV=0.1%  (samples=31, inner-reps=3771)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096] repetitions 4096 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 142139 | static count + memory 142139: equal | copy-and-return gas 60210 | fingerprint 31afc628c09d6f3a | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096 total] med=0.000078974 s  min=0.000078690  max=0.000079551  CV=0.2%  (samples=31, inner-reps=129)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096 analysis] med=0.000028793 s  min=0.000028503  max=0.000029087  CV=0.6%  (samples=31, inner-reps=206)
+  [copy-and-return total] med=0.000002392 s  min=0.000002382  max=0.000002401  CV=0.2%  (samples=31, inner-reps=3558)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768] repetitions 32768 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 715579 | static count + memory 715579: equal | copy-and-return gas 60210 | fingerprint fd5c585d53e34795 | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768 total] med=0.000612330 s  min=0.000610710  max=0.000616364  CV=0.2%  (samples=31, inner-reps=17)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768 analysis] med=0.000231193 s  min=0.000230628  max=0.000231913  CV=0.1%  (samples=31, inner-reps=34)
+  [copy-and-return total] med=0.000002402 s  min=0.000002384  max=0.000002416  CV=0.3%  (samples=31, inner-reps=2053)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+---- XMATMUL and the precompile on the same shapes ----
+[XMATMUL, unit stride, 1 row x 1 row, n=8] repetitions 4096 | per repetition: 1 groups of eight, 1 entries, 0 strided elements, instruction gas 284 | gas 1200173 | static count + memory 1200173: equal | copy-and-return gas 45 | fingerprint ba3b0c8607ddfcec | PASSED
+  [XMATMUL, unit stride, 1 row x 1 row, n=8 total] med=0.000429451 s  min=0.000429185  max=0.000430187  CV=0.0%  (samples=31, inner-reps=24)
+  [XMATMUL, unit stride, 1 row x 1 row, n=8 analysis] med=0.000031061 s  min=0.000031023  max=0.000031114  CV=0.1%  (samples=31, inner-reps=318)
+  [copy-and-return total] med=0.000000055 s  min=0.000000054  max=0.000000055  CV=0.5%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.7%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 1 row x 1 row, n=8] repetitions 4096 | per repetition: 1 groups of eight, 1 entries, 0 strided elements, instruction gas 284 | gas 1650733 | static count + memory 1650733: equal | copy-and-return gas 45 | fingerprint ba3b0c8607ddfcec | PASSED
+  [XPRE, unit stride, 1 row x 1 row, n=8 total] med=0.000333149 s  min=0.000332447  max=0.000334897  CV=0.1%  (samples=31, inner-reps=30)
+  [XPRE, unit stride, 1 row x 1 row, n=8 analysis] med=0.000055093 s  min=0.000054967  max=0.000055187  CV=0.1%  (samples=31, inner-reps=183)
+  [copy-and-return total] med=0.000000055 s  min=0.000000054  max=0.000000055  CV=0.6%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 1 row x 1 row, n=64] repetitions 3571 | per repetition: 8 groups of eight, 1 entries, 0 strided elements, instruction gas 347 | gas 1271357 | static count + memory 1271357: equal | copy-and-return gas 81 | fingerprint 1649c39dc82fc755 | PASSED
+  [XMATMUL, unit stride, 1 row x 1 row, n=64 total] med=0.000389985 s  min=0.000389505  max=0.000390729  CV=0.1%  (samples=31, inner-reps=26)
+  [XMATMUL, unit stride, 1 row x 1 row, n=64 analysis] med=0.000027112 s  min=0.000027075  max=0.000027168  CV=0.1%  (samples=31, inner-reps=368)
+  [copy-and-return total] med=0.000000060 s  min=0.000000060  max=0.000000062  CV=1.0%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 1 row x 1 row, n=64] repetitions 3571 | per repetition: 8 groups of eight, 1 entries, 0 strided elements, instruction gas 347 | gas 1664167 | static count + memory 1664167: equal | copy-and-return gas 81 | fingerprint 1649c39dc82fc755 | PASSED
+  [XPRE, unit stride, 1 row x 1 row, n=64 total] med=0.000306582 s  min=0.000306146  max=0.000307804  CV=0.1%  (samples=31, inner-reps=33)
+  [XPRE, unit stride, 1 row x 1 row, n=64 analysis] med=0.000048117 s  min=0.000048047  max=0.000048306  CV=0.1%  (samples=31, inner-reps=208)
+  [copy-and-return total] med=0.000000061 s  min=0.000000060  max=0.000000062  CV=0.9%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 4 rows x 1 row, n=8] repetitions 3000 | per repetition: 4 groups of eight, 4 entries, 0 strided elements, instruction gas 326 | gas 1005060 | static count + memory 1005060: equal | copy-and-return gas 60 | fingerprint 5340ba8c35a53f78 | PASSED
+  [XMATMUL, unit stride, 4 rows x 1 row, n=8 total] med=0.000363463 s  min=0.000363104  max=0.000364222  CV=0.1%  (samples=31, inner-reps=28)
+  [XMATMUL, unit stride, 4 rows x 1 row, n=8 analysis] med=0.000022723 s  min=0.000022707  max=0.000022748  CV=0.0%  (samples=31, inner-reps=436)
+  [copy-and-return total] med=0.000000056 s  min=0.000000056  max=0.000000056  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 4 rows x 1 row, n=8] repetitions 3000 | per repetition: 4 groups of eight, 4 entries, 0 strided elements, instruction gas 326 | gas 1335060 | static count + memory 1335060: equal | copy-and-return gas 60 | fingerprint 5340ba8c35a53f78 | PASSED
+  [XPRE, unit stride, 4 rows x 1 row, n=8 total] med=0.000299546 s  min=0.000299191  max=0.000301053  CV=0.1%  (samples=31, inner-reps=34)
+  [XPRE, unit stride, 4 rows x 1 row, n=8 analysis] med=0.000040263 s  min=0.000040180  max=0.000040343  CV=0.1%  (samples=31, inner-reps=248)
+  [copy-and-return total] med=0.000000056 s  min=0.000000056  max=0.000000057  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 10 rows x 1 row, n=32] repetitions 1363 | per repetition: 40 groups of eight, 10 entries, 0 strided elements, instruction gas 680 | gas 939301 | static count + memory 939301: equal | copy-and-return gas 194 | fingerprint 9b0da053d8b8a83c | PASSED
+  [XMATMUL, unit stride, 10 rows x 1 row, n=32 total] med=0.000238847 s  min=0.000238762  max=0.000240438  CV=0.1%  (samples=31, inner-reps=42)
+  [XMATMUL, unit stride, 10 rows x 1 row, n=32 analysis] med=0.000010418 s  min=0.000010389  max=0.000010428  CV=0.1%  (samples=31, inner-reps=966)
+  [copy-and-return total] med=0.000000070 s  min=0.000000070  max=0.000000071  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 10 rows x 1 row, n=32] repetitions 1363 | per repetition: 40 groups of eight, 10 entries, 0 strided elements, instruction gas 680 | gas 1089231 | static count + memory 1089231: equal | copy-and-return gas 194 | fingerprint 9b0da053d8b8a83c | PASSED
+  [XPRE, unit stride, 10 rows x 1 row, n=32 total] med=0.000207625 s  min=0.000207452  max=0.000208375  CV=0.1%  (samples=31, inner-reps=49)
+  [XPRE, unit stride, 10 rows x 1 row, n=32 analysis] med=0.000018375 s  min=0.000018352  max=0.000018417  CV=0.1%  (samples=31, inner-reps=527)
+  [copy-and-return total] med=0.000000070 s  min=0.000000070  max=0.000000070  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 32 rows x 1 row, n=784] repetitions 45 | per repetition: 3136 groups of eight, 32 entries, 0 strided elements, instruction gas 28654 | gas 1304986 | static count + memory 1304986: equal | copy-and-return gas 15151 | fingerprint 29da6a53af22c70c | PASSED
+  [XMATMUL, unit stride, 32 rows x 1 row, n=784 total] med=0.000127625 s  min=0.000127526  max=0.000127930  CV=0.1%  (samples=31, inner-reps=79)
+  [XMATMUL, unit stride, 32 rows x 1 row, n=784 analysis] med=0.000000369 s  min=0.000000369  max=0.000000372  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000895 s  min=0.000000894  max=0.000000898  CV=0.1%  (samples=31, inner-reps=8418)
+  [copy-and-return analysis] med=0.000000031 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 32 rows x 1 row, n=784] repetitions 45 | per repetition: 3136 groups of eight, 32 entries, 0 strided elements, instruction gas 28654 | gas 1309936 | static count + memory 1309936: equal | copy-and-return gas 15151 | fingerprint 29da6a53af22c70c | PASSED
+  [XPRE, unit stride, 32 rows x 1 row, n=784 total] med=0.000127321 s  min=0.000127194  max=0.000127582  CV=0.1%  (samples=31, inner-reps=79)
+  [XPRE, unit stride, 32 rows x 1 row, n=784 analysis] med=0.000000645 s  min=0.000000644  max=0.000000649  CV=0.2%  (samples=31, inner-reps=13813)
+  [copy-and-return total] med=0.000000895 s  min=0.000000893  max=0.000000897  CV=0.1%  (samples=31, inner-reps=8651)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 128 rows x 1 row, n=64] repetitions 95 | per repetition: 1024 groups of eight, 128 entries, 0 strided elements, instruction gas 10126 | gas 967150 | static count + memory 967150: equal | copy-and-return gas 4325 | fingerprint 4e865271d1e125cb | PASSED
+  [XMATMUL, unit stride, 128 rows x 1 row, n=64 total] med=0.000143136 s  min=0.000142877  max=0.000143522  CV=0.1%  (samples=31, inner-reps=70)
+  [XMATMUL, unit stride, 128 rows x 1 row, n=64 analysis] med=0.000000763 s  min=0.000000762  max=0.000000766  CV=0.1%  (samples=31, inner-reps=12020)
+  [copy-and-return total] med=0.000000384 s  min=0.000000383  max=0.000000387  CV=0.3%  (samples=31, inner-reps=14793)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 128 rows x 1 row, n=64] repetitions 95 | per repetition: 1024 groups of eight, 128 entries, 0 strided elements, instruction gas 10126 | gas 977600 | static count + memory 977600: equal | copy-and-return gas 4325 | fingerprint 4e865271d1e125cb | PASSED
+  [XPRE, unit stride, 128 rows x 1 row, n=64 total] med=0.000136588 s  min=0.000136496  max=0.000136894  CV=0.1%  (samples=31, inner-reps=74)
+  [XPRE, unit stride, 128 rows x 1 row, n=64 analysis] med=0.000001331 s  min=0.000001325  max=0.000001334  CV=0.2%  (samples=31, inner-reps=7003)
+  [copy-and-return total] med=0.000000379 s  min=0.000000377  max=0.000000383  CV=0.3%  (samples=31, inner-reps=15528)
+  [copy-and-return analysis] med=0.000000031 s  min=0.000000030  max=0.000000031  CV=0.5%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 128 rows x 1 row, n=256] repetitions 32 | per repetition: 4096 groups of eight, 128 entries, 0 strided elements, instruction gas 37774 | gas 1231255 | static count + memory 1231255: equal | copy-and-return gas 22199 | fingerprint a6bb7b50d059bd57 | PASSED
+  [XMATMUL, unit stride, 128 rows x 1 row, n=256 total] med=0.000133278 s  min=0.000133122  max=0.000134541  CV=0.2%  (samples=31, inner-reps=76)
+  [XMATMUL, unit stride, 128 rows x 1 row, n=256 analysis] med=0.000000271 s  min=0.000000271  max=0.000000272  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000001213 s  min=0.000001210  max=0.000001221  CV=0.2%  (samples=31, inner-reps=6314)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 128 rows x 1 row, n=256] repetitions 32 | per repetition: 4096 groups of eight, 128 entries, 0 strided elements, instruction gas 37774 | gas 1234775 | static count + memory 1234775: equal | copy-and-return gas 22199 | fingerprint a6bb7b50d059bd57 | PASSED
+  [XPRE, unit stride, 128 rows x 1 row, n=256 total] med=0.000133703 s  min=0.000133572  max=0.000133992  CV=0.1%  (samples=31, inner-reps=75)
+  [XPRE, unit stride, 128 rows x 1 row, n=256 analysis] med=0.000000471 s  min=0.000000471  max=0.000000473  CV=0.1%  (samples=31, inner-reps=18282)
+  [copy-and-return total] med=0.000001211 s  min=0.000001207  max=0.000001219  CV=0.2%  (samples=31, inner-reps=6394)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 128 rows x 1 row, n=784] repetitions 11 | per repetition: 12544 groups of eight, 128 entries, 0 strided elements, instruction gas 113806 | gas 1371585 | static count + memory 1371585: equal | copy-and-return gas 119620 | fingerprint 52877f4f1d173bd7 | PASSED
+  [XMATMUL, unit stride, 128 rows x 1 row, n=784 total] med=0.000124497 s  min=0.000124342  max=0.000135281  CV=1.5%  (samples=31, inner-reps=79)
+  [XMATMUL, unit stride, 128 rows x 1 row, n=784 analysis] med=0.000000113 s  min=0.000000113  max=0.000000113  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000003707 s  min=0.000003700  max=0.000003730  CV=0.2%  (samples=31, inner-reps=2180)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 128 rows x 1 row, n=784] repetitions 11 | per repetition: 12544 groups of eight, 128 entries, 0 strided elements, instruction gas 113806 | gas 1372795 | static count + memory 1372795: equal | copy-and-return gas 119620 | fingerprint 52877f4f1d173bd7 | PASSED
+  [XPRE, unit stride, 128 rows x 1 row, n=784 total] med=0.000124965 s  min=0.000124880  max=0.000125639  CV=0.1%  (samples=31, inner-reps=81)
+  [XPRE, unit stride, 128 rows x 1 row, n=784 analysis] med=0.000000177 s  min=0.000000177  max=0.000000178  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000003734 s  min=0.000003716  max=0.000003762  CV=0.3%  (samples=31, inner-reps=2437)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.6%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 128 rows x 1 row, n=2048] repetitions 4 | per repetition: 32768 groups of eight, 128 entries, 0 strided elements, instruction gas 295822 | gas 1823740 | static count + memory 1823740: equal | copy-and-return gas 640416 | fingerprint 30c892a96a086a53 | PASSED
+  [XMATMUL, unit stride, 128 rows x 1 row, n=2048 total] med=0.000119102 s  min=0.000118941  max=0.000119393  CV=0.1%  (samples=31, inner-reps=84)
+  [XMATMUL, unit stride, 128 rows x 1 row, n=2048 analysis] med=0.000000060 s  min=0.000000060  max=0.000000060  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000009706 s  min=0.000009664  max=0.000009774  CV=0.3%  (samples=31, inner-reps=938)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 128 rows x 1 row, n=2048] repetitions 4 | per repetition: 32768 groups of eight, 128 entries, 0 strided elements, instruction gas 295822 | gas 1824180 | static count + memory 1824180: equal | copy-and-return gas 640416 | fingerprint 30c892a96a086a53 | PASSED
+  [XPRE, unit stride, 128 rows x 1 row, n=2048 total] med=0.000119660 s  min=0.000119533  max=0.000120833  CV=0.2%  (samples=31, inner-reps=84)
+  [XPRE, unit stride, 128 rows x 1 row, n=2048 analysis] med=0.000000083 s  min=0.000000083  max=0.000000083  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000009699 s  min=0.000009638  max=0.000009773  CV=0.3%  (samples=31, inner-reps=891)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.3%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 2 x 2 rows (one matrix), n=8] repetitions 3000 | per repetition: 4 groups of eight, 4 entries, 0 strided elements, instruction gas 326 | gas 1005042 | static count + memory 1005042: equal | copy-and-return gas 42 | fingerprint cf3591d27990ba48 | PASSED
+  [XMATMUL, unit stride, 2 x 2 rows (one matrix), n=8 total] med=0.000350244 s  min=0.000349658  max=0.000350893  CV=0.1%  (samples=31, inner-reps=29)
+  [XMATMUL, unit stride, 2 x 2 rows (one matrix), n=8 analysis] med=0.000022670 s  min=0.000022650  max=0.000022714  CV=0.1%  (samples=31, inner-reps=420)
+  [copy-and-return total] med=0.000000055 s  min=0.000000054  max=0.000000055  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 2 x 2 rows (one matrix), n=8] repetitions 3000 | per repetition: 4 groups of eight, 4 entries, 0 strided elements, instruction gas 326 | gas 1335054 | static count + memory 1335054: equal | copy-and-return gas 54 | fingerprint cf3591d27990ba48 | PASSED
+  [XPRE, unit stride, 2 x 2 rows (one matrix), n=8 total] med=0.000294779 s  min=0.000294519  max=0.000296723  CV=0.1%  (samples=31, inner-reps=34)
+  [XPRE, unit stride, 2 x 2 rows (one matrix), n=8 analysis] med=0.000040283 s  min=0.000040185  max=0.000040402  CV=0.1%  (samples=31, inner-reps=246)
+  [copy-and-return total] med=0.000000055 s  min=0.000000055  max=0.000000055  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 8 x 8 rows (one matrix), n=128] repetitions 114 | per repetition: 1024 groups of eight, 64 entries, 0 strided elements, instruction gas 9806 | gas 1119542 | static count + memory 1119542: equal | copy-and-return gas 632 | fingerprint 5f98312961b8f4d0 | PASSED
+  [XMATMUL, unit stride, 8 x 8 rows (one matrix), n=128 total] med=0.000132795 s  min=0.000132733  max=0.000133589  CV=0.1%  (samples=31, inner-reps=76)
+  [XMATMUL, unit stride, 8 x 8 rows (one matrix), n=128 analysis] med=0.000000917 s  min=0.000000917  max=0.000000919  CV=0.1%  (samples=31, inner-reps=9853)
+  [copy-and-return total] med=0.000000134 s  min=0.000000134  max=0.000000134  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 8 x 8 rows (one matrix), n=128] repetitions 114 | per repetition: 1024 groups of eight, 64 entries, 0 strided elements, instruction gas 9806 | gas 1132513 | static count + memory 1132513: equal | copy-and-return gas 1063 | fingerprint 5f98312961b8f4d0 | PASSED
+  [XPRE, unit stride, 8 x 8 rows (one matrix), n=128 total] med=0.000141040 s  min=0.000140949  max=0.000141434  CV=0.1%  (samples=31, inner-reps=71)
+  [XPRE, unit stride, 8 x 8 rows (one matrix), n=128 analysis] med=0.000001589 s  min=0.000001586  max=0.000001595  CV=0.1%  (samples=31, inner-reps=5788)
+  [copy-and-return total] med=0.000000166 s  min=0.000000166  max=0.000000167  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 16 x 16 rows (one matrix), n=128] repetitions 29 | per repetition: 4096 groups of eight, 256 entries, 0 strided elements, instruction gas 38414 | gas 1116116 | static count + memory 1116116: equal | copy-and-return gas 1849 | fingerprint d9c4bd5169d47b6f | PASSED
+  [XMATMUL, unit stride, 16 x 16 rows (one matrix), n=128 total] med=0.000125336 s  min=0.000125287  max=0.000125662  CV=0.1%  (samples=31, inner-reps=80)
+  [XMATMUL, unit stride, 16 x 16 rows (one matrix), n=128 analysis] med=0.000000248 s  min=0.000000248  max=0.000000250  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000259 s  min=0.000000259  max=0.000000259  CV=0.1%  (samples=31, inner-reps=17606)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000032  CV=1.2%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 16 x 16 rows (one matrix), n=128] repetitions 29 | per repetition: 4096 groups of eight, 256 entries, 0 strided elements, instruction gas 38414 | gas 1120307 | static count + memory 1120307: equal | copy-and-return gas 2850 | fingerprint d9c4bd5169d47b6f | PASSED
+  [XPRE, unit stride, 16 x 16 rows (one matrix), n=128 total] med=0.000134226 s  min=0.000134087  max=0.000134306  CV=0.0%  (samples=31, inner-reps=75)
+  [XPRE, unit stride, 16 x 16 rows (one matrix), n=128 analysis] med=0.000000431 s  min=0.000000430  max=0.000000434  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000318 s  min=0.000000317  max=0.000000321  CV=0.2%  (samples=31, inner-reps=17606)
+  [copy-and-return analysis] med=0.000000031 s  min=0.000000030  max=0.000000032  CV=1.0%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 32 x 32 rows (one matrix), n=128] repetitions 7 | per repetition: 16384 groups of eight, 1024 entries, 0 strided elements, instruction gas 152846 | gas 1077822 | static count + memory 1077822: equal | copy-and-return gas 7837 | fingerprint 910779a9201d47f1 | PASSED
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=128 total] med=0.000119733 s  min=0.000119624  max=0.000120213  CV=0.1%  (samples=31, inner-reps=84)
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=128 analysis] med=0.000000082 s  min=0.000000082  max=0.000000082  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000696 s  min=0.000000695  max=0.000000701  CV=0.2%  (samples=31, inner-reps=10776)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 32 x 32 rows (one matrix), n=128] repetitions 7 | per repetition: 16384 groups of eight, 1024 entries, 0 strided elements, instruction gas 152846 | gas 1081549 | static count + memory 1081549: equal | copy-and-return gas 10794 | fingerprint 910779a9201d47f1 | PASSED
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=128 total] med=0.000129275 s  min=0.000129176  max=0.000129486  CV=0.0%  (samples=31, inner-reps=78)
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=128 analysis] med=0.000000123 s  min=0.000000123  max=0.000000123  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000818 s  min=0.000000817  max=0.000000822  CV=0.1%  (samples=31, inner-reps=8621)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.3%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 64 x 64 rows (one matrix), n=128] repetitions 1 | per repetition: 65536 groups of eight, 4096 entries, 0 strided elements, instruction gas 610574 | gas 667457 | static count + memory 667457: equal | copy-and-return gas 56874 | fingerprint 0200daa28360a8fc | PASSED
+  [XMATMUL, unit stride, 64 x 64 rows (one matrix), n=128 total] med=0.000070140 s  min=0.000070100  max=0.000070195  CV=0.0%  (samples=31, inner-reps=143)
+  [XMATMUL, unit stride, 64 x 64 rows (one matrix), n=128 analysis] med=0.000000038 s  min=0.000000037  max=0.000000038  CV=0.4%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000002751 s  min=0.000002746  max=0.000002768  CV=0.1%  (samples=31, inner-reps=3422)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.6%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 64 x 64 rows (one matrix), n=128] repetitions 1 | per repetition: 65536 groups of eight, 4096 entries, 0 strided elements, instruction gas 610574 | gas 680395 | static count + memory 680395: equal | copy-and-return gas 69702 | fingerprint 0200daa28360a8fc | PASSED
+  [XPRE, unit stride, 64 x 64 rows (one matrix), n=128 total] med=0.000076570 s  min=0.000076505  max=0.000076633  CV=0.0%  (samples=31, inner-reps=131)
+  [XPRE, unit stride, 64 x 64 rows (one matrix), n=128 analysis] med=0.000000044 s  min=0.000000043  max=0.000000044  CV=0.4%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000003011 s  min=0.000003004  max=0.000003030  CV=0.2%  (samples=31, inner-reps=1903)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.5%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 128 x 128 rows (one matrix), n=128] repetitions 1 | per repetition: 262144 groups of eight, 16384 entries, 0 strided elements, instruction gas 2441486 | gas 3088755 | static count + memory 3088755: equal | copy-and-return gas 647260 | fingerprint 4c543441cbf54993 | PASSED
+  [XMATMUL, unit stride, 128 x 128 rows (one matrix), n=128 total] med=0.000278626 s  min=0.000278537  max=0.000279033  CV=0.0%  (samples=31, inner-reps=36)
+  [XMATMUL, unit stride, 128 x 128 rows (one matrix), n=128 analysis] med=0.000000038 s  min=0.000000037  max=0.000000038  CV=0.4%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000010359 s  min=0.000010345  max=0.000010432  CV=0.2%  (samples=31, inner-reps=948)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.5%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 128 x 128 rows (one matrix), n=128] repetitions 1 | per repetition: 262144 groups of eight, 16384 entries, 0 strided elements, instruction gas 2441486 | gas 3166771 | static count + memory 3166771: equal | copy-and-return gas 725166 | fingerprint 4c543441cbf54993 | PASSED
+  [XPRE, unit stride, 128 x 128 rows (one matrix), n=128 total] med=0.000304826 s  min=0.000304566  max=0.000305413  CV=0.1%  (samples=31, inner-reps=33)
+  [XPRE, unit stride, 128 x 128 rows (one matrix), n=128 analysis] med=0.000000044 s  min=0.000000043  max=0.000000044  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000010956 s  min=0.000010899  max=0.000011044  CV=0.3%  (samples=31, inner-reps=746)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 64 x 64 rows (one matrix), n=8] repetitions 7 | per repetition: 4096 groups of eight, 4096 entries, 0 strided elements, instruction gas 57614 | gas 449163 | static count + memory 449163: equal | copy-and-return gas 45802 | fingerprint e321d84292964681 | PASSED
+  [XMATMUL, unit stride, 64 x 64 rows (one matrix), n=8 total] med=0.000106765 s  min=0.000106702  max=0.000107790  CV=0.2%  (samples=31, inner-reps=94)
+  [XMATMUL, unit stride, 64 x 64 rows (one matrix), n=8 analysis] med=0.000000083 s  min=0.000000082  max=0.000000083  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000002426 s  min=0.000002414  max=0.000002439  CV=0.2%  (samples=31, inner-reps=3823)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 64 x 64 rows (one matrix), n=8] repetitions 7 | per repetition: 4096 groups of eight, 4096 entries, 0 strided elements, instruction gas 57614 | gas 450665 | static count + memory 450665: equal | copy-and-return gas 46534 | fingerprint e321d84292964681 | PASSED
+  [XPRE, unit stride, 64 x 64 rows (one matrix), n=8 total] med=0.000138930 s  min=0.000138812  max=0.000139371  CV=0.1%  (samples=31, inner-reps=73)
+  [XPRE, unit stride, 64 x 64 rows (one matrix), n=8 analysis] med=0.000000123 s  min=0.000000123  max=0.000000124  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000002446 s  min=0.000002442  max=0.000002459  CV=0.2%  (samples=31, inner-reps=3634)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.4%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 32 x 32 rows (one matrix), n=16] repetitions 24 | per repetition: 2048 groups of eight, 1024 entries, 0 strided elements, instruction gas 23822 | gas 577414 | static count + memory 577414: equal | copy-and-return gas 5470 | fingerprint cd243edafc16dea2 | PASSED
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=16 total] med=0.000105393 s  min=0.000105255  max=0.000105528  CV=0.1%  (samples=31, inner-reps=96)
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=16 analysis] med=0.000000209 s  min=0.000000209  max=0.000000212  CV=0.3%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000582 s  min=0.000000581  max=0.000000583  CV=0.1%  (samples=31, inner-reps=11482)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 32 x 32 rows (one matrix), n=16] repetitions 24 | per repetition: 2048 groups of eight, 1024 entries, 0 strided elements, instruction gas 23822 | gas 580390 | static count + memory 580390: equal | copy-and-return gas 5806 | fingerprint cd243edafc16dea2 | PASSED
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=16 total] med=0.000127568 s  min=0.000127440  max=0.000127829  CV=0.1%  (samples=31, inner-reps=79)
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=16 analysis] med=0.000000351 s  min=0.000000351  max=0.000000351  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000600 s  min=0.000000599  max=0.000000601  CV=0.1%  (samples=31, inner-reps=11313)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.3%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 32 x 32 rows (one matrix), n=64] repetitions 12 | per repetition: 8192 groups of eight, 1024 entries, 0 strided elements, instruction gas 79118 | gas 955984 | static count + memory 955984: equal | copy-and-return gas 6460 | fingerprint 222c4ad62469b0a3 | PASSED
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=64 total] med=0.000115414 s  min=0.000115334  max=0.000115962  CV=0.1%  (samples=31, inner-reps=87)
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=64 analysis] med=0.000000120 s  min=0.000000120  max=0.000000122  CV=0.2%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000634 s  min=0.000000634  max=0.000000636  CV=0.1%  (samples=31, inner-reps=11262)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 32 x 32 rows (one matrix), n=64] repetitions 12 | per repetition: 8192 groups of eight, 1024 entries, 0 strided elements, instruction gas 79118 | gas 958692 | static count + memory 958692: equal | copy-and-return gas 7848 | fingerprint 222c4ad62469b0a3 | PASSED
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=64 total] med=0.000126881 s  min=0.000126798  max=0.000127635  CV=0.1%  (samples=31, inner-reps=78)
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=64 analysis] med=0.000000190 s  min=0.000000190  max=0.000000191  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000700 s  min=0.000000698  max=0.000000701  CV=0.1%  (samples=31, inner-reps=9766)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.6%  (samples=31, inner-reps=20000)
+[XMATMUL, unit stride, 32 x 32 rows (one matrix), n=512] repetitions 2 | per repetition: 65536 groups of eight, 1024 entries, 0 strided elements, instruction gas 595214 | gas 1207886 | static count + memory 1207886: equal | copy-and-return gas 17440 | fingerprint 890afd5c7cac5aad | PASSED
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=512 total] med=0.000116021 s  min=0.000115974  max=0.000116096  CV=0.0%  (samples=31, inner-reps=87)
+  [XMATMUL, unit stride, 32 x 32 rows (one matrix), n=512 analysis] med=0.000000045 s  min=0.000000045  max=0.000000047  CV=0.8%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000001117 s  min=0.000001116  max=0.000001124  CV=0.2%  (samples=31, inner-reps=6685)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000031  CV=0.3%  (samples=31, inner-reps=20000)
+[XPRE, unit stride, 32 x 32 rows (one matrix), n=512] repetitions 2 | per repetition: 65536 groups of eight, 1024 entries, 0 strided elements, instruction gas 595214 | gas 1224512 | static count + memory 1224512: equal | copy-and-return gas 33846 | fingerprint 890afd5c7cac5aad | PASSED
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=512 total] med=0.000119081 s  min=0.000119026  max=0.000119162  CV=0.0%  (samples=31, inner-reps=84)
+  [XPRE, unit stride, 32 x 32 rows (one matrix), n=512 analysis] med=0.000000057 s  min=0.000000057  max=0.000000057  CV=0.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000001765 s  min=0.000001759  max=0.000001771  CV=0.2%  (samples=31, inner-reps=4827)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+---- reference again at the end of the run (a check for drift of the machine during the run) ----
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096] repetitions 4096 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 142139 | static count + memory 142139: equal | copy-and-return gas 60210 | fingerprint 702c62c2634aa7fc | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 total] med=0.000079270 s  min=0.000078910  max=0.000079643  CV=0.2%  (samples=31, inner-reps=128)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 analysis] med=0.000029039 s  min=0.000028962  max=0.000030774  CV=1.4%  (samples=31, inner-reps=348)
+  [copy-and-return total] med=0.000002376 s  min=0.000002368  max=0.000002389  CV=0.2%  (samples=31, inner-reps=3732)
+  [copy-and-return analysis] med=0.000000030 s  min=0.000000030  max=0.000000030  CV=0.4%  (samples=31, inner-reps=20000)
+TIME OF ONE REPETITION = ((total - analysis) of the program minus (total - analysis) of its copy-and-return program) / repetitions; ms columns are medians for one call of the whole program
+instruction | variant | n | repetitions | groups | entries | strided | instruction gas | total ms | analysis ms | copy-return ms | compute ms | ns per repetition | ns per instruction gas
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 512 | 512 | 1 | 0 | 0 | 20 | 0.01186 | 0.00361 | 0.00236 | 0.00588 | 11.485 | 0.5743
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 4096 | 4096 | 1 | 0 | 0 | 20 | 0.07897 | 0.02879 | 0.00236 | 0.04782 | 11.675 | 0.5837
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 32768 | 32768 | 1 | 0 | 0 | 20 | 0.61233 | 0.23119 | 0.00237 | 0.37877 | 11.559 | 0.5780
+XMATMUL | unit stride, 1 row x 1 row | 8 | 4096 | 1 | 1 | 0 | 284 | 0.42945 | 0.03106 | 0.00002 | 0.39837 | 97.257 | 0.3425
+XPRE | unit stride, 1 row x 1 row | 8 | 4096 | 1 | 1 | 0 | 284 | 0.33315 | 0.05509 | 0.00002 | 0.27803 | 67.879 | 0.2390
+XMATMUL | unit stride, 1 row x 1 row | 64 | 3571 | 8 | 1 | 0 | 347 | 0.38999 | 0.02711 | 0.00003 | 0.36284 | 101.608 | 0.2928
+XPRE | unit stride, 1 row x 1 row | 64 | 3571 | 8 | 1 | 0 | 347 | 0.30658 | 0.04812 | 0.00003 | 0.25843 | 72.370 | 0.2086
+XMATMUL | unit stride, 4 rows x 1 row | 8 | 3000 | 4 | 4 | 0 | 326 | 0.36346 | 0.02272 | 0.00003 | 0.34071 | 113.571 | 0.3484
+XPRE | unit stride, 4 rows x 1 row | 8 | 3000 | 4 | 4 | 0 | 326 | 0.29955 | 0.04026 | 0.00003 | 0.25926 | 86.419 | 0.2651
+XMATMUL | unit stride, 10 rows x 1 row | 32 | 1363 | 40 | 10 | 0 | 680 | 0.23885 | 0.01042 | 0.00004 | 0.22839 | 167.563 | 0.2464
+XPRE | unit stride, 10 rows x 1 row | 32 | 1363 | 40 | 10 | 0 | 680 | 0.20763 | 0.01838 | 0.00004 | 0.18921 | 138.819 | 0.2041
+XMATMUL | unit stride, 32 rows x 1 row | 784 | 45 | 3136 | 32 | 0 | 28654 | 0.12762 | 0.00037 | 0.00086 | 0.12639 | 2808.684 | 0.0980
+XPRE | unit stride, 32 rows x 1 row | 784 | 45 | 3136 | 32 | 0 | 28654 | 0.12732 | 0.00065 | 0.00086 | 0.12581 | 2795.801 | 0.0976
+XMATMUL | unit stride, 128 rows x 1 row | 64 | 95 | 1024 | 128 | 0 | 10126 | 0.14314 | 0.00076 | 0.00035 | 0.14202 | 1494.943 | 0.1476
+XPRE | unit stride, 128 rows x 1 row | 64 | 95 | 1024 | 128 | 0 | 10126 | 0.13659 | 0.00133 | 0.00035 | 0.13491 | 1420.093 | 0.1402
+XMATMUL | unit stride, 128 rows x 1 row | 256 | 32 | 4096 | 128 | 0 | 37774 | 0.13328 | 0.00027 | 0.00118 | 0.13182 | 4119.503 | 0.1091
+XPRE | unit stride, 128 rows x 1 row | 256 | 32 | 4096 | 128 | 0 | 37774 | 0.13370 | 0.00047 | 0.00118 | 0.13205 | 4126.591 | 0.1092
+XMATMUL | unit stride, 128 rows x 1 row | 784 | 11 | 12544 | 128 | 0 | 113806 | 0.12450 | 0.00011 | 0.00368 | 0.12071 | 10973.295 | 0.0964
+XPRE | unit stride, 128 rows x 1 row | 784 | 11 | 12544 | 128 | 0 | 113806 | 0.12496 | 0.00018 | 0.00370 | 0.12108 | 11007.668 | 0.0967
+XMATMUL | unit stride, 128 rows x 1 row | 2048 | 4 | 32768 | 128 | 0 | 295822 | 0.11910 | 0.00006 | 0.00968 | 0.10937 | 27341.631 | 0.0924
+XPRE | unit stride, 128 rows x 1 row | 2048 | 4 | 32768 | 128 | 0 | 295822 | 0.11966 | 0.00008 | 0.00967 | 0.10991 | 27477.000 | 0.0929
+XMATMUL | unit stride, 2 x 2 rows (one matrix) | 8 | 3000 | 4 | 4 | 0 | 326 | 0.35024 | 0.02267 | 0.00002 | 0.32755 | 109.183 | 0.3349
+XPRE | unit stride, 2 x 2 rows (one matrix) | 8 | 3000 | 4 | 4 | 0 | 326 | 0.29478 | 0.04028 | 0.00003 | 0.25447 | 84.824 | 0.2602
+XMATMUL | unit stride, 8 x 8 rows (one matrix) | 128 | 114 | 1024 | 64 | 0 | 9806 | 0.13279 | 0.00092 | 0.00010 | 0.13177 | 1155.911 | 0.1179
+XPRE | unit stride, 8 x 8 rows (one matrix) | 128 | 114 | 1024 | 64 | 0 | 9806 | 0.14104 | 0.00159 | 0.00014 | 0.13931 | 1222.060 | 0.1246
+XMATMUL | unit stride, 16 x 16 rows (one matrix) | 128 | 29 | 4096 | 256 | 0 | 38414 | 0.12534 | 0.00025 | 0.00023 | 0.12486 | 4305.516 | 0.1121
+XPRE | unit stride, 16 x 16 rows (one matrix) | 128 | 29 | 4096 | 256 | 0 | 38414 | 0.13423 | 0.00043 | 0.00029 | 0.13351 | 4603.721 | 0.1198
+XMATMUL | unit stride, 32 x 32 rows (one matrix) | 128 | 7 | 16384 | 1024 | 0 | 152846 | 0.11973 | 0.00008 | 0.00067 | 0.11898 | 16997.798 | 0.1112
+XPRE | unit stride, 32 x 32 rows (one matrix) | 128 | 7 | 16384 | 1024 | 0 | 152846 | 0.12927 | 0.00012 | 0.00079 | 0.12836 | 18337.598 | 0.1200
+XMATMUL | unit stride, 64 x 64 rows (one matrix) | 128 | 1 | 65536 | 4096 | 0 | 610574 | 0.07014 | 0.00004 | 0.00272 | 0.06738 | 67381.852 | 0.1104
+XPRE | unit stride, 64 x 64 rows (one matrix) | 128 | 1 | 65536 | 4096 | 0 | 610574 | 0.07657 | 0.00004 | 0.00298 | 0.07355 | 73545.946 | 0.1205
+XMATMUL | unit stride, 128 x 128 rows (one matrix) | 128 | 1 | 262144 | 16384 | 0 | 2441486 | 0.27863 | 0.00004 | 0.01033 | 0.26826 | 268259.612 | 0.1099
+XPRE | unit stride, 128 x 128 rows (one matrix) | 128 | 1 | 262144 | 16384 | 0 | 2441486 | 0.30483 | 0.00004 | 0.01093 | 0.29386 | 293856.223 | 0.1204
+XMATMUL | unit stride, 64 x 64 rows (one matrix) | 8 | 7 | 4096 | 4096 | 0 | 57614 | 0.10677 | 0.00008 | 0.00240 | 0.10429 | 14898.098 | 0.2586
+XPRE | unit stride, 64 x 64 rows (one matrix) | 8 | 7 | 4096 | 4096 | 0 | 57614 | 0.13893 | 0.00012 | 0.00242 | 0.13639 | 19484.344 | 0.3382
+XMATMUL | unit stride, 32 x 32 rows (one matrix) | 16 | 24 | 2048 | 1024 | 0 | 23822 | 0.10539 | 0.00021 | 0.00055 | 0.10463 | 4359.665 | 0.1830
+XPRE | unit stride, 32 x 32 rows (one matrix) | 16 | 24 | 2048 | 1024 | 0 | 23822 | 0.12757 | 0.00035 | 0.00057 | 0.12665 | 5276.954 | 0.2215
+XMATMUL | unit stride, 32 x 32 rows (one matrix) | 64 | 12 | 8192 | 1024 | 0 | 79118 | 0.11541 | 0.00012 | 0.00060 | 0.11469 | 9557.474 | 0.1208
+XPRE | unit stride, 32 x 32 rows (one matrix) | 64 | 12 | 8192 | 1024 | 0 | 79118 | 0.12688 | 0.00019 | 0.00067 | 0.12602 | 10501.761 | 0.1327
+XMATMUL | unit stride, 32 x 32 rows (one matrix) | 512 | 2 | 65536 | 1024 | 0 | 595214 | 0.11602 | 0.00005 | 0.00109 | 0.11489 | 57444.564 | 0.0965
+XPRE | unit stride, 32 x 32 rows (one matrix) | 512 | 2 | 65536 | 1024 | 0 | 595214 | 0.11908 | 0.00006 | 0.00174 | 0.11729 | 58644.476 | 0.0985
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD, end of run | 4096 | 4096 | 1 | 0 | 0 | 20 | 0.07927 | 0.02904 | 0.00235 | 0.04789 | 11.691 | 0.5845
+
+*** ALL CHECKS PASSED -> gas is valid; timing numbers are valid for this build ***
