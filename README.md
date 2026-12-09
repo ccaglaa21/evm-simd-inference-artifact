@@ -178,6 +178,8 @@ schematic that the paper does not use.
 | Timed experiments, AArch64 (three runs, NEON and scalar build) | Arm Neoverse-N2, 4 cores, GitHub-hosted runner | `outputs/arm64/MACHINE.txt` |
 | Gas, accuracy and safety programs, x86-64 (`run_all.sh`, AVX2 and scalar build, sanitized builds) | Intel i5-1135G7 inside a VirtualBox virtual machine | `outputs/MANIFEST.txt` |
 | Gas, accuracy and safety programs, AArch64 (three runs, NEON and scalar build) | the same runner | `outputs/arm64/MANIFEST_run<r>.txt` |
+| Auto-vectorized build (`run_autovec.sh`), network timing (`run_nettime.sh`), precompile measurement (`run_pre.sh`), additional timed cases (`run_extra.sh`), three runs each | the same two machines as the timed experiments | `x86_MACHINE.txt` and `arm64_MACHINE.txt` in `outputs/autovec_runs/`, `outputs/net_runs/`, `outputs/pre_runs/`, `outputs/extra_runs/` |
+| Pinned session, x86-64 (`run_views.sh` with `--cpuset-cpus=2`) | the same x86-64 machine | `outputs/pinned_runs/` |
 
 The 41 gas, accuracy and safety files are byte-identical between the two
 x86-64 builds (`outputs/FALLBACK_COMPARISON.txt`), between the two AArch64

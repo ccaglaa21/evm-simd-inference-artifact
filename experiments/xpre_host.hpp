@@ -20,7 +20,7 @@
 #include <cstring>
 #include <vector>
 
-static const long long PRE_CALL = 270, PRE_ENTRY = 5, PRE_GROUP = 9;   // set from outputs/price_precompile.txt
+static const long long PRE_CALL = 270, PRE_ENTRY = 5, PRE_GROUP = 9;   // the constants of XMATMUL; training/price_precompile.py recomputes the gas of Path P with the constants that it derives
 typedef int64_t (*xpre_fn)(const uint8_t*, size_t, uint8_t*, size_t);
 static xpre_fn XPRE = nullptr;
 static bool xpreInit(void* lib) { XPRE = (xpre_fn)dlsym(lib, "evmone_xmatmul_precompile"); return XPRE != nullptr; }
