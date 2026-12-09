@@ -1,6 +1,6 @@
 network 784->128->64->10: 202 neurons (one CALL each), 109184 multiply-accumulates, 13648 groups of 8, 27296 input words
 row-level side (the part a precompile would replace): 202 XMACC_N at 24 gas per call = 4848 and 12 gas per group = 163776, + 3 PUSH per neuron 1818 = 170442 gas
-  (for reference, the whole pure computation of Path N per image is 305395 gas, 180529 without the loader)
+  (for reference, the whole pure computation of Path N per image is 305515 gas, 180559 without the loader)
 precompile side, fixed part: 202 x (CALL 100 + 7 PUSH 21 + base 15) + 3 x 27296 words = 109360 gas
 
 per-element price p (gas per MAC)    precompile total  ratio to row-level

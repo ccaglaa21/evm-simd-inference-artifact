@@ -1,24 +1,24 @@
-=== MNIST (deep_*): S=4096 SHIFT1=7 SHIFT2=13 layers 784->128->64->10, images=500 ===
-  shipped b2 range [-2060318, 9653712]; a1 W2q products carry the scale 255 S^2 / 2^SHIFT1 = 33423360
+=== MNIST (deep_*): S=4096 SHIFT1=8 SHIFT2=13 layers 784->128->64->10, images=500 ===
+  shipped b2 range [-1030159, 4826856]; a1 W2q products carry the scale 255 S^2 / 2^SHIFT1 = 16711680
   b2 as shipped (consistent scale 255 S^2 / 2^SHIFT1):
     agreement with the float prediction 500/500, label accuracy 490/500
-    saturation: layer 1 63 of 64000 activations clipped at 32767, 27755 zero | layer 2 12 of 32000 clipped, 8642 zero | median |z2| 30902262, median |b2 term| 1483871
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 27759 zero | layer 2 0 of 32000 clipped, 8663 zero | median |z2| 15499098, median |b2 term| 741935
   b2 / S (earlier scale 255 S / 2^SHIFT1):
     agreement with the float prediction 500/500, label accuracy 490/500
-    saturation: layer 1 63 of 64000 activations clipped at 32767, 27755 zero | layer 2 12 of 32000 clipped, 8916 zero | median |z2| 30164356, median |b2 term| 362
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 27759 zero | layer 2 0 of 32000 clipped, 8926 zero | median |z2| 15081455, median |b2 term| 181
   b2 = 0:
     agreement with the float prediction 500/500, label accuracy 490/500
-    saturation: layer 1 63 of 64000 activations clipped at 32767, 27755 zero | layer 2 12 of 32000 clipped, 8916 zero | median |z2| 30163956, median |b2 term| 0
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 27759 zero | layer 2 0 of 32000 clipped, 8926 zero | median |z2| 15081255, median |b2 term| 0
 
-=== Fashion-MNIST (fashion_*): S=4096 SHIFT1=6 SHIFT2=13 layers 784->128->64->10, images=500 ===
-  shipped b2 range [-11384495, 19182980]; a1 W2q products carry the scale 255 S^2 / 2^SHIFT1 = 66846720
+=== Fashion-MNIST (fashion_*): S=4096 SHIFT1=8 SHIFT2=12 layers 784->128->64->10, images=500 ===
+  shipped b2 range [-2846124, 4795745]; a1 W2q products carry the scale 255 S^2 / 2^SHIFT1 = 16711680
   b2 as shipped (consistent scale 255 S^2 / 2^SHIFT1):
-    agreement with the float prediction 486/500, label accuracy 441/500
-    saturation: layer 1 1527 of 64000 activations clipped at 32767, 39875 zero | layer 2 158 of 32000 clipped, 14222 zero | median |z2| 43055361, median |b2 term| 6361396
+    agreement with the float prediction 500/500, label accuracy 443/500
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 39881 zero | layer 2 0 of 32000 clipped, 14401 zero | median |z2| 11558667, median |b2 term| 1590349
   b2 / S (earlier scale 255 S / 2^SHIFT1):
-    agreement with the float prediction 466/500, label accuracy 434/500
-    saturation: layer 1 1527 of 64000 activations clipped at 32767, 39875 zero | layer 2 127 of 32000 clipped, 15211 zero | median |z2| 43497978, median |b2 term| 1553
+    agreement with the float prediction 484/500, label accuracy 440/500
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 39881 zero | layer 2 0 of 32000 clipped, 15343 zero | median |z2| 11665963, median |b2 term| 388
   b2 = 0:
-    agreement with the float prediction 466/500, label accuracy 434/500
-    saturation: layer 1 1527 of 64000 activations clipped at 32767, 39875 zero | layer 2 127 of 32000 clipped, 15211 zero | median |z2| 43497139, median |b2 term| 0
+    agreement with the float prediction 484/500, label accuracy 440/500
+    saturation: layer 1 0 of 64000 activations clipped at 32767, 39881 zero | layer 2 0 of 32000 clipped, 15343 zero | median |z2| 11665393, median |b2 term| 0
 

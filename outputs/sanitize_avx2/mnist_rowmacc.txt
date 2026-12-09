@@ -1,28 +1,28 @@
-Bytecode: N-UNROLLED=544854 B | N-DEPLOYABLE=1122 B | matWords=13840 | XMACC_N priced at 24 gas per call and 12 per group
-[NOTE] Static prediction of the N-unrolled warm run: 3320980 gas (loader 1508866, expected MSIZE 900640)
+Bytecode: N-UNROLLED=545274 B | N-DEPLOYABLE=1198 B | matWords=13850 | XMACC_N priced at 24 gas per call and 12 per group
+[NOTE] Static prediction of the N-unrolled warm run: 3322100 gas (loader 1509956, expected MSIZE 900640)
 
 [CHECK 1] 20 images, C++ == N-unrolled == N-deployable: 20/20 PASSED
-[CHECK 2] N-unrolled warm pred==meas: 3320980/3320980 diff=0 PASSED | MSIZE pred/meas: 900640/900640 OK
-[CHECK 3] cold-warm==27680000 (N-unrolled): 27680000 OK
-[CHECK 4] compute_cold==compute_warm (N-unrolled): 305395/305395 PASSED
-[CHECK 5] EIP-170 (<24,576): N-deployable 1122 B PASSED
+[CHECK 2] N-unrolled warm pred==meas: 3322100/3322100 diff=0 PASSED | MSIZE pred/meas: 900640/900640 OK
+[CHECK 3] cold-warm==27700000 (N-unrolled): 27700000 OK
+[CHECK 4] compute_cold==compute_warm (N-unrolled): 305515/305515 PASSED
+[CHECK 5] EIP-170 (<24,576): N-deployable 1198 B PASSED
 [CHECK 6] repeat run identical (N-unrolled cold): PASSED
-[N= 1] N-deployable cold/warm = 32206012/4526012 | MSIZE 901344 (expected 901344) | cold-warm OK | MSIZE OK
-[N= 2] N-deployable cold/warm = 32426673/4746673 | MSIZE 901376 (expected 901376) | cold-warm OK | MSIZE OK
-[N= 4] N-deployable cold/warm = 32867995/5187995 | MSIZE 901440 (expected 901440) | cold-warm OK | MSIZE OK
-[N= 8] N-deployable cold/warm = 33750639/6070639 | MSIZE 901568 (expected 901568) | cold-warm OK | MSIZE OK
-[N=16] N-deployable cold/warm = 35515927/7835927 | MSIZE 901824 (expected 901824) | cold-warm OK | MSIZE OK
-[CHECK 7] N-deployable marginal per image (memory-stripped): 220548 220548 220548 220548 -> EXACTLY CONSTANT
+[N= 1] N-deployable cold/warm = 32228181/4528181 | MSIZE 901344 (expected 901344) | cold-warm OK | MSIZE OK
+[N= 2] N-deployable cold/warm = 32449042/4749042 | MSIZE 901376 (expected 901376) | cold-warm OK | MSIZE OK
+[N= 4] N-deployable cold/warm = 32890764/5190764 | MSIZE 901440 (expected 901440) | cold-warm OK | MSIZE OK
+[N= 8] N-deployable cold/warm = 33774208/6074208 | MSIZE 901568 (expected 901568) | cold-warm OK | MSIZE OK
+[N=16] N-deployable cold/warm = 35541096/7841096 | MSIZE 901824 (expected 901824) | cold-warm OK | MSIZE OK
+[CHECK 7] N-deployable marginal per image (memory-stripped): 220748 220748 220748 220748 -> EXACTLY CONSTANT
 
 ================ ROW-LEVEL INSTRUCTION (Path N) ================
-  N-unrolled pure compute (single image): 305395  (loader 124866, layer-1 share ~285264)
+  N-unrolled pure compute (single image): 305515  (loader 124956, layer-1 share ~285354)
   per multiply-accumulate (109184 MACs): 2.80 gas including the loader | 1.65 gas without the loader
   anchors (unrolled, single image): Path C 10,408,685 | Path B 612,633 | Path S 438,926
-  RATIOS (unrolled): C/N = 34.08x | B/N = 2.01x | S/N = 1.44x
-  N-deployable: code 1122 B | single image cold 32206012, warm 4526012 (looped loader; compute 1507941)
-  N-deployable marginal per image (memory-stripped): 220548
+  RATIOS (unrolled): C/N = 34.07x | B/N = 2.01x | S/N = 1.44x
+  N-deployable: code 1198 B | single image cold 32228181, warm 4528181 (looped loader; compute 1509110)
+  N-deployable marginal per image (memory-stripped): 220748
   anchors (deployable, marginal): Path B looped 2,158,766 | scalar looped 20,038,957
-  RATIOS (deployable, marginal): B/N = 9.79x | scalar/N = 90.86x
-  loop overhead of the deployable variant: marginal 220548 / unrolled per-image compute 180529 = 1.22x
+  RATIOS (deployable, marginal): B/N = 9.78x | scalar/N = 90.78x
+  loop overhead of the deployable variant: marginal 220748 / unrolled per-image compute 180559 = 1.22x
 
 *** ALL CHECKS PASSED -> numbers are valid ***

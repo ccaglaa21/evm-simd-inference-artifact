@@ -19,7 +19,7 @@ bars = [   # label, gas, colour, hatch
     ("Path S,\ncode",             grab("mnist_swar_codecopy.txt", r"\[N= 1\] cold/warm = (\d+)/"),              BLACK, None),
     ("Path N,\ncode",             grab("mnist_codecopy.txt",      r"\[N= 1\] cold/warm = (\d+)/"),              RED,   None),
     ("Path N16,\ncode",           grab("mnist_codecopy16.txt",    r"\[N= 1\] cold/warm = (\d+)/"),              RED,   "////"),
-    ("Path M,\ncode",             grab("mnist_matmul.txt",        r"\[N= 1\] cold/warm = (\d+)/"),              RED,   "...."),
+    ("Path M,\ncode",             grab("mnist_matmul.txt",        r"\[N= 1\] cold/warm = (\d+)/"),              RED,   "xxxx"),
 ]
 cap = grab("mnist_codecopy.txt", r"EIP-7825 cap (\d+)")
 for name, gas, _, _ in bars: print("%-18s %10d  %.1f%% of the cap" % (name.replace("\n", " "), gas, 100.0 * gas / cap))
