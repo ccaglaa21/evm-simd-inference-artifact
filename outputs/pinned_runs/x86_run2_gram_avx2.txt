@@ -1,0 +1,757 @@
+---- R = 128 samples, C = 8 features, data: random ----
+Bytecode: V=1043 K=10308 MV=27 MK=9166 S=29443 bytes | 64 entries x 128 elements = 8192 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 632 (header layout) | gas 1050 (packed layout)
+  [V] equals the C++ reference (64 entries): PASSED | gas 81875 | static count + memory 81875: equal
+  [V total] med=0.0000129 s  min=0.0000123  max=0.0000133  CV=1.3%  (samples=31, inner-reps=821)
+  [V analysis] med=0.0000007 s  min=0.0000007  max=0.0000008  CV=3.1%  (samples=31, inner-reps=8749)
+  [K] equals the C++ reference (64 entries): PASSED | gas 31917 | static count + memory 31917: equal
+  [K total] med=0.0000199 s  min=0.0000183  max=0.0000270  CV=6.6%  (samples=31, inner-reps=560)
+  [K analysis] med=0.0000060 s  min=0.0000058  max=0.0000067  CV=4.0%  (samples=31, inner-reps=234)
+  [MV] equals the C++ reference (64 entries): PASSED | gas 16618 | static count + memory 16618: equal
+  [MV total] med=0.0000058 s  min=0.0000052  max=0.0000060  CV=2.4%  (samples=31, inner-reps=1958)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.0%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (64 entries): PASSED | gas 26052 | static count + memory 26052: equal
+  [MK total] med=0.0000168 s  min=0.0000166  max=0.0000176  CV=1.2%  (samples=31, inner-reps=572)
+  [MK analysis] med=0.0000052 s  min=0.0000052  max=0.0000058  CV=2.8%  (samples=31, inner-reps=1543)
+  [S] equals the C++ reference (64 entries): PASSED | gas 49883 | static count + memory 49883: equal
+  [S total] med=0.0000441 s  min=0.0000401  max=0.0000448  CV=1.8%  (samples=31, inner-reps=260)
+  [S analysis] med=0.0000134 s  min=0.0000134  max=0.0000148  CV=2.5%  (samples=31, inner-reps=207)
+  [Hh total] med=0.0000001 s  min=0.0000001  max=0.0000002  CV=3.9%  (samples=31, inner-reps=4119)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.3%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000002 s  min=0.0000002  max=0.0000002  CV=2.3%  (samples=31, inner-reps=4193)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.0%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 16 features, data: random ----
+Bytecode: V=4115 K=22980 MV=27 MK=18382 S=82238 bytes | 256 entries x 128 elements = 32768 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 1849 (header layout) | gas 2834 (packed layout)
+  [V] equals the C++ reference (256 entries): PASSED | gas 326740 | static count + memory 326740: equal
+  [V total] med=0.0000520 s  min=0.0000510  max=0.0000711  CV=7.2%  (samples=31, inner-reps=194)
+  [V analysis] med=0.0000027 s  min=0.0000027  max=0.0000031  CV=3.1%  (samples=31, inner-reps=2890)
+  [K] equals the C++ reference (256 entries): PASSED | gas 95912 | static count + memory 95912: equal
+  [K total] med=0.0000514 s  min=0.0000469  max=0.0000570  CV=2.7%  (samples=31, inner-reps=224)
+  [K analysis] med=0.0000137 s  min=0.0000128  max=0.0000148  CV=3.2%  (samples=31, inner-reps=463)
+  [MV] equals the C++ reference (256 entries): PASSED | gas 52587 | static count + memory 52587: equal
+  [MV total] med=0.0000177 s  min=0.0000158  max=0.0000184  CV=2.5%  (samples=31, inner-reps=681)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.3%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (256 entries): PASSED | gas 71615 | static count + memory 71615: equal
+  [MK total] med=0.0000394 s  min=0.0000382  max=0.0000406  CV=1.4%  (samples=31, inner-reps=250)
+  [MK analysis] med=0.0000103 s  min=0.0000102  max=0.0000117  CV=2.6%  (samples=31, inner-reps=786)
+  [S] equals the C++ reference (256 entries): PASSED | gas 146107 | static count + memory 146107: equal
+  [S total] med=0.0001315 s  min=0.0001207  max=0.0001333  CV=1.6%  (samples=31, inner-reps=88)
+  [S analysis] med=0.0000372 s  min=0.0000370  max=0.0000398  CV=1.6%  (samples=31, inner-reps=132)
+  [Hh total] med=0.0000002 s  min=0.0000002  max=0.0000002  CV=3.2%  (samples=31, inner-reps=6632)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.5%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000003 s  min=0.0000003  max=0.0000003  CV=2.1%  (samples=31, inner-reps=11377)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.8%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 24 features, data: random ----
+Bytecode: V=9235 K=37956 MV=27 MK=27598 S=158329 bytes | 576 entries x 128 elements = 73728 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 4059 (header layout) | gas 5850 (packed layout)
+  [V] equals the C++ reference (576 entries): PASSED | gas 735030 | static count + memory 735030: equal
+  [V total] med=0.0001146 s  min=0.0001127  max=0.0001161  CV=0.5%  (samples=31, inner-reps=86)
+  [V analysis] med=0.0000059 s  min=0.0000059  max=0.0000068  CV=2.9%  (samples=31, inner-reps=1273)
+  [K] equals the C++ reference (576 entries): PASSED | gas 192499 | static count + memory 192499: equal
+  [K total] med=0.0000950 s  min=0.0000864  max=0.0000984  CV=2.0%  (samples=31, inner-reps=121)
+  [K analysis] med=0.0000215 s  min=0.0000215  max=0.0000247  CV=2.7%  (samples=31, inner-reps=333)
+  [MV] equals the C++ reference (576 entries): PASSED | gas 108621 | static count + memory 108621: equal
+  [MV total] med=0.0000347 s  min=0.0000308  max=0.0000359  CV=2.5%  (samples=31, inner-reps=335)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=27.5%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (576 entries): PASSED | gas 137482 | static count + memory 137482: equal
+  [MK total] med=0.0000659 s  min=0.0000649  max=0.0000671  CV=0.8%  (samples=31, inner-reps=145)
+  [MK analysis] med=0.0000155 s  min=0.0000155  max=0.0000173  CV=2.1%  (samples=31, inner-reps=532)
+  [S] equals the C++ reference (576 entries): PASSED | gas 289600 | static count + memory 289600: equal
+  [S total] med=0.0002631 s  min=0.0002392  max=0.0002669  CV=1.8%  (samples=31, inner-reps=44)
+  [S analysis] med=0.0000721 s  min=0.0000716  max=0.0000968  CV=6.3%  (samples=31, inner-reps=77)
+  [Hh total] med=0.0000004 s  min=0.0000004  max=0.0000004  CV=2.0%  (samples=31, inner-reps=2569)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=3.3%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000006 s  min=0.0000006  max=0.0000007  CV=3.0%  (samples=31, inner-reps=5686)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.5%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 32 features, data: random ----
+Bytecode: V=16403 K=55236 MV=27 MK=36814 S=257716 bytes | 1024 entries x 128 elements = 131072 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 7837 (header layout) | gas 10770 (packed layout)
+  [V] equals the C++ reference (1024 entries): PASSED | gas 1307320 | static count + memory 1307320: equal
+  [V total] med=0.0002049 s  min=0.0002034  max=0.0002139  CV=1.0%  (samples=31, inner-reps=47)
+  [V analysis] med=0.0000106 s  min=0.0000106  max=0.0000122  CV=3.0%  (samples=31, inner-reps=786)
+  [K] equals the C++ reference (1024 entries): PASSED | gas 322352 | static count + memory 322352: equal
+  [K total] med=0.0001519 s  min=0.0001373  max=0.0002061  CV=6.7%  (samples=31, inner-reps=77)
+  [K analysis] med=0.0000315 s  min=0.0000314  max=0.0000351  CV=2.1%  (samples=31, inner-reps=268)
+  [MV] equals the C++ reference (1024 entries): PASSED | gas 185295 | static count + memory 185295: equal
+  [MV total] med=0.0000595 s  min=0.0000528  max=0.0000602  CV=2.2%  (samples=31, inner-reps=204)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.6%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1024 entries): PASSED | gas 224327 | static count + memory 224327: equal
+  [MK total] med=0.0001013 s  min=0.0000992  max=0.0001283  CV=5.6%  (samples=31, inner-reps=99)
+  [MK analysis] med=0.0000207 s  min=0.0000207  max=0.0000235  CV=2.5%  (samples=31, inner-reps=398)
+  [S] equals the C++ reference (1024 entries): PASSED | gas 481046 | static count + memory 481046: equal
+  [S total] med=0.0004593 s  min=0.0004063  max=0.0007633  CV=22.2%  (samples=31, inner-reps=26)
+  [S analysis] med=0.0001222 s  min=0.0001181  max=0.0001463  CV=4.6%  (samples=31, inner-reps=30)
+  [Hh total] med=0.0000012 s  min=0.0000011  max=0.0000014  CV=7.5%  (samples=31, inner-reps=1665)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.8%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000013 s  min=0.0000013  max=0.0000016  CV=5.6%  (samples=31, inner-reps=1804)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.8%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 40 features, data: random ----
+Bytecode: V=25619 K=77924 MV=27 MK=49134 S=413036 bytes | 1600 entries x 128 elements = 204800 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 13951 (header layout) | gas 18458 (packed layout)
+  [V] equals the C++ reference (1600 entries): PASSED | gas 2044378 | static count + memory 2044378: equal
+  [V total] med=0.0003261 s  min=0.0003183  max=0.0004087  CV=4.9%  (samples=31, inner-reps=30)
+  [V analysis] med=0.0000165 s  min=0.0000164  max=0.0000190  CV=2.8%  (samples=31, inner-reps=495)
+  [K] equals the C++ reference (1600 entries): PASSED | gas 486333 | static count + memory 486333: equal
+  [K total] med=0.0002222 s  min=0.0002019  max=0.0002423  CV=2.6%  (samples=31, inner-reps=53)
+  [K analysis] med=0.0000437 s  min=0.0000431  max=0.0000492  CV=2.6%  (samples=31, inner-reps=155)
+  [MV] equals the C++ reference (1600 entries): PASSED | gas 283377 | static count + memory 283377: equal
+  [MV total] med=0.0000896 s  min=0.0000800  max=0.0001158  CV=5.8%  (samples=31, inner-reps=132)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.7%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1600 entries): PASSED | gas 333012 | static count + memory 333012: equal
+  [MK total] med=0.0001425 s  min=0.0001378  max=0.0001946  CV=8.9%  (samples=31, inner-reps=68)
+  [MK analysis] med=0.0000266 s  min=0.0000266  max=0.0000300  CV=2.3%  (samples=31, inner-reps=323)
+  [S] equals the C++ reference (1600 entries): PASSED | gas 721324 | static count + memory 721324: equal
+  [S total] med=0.0006787 s  min=0.0006212  max=0.0007259  CV=2.5%  (samples=31, inner-reps=17)
+  [S analysis] med=0.0001752 s  min=0.0001732  max=0.0002150  CV=4.3%  (samples=31, inner-reps=32)
+  [Hh total] med=0.0000019 s  min=0.0000019  max=0.0000019  CV=1.0%  (samples=31, inner-reps=1376)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.9%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000022 s  min=0.0000021  max=0.0000025  CV=3.6%  (samples=31, inner-reps=2317)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.2%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 48 features, data: random ----
+Bytecode: V=37525 K=108103 MV=28 MK=61394 S=572865 bytes | 2304 entries x 128 elements = 294912 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 23362 (header layout) | gas 29970 (packed layout)
+  [V] equals the C++ reference (2304 entries): PASSED | gas 2947165 | static count + memory 2947165: equal
+  [V total] med=0.0004668 s  min=0.0004589  max=0.0005097  CV=2.4%  (samples=31, inner-reps=21)
+  [V analysis] med=0.0000238 s  min=0.0000238  max=0.0000274  CV=2.8%  (samples=31, inner-reps=349)
+  [K] equals the C++ reference (2304 entries): PASSED | gas 685500 | static count + memory 685500: equal
+  [K total] med=0.0003100 s  min=0.0002785  max=0.0003704  CV=5.2%  (samples=31, inner-reps=39)
+  [K analysis] med=0.0000565 s  min=0.0000564  max=0.0000634  CV=2.3%  (samples=31, inner-reps=152)
+  [MV] equals the C++ reference (2304 entries): PASSED | gas 403828 | static count + memory 403828: equal
+  [MV total] med=0.0001204 s  min=0.0001081  max=0.0001460  CV=4.5%  (samples=31, inner-reps=100)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=3.6%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (2304 entries): PASSED | gas 464595 | static count + memory 464595: equal
+  [MK total] med=0.0001846 s  min=0.0001819  max=0.0002076  CV=2.4%  (samples=31, inner-reps=54)
+  [MK analysis] med=0.0000325 s  min=0.0000325  max=0.0000368  CV=2.4%  (samples=31, inner-reps=265)
+  [S] equals the C++ reference (2304 entries): PASSED | gas 1011502 | static count + memory 1011502: equal
+  [S total] med=0.0009615 s  min=0.0009019  max=0.0009957  CV=1.7%  (samples=31, inner-reps=12)
+  [S analysis] med=0.0002444 s  min=0.0002405  max=0.0002833  CV=3.2%  (samples=31, inner-reps=14)
+  [Hh total] med=0.0000026 s  min=0.0000026  max=0.0000027  CV=1.0%  (samples=31, inner-reps=1488)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.6%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000029 s  min=0.0000029  max=0.0000034  CV=3.7%  (samples=31, inner-reps=1904)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.7%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 64 features, data: random ----
+Bytecode: V=68117 K=166343 MV=28 MK=81874 S=969321 bytes | 4096 entries x 128 elements = 524288 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 56874 (header layout) | gas 69650 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 5254725 | static count + memory 5254725: equal
+  [V total] med=0.0008273 s  min=0.0008154  max=0.0008726  CV=1.3%  (samples=31, inner-reps=12)
+  [V analysis] med=0.0000424 s  min=0.0000423  max=0.0000494  CV=3.0%  (samples=31, inner-reps=199)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 1194572 | static count + memory 1194572: equal
+  [K total] med=0.0005045 s  min=0.0004633  max=0.0005599  CV=3.0%  (samples=31, inner-reps=24)
+  [K analysis] med=0.0000861 s  min=0.0000860  max=0.0000972  CV=2.4%  (samples=31, inner-reps=100)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 716636 | static count + memory 716636: equal
+  [MV total] med=0.0002142 s  min=0.0001879  max=0.0002250  CV=2.6%  (samples=31, inner-reps=56)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.7%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 801635 | static count + memory 801635: equal
+  [MK total] med=0.0002902 s  min=0.0002838  max=0.0003329  CV=2.8%  (samples=31, inner-reps=35)
+  [MK analysis] med=0.0000433 s  min=0.0000433  max=0.0000492  CV=2.5%  (samples=31, inner-reps=200)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 1746800 | static count + memory 1746800: equal
+  [S total] med=0.0016830 s  min=0.0015184  max=0.0017699  CV=2.4%  (samples=31, inner-reps=7)
+  [S analysis] med=0.0004229 s  min=0.0004171  max=0.0004425  CV=1.3%  (samples=31, inner-reps=13)
+  [Hh total] med=0.0000044 s  min=0.0000043  max=0.0000049  CV=2.2%  (samples=31, inner-reps=935)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.3%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000049 s  min=0.0000049  max=0.0000060  CV=5.6%  (samples=31, inner-reps=538)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=7.0%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 96 features, data: random ----
+Bytecode: V=155413 K=315079 MV=28 MK=122834 S=2069433 bytes | 9216 entries x 128 elements = 1179648 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 227007 (header layout) | gas 262674 (packed layout)
+  [V] equals the C++ reference (9216 entries): PASSED | gas 11922138 | static count + memory 11922138: equal
+  [V total] med=0.0018719 s  min=0.0018333  max=0.0020621  CV=2.0%  (samples=31, inner-reps=6)
+  [V analysis] med=0.0000961 s  min=0.0000953  max=0.0001127  CV=3.2%  (samples=31, inner-reps=86)
+  [K] equals the C++ reference (9216 entries): PASSED | gas 2702712 | static count + memory 2702712: equal
+  [K total] med=0.0010639 s  min=0.0009741  max=0.0011522  CV=2.4%  (samples=31, inner-reps=12)
+  [K analysis] med=0.0001612 s  min=0.0001610  max=0.0001822  CV=2.4%  (samples=31, inner-reps=52)
+  [MV] equals the C++ reference (9216 entries): PASSED | gas 1674225 | static count + memory 1674225: equal
+  [MV total] med=0.0004499 s  min=0.0004043  max=0.0004801  CV=2.9%  (samples=31, inner-reps=28)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.3%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (9216 entries): PASSED | gas 1818255 | static count + memory 1818255: equal
+  [MK total] med=0.0005710 s  min=0.0005580  max=0.0006442  CV=2.6%  (samples=31, inner-reps=18)
+  [MK analysis] med=0.0000650 s  min=0.0000649  max=0.0000753  CV=2.9%  (samples=31, inner-reps=130)
+  [S] equals the C++ reference (9216 entries): PASSED | gas 3884574 | static count + memory 3884574: equal
+  [S total] med=0.0036502 s  min=0.0034398  max=0.0040906  CV=2.8%  (samples=31, inner-reps=4)
+  [S analysis] med=0.0009201 s  min=0.0009098  max=0.0010413  CV=3.5%  (samples=31, inner-reps=6)
+  [Hh total] med=0.0000096 s  min=0.0000093  max=0.0000099  CV=1.5%  (samples=31, inner-reps=444)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.1%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000104 s  min=0.0000102  max=0.0000125  CV=4.9%  (samples=31, inner-reps=327)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.4%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 128 features, data: random ----
+Bytecode: V=277525 K=506823 MV=28 MK=163794 S=3579147 bytes | 16384 entries x 128 elements = 2097152 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 647260 (header layout) | gas 725010 (packed layout)
+  [V] equals the C++ reference (16384 entries): PASSED | gas 21438583 | static count + memory 21438583: equal
+  [V total] med=0.0033371 s  min=0.0033069  max=0.0035261  CV=1.4%  (samples=31, inner-reps=4)
+  [V analysis] med=0.0001696 s  min=0.0001694  max=0.0001971  CV=3.0%  (samples=31, inner-reps=48)
+  [K] equals the C++ reference (16384 entries): PASSED | gas 4981940 | static count + memory 4981940: equal
+  [K total] med=0.0018524 s  min=0.0017066  max=0.0019125  CV=1.7%  (samples=31, inner-reps=7)
+  [K analysis] med=0.0002602 s  min=0.0002591  max=0.0002985  CV=2.8%  (samples=31, inner-reps=30)
+  [MV] equals the C++ reference (16384 entries): PASSED | gas 3187086 | static count + memory 3187086: equal
+  [MV total] med=0.0007844 s  min=0.0007219  max=0.0008113  CV=2.2%  (samples=31, inner-reps=15)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.2%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (16384 entries): PASSED | gas 3409355 | static count + memory 3409355: equal
+  [MK total] med=0.0009519 s  min=0.0009311  max=0.0010876  CV=2.9%  (samples=31, inner-reps=11)
+  [MK analysis] med=0.0000865 s  min=0.0000864  max=0.0000997  CV=2.8%  (samples=31, inner-reps=96)
+  [S] equals the C++ reference (16384 entries): PASSED | gas 7030402 | static count + memory 7030402: equal
+  [S total] med=0.0064285 s  min=0.0062708  max=0.0071468  CV=2.4%  (samples=31, inner-reps=2)
+  [S analysis] med=0.0016064 s  min=0.0015616  max=0.0016832  CV=2.1%  (samples=31, inner-reps=4)
+  [Hh total] med=0.0000178 s  min=0.0000176  max=0.0000193  CV=2.6%  (samples=31, inner-reps=257)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=20.0%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000201 s  min=0.0000195  max=0.0000246  CV=5.6%  (samples=31, inner-reps=228)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=9.5%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 192 features, data: random ----
+Bytecode: V=626197 K=1019335 MV=28 MK=245714 S=8032171 bytes | 36864 entries x 128 elements = 4718592 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 2999982 (header layout) | gas 3244050 (packed layout)
+  [V] equals the C++ reference (36864 entries): PASSED | gas 49780425 | static count + memory 49780425: equal
+  [V total] med=0.0076162 s  min=0.0075034  max=0.0078055  CV=1.1%  (samples=31, inner-reps=2)
+  [V analysis] med=0.0003902 s  min=0.0003851  max=0.0004487  CV=2.8%  (samples=31, inner-reps=21)
+  [K] equals the C++ reference (36864 entries): PASSED | gas 12640092 | static count + memory 12640092: equal
+  [K total] med=0.0040194 s  min=0.0039572  max=0.0042409  CV=1.5%  (samples=31, inner-reps=3)
+  [K analysis] med=0.0005400 s  min=0.0005296  max=0.0005996  CV=2.6%  (samples=31, inner-reps=16)
+  [MV] equals the C++ reference (36864 entries): PASSED | gas 8640480 | static count + memory 8640480: equal
+  [MV total] med=0.0017727 s  min=0.0016780  max=0.0018651  CV=2.0%  (samples=31, inner-reps=7)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.0%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (36864 entries): PASSED | gas 9101427 | static count + memory 9101427: equal
+  [MK total] med=0.0020657 s  min=0.0019941  max=0.0022480  CV=2.2%  (samples=31, inner-reps=5)
+  [MK analysis] med=0.0001301 s  min=0.0001299  max=0.0001503  CV=3.0%  (samples=31, inner-reps=63)
+  [S] equals the C++ reference (36864 entries): PASSED | gas 17136105 | static count + memory 17136105: equal
+  [S total] med=0.0146475 s  min=0.0142761  max=0.0155015  CV=2.3%  (samples=31, inner-reps=1)
+  [S analysis] med=0.0035352 s  min=0.0034240  max=0.0039446  CV=2.9%  (samples=31, inner-reps=2)
+  [Hh total] med=0.0000652 s  min=0.0000635  max=0.0000743  CV=4.2%  (samples=31, inner-reps=113)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.2%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000690 s  min=0.0000676  max=0.0000869  CV=5.2%  (samples=31, inner-reps=75)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.4%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 256 features, data: random ----
+Bytecode: V=1114134 K=1703896 MV=31 MK=327653 S=14254668 bytes | 65536 entries x 128 elements = 8388608 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 9130272 (header layout) | gas 9691154 (packed layout)
+  [V] equals the C++ reference (65536 entries): PASSED | gas 92295483 | static count + memory 92295483: equal
+  [V total] med=0.0149584 s  min=0.0147488  max=0.0161493  CV=2.1%  (samples=31, inner-reps=1)
+  [V analysis] med=0.0007124 s  min=0.0006987  max=0.0008229  CV=3.5%  (samples=31, inner-reps=12)
+  [K] equals the C++ reference (65536 entries): PASSED | gas 26233412 | static count + memory 26233412: equal
+  [K total] med=0.0070062 s  min=0.0068880  max=0.0072894  CV=1.1%  (samples=31, inner-reps=2)
+  [K analysis] med=0.0009057 s  min=0.0008922  max=0.0010381  CV=3.1%  (samples=31, inner-reps=9)
+  [MV] equals the C++ reference (65536 entries): PASSED | gas 19092050 | static count + memory 19092050: equal
+  [MV total] med=0.0031236 s  min=0.0030350  max=0.0034941  CV=2.3%  (samples=31, inner-reps=4)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.4%  (samples=31, inner-reps=6916)
+  [MK] equals the C++ reference (65536 entries): PASSED | gas 19942235 | static count + memory 19942235: equal
+  [MK total] med=0.0034523 s  min=0.0033975  max=0.0036943  CV=1.6%  (samples=31, inner-reps=3)
+  [MK analysis] med=0.0001740 s  min=0.0001732  max=0.0001998  CV=2.7%  (samples=31, inner-reps=48)
+  [S] equals the C++ reference (65536 entries): PASSED | gas 34135204 | static count + memory 34135204: equal
+  [S total] med=0.0262764 s  min=0.0256323  max=0.0277475  CV=2.1%  (samples=31, inner-reps=1)
+  [S analysis] med=0.0062588 s  min=0.0061233  max=0.0075024  CV=5.3%  (samples=31, inner-reps=1)
+  [Hh total] med=0.0001227 s  min=0.0001215  max=0.0001440  CV=3.3%  (samples=31, inner-reps=56)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.2%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0001295 s  min=0.0001271  max=0.0001683  CV=7.4%  (samples=31, inner-reps=46)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.7%  (samples=31, inner-reps=20000)
+---- R = 16 samples, C = 32 features, data: random ----
+Bytecode: V=16403 K=22980 MV=27 MK=4558 S=52532 bytes | 1024 entries x 16 elements = 16384 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 5470 (header layout) | gas 5786 (packed layout)
+  [V] equals the C++ reference (1024 entries): PASSED | gas 244089 | static count + memory 244089: equal
+  [V total] med=0.0000783 s  min=0.0000771  max=0.0000868  CV=2.2%  (samples=31, inner-reps=112)
+  [V analysis] med=0.0000105 s  min=0.0000104  max=0.0000119  CV=2.6%  (samples=31, inner-reps=815)
+  [K] equals the C++ reference (1024 entries): PASSED | gas 120916 | static count + memory 120916: equal
+  [K total] med=0.0000675 s  min=0.0000618  max=0.0000722  CV=2.2%  (samples=31, inner-reps=168)
+  [K analysis] med=0.0000130 s  min=0.0000130  max=0.0000145  CV=2.2%  (samples=31, inner-reps=586)
+  [MV] equals the C++ reference (1024 entries): PASSED | gas 32400 | static count + memory 32400: equal
+  [MV total] med=0.0000124 s  min=0.0000110  max=0.0000132  CV=2.6%  (samples=31, inner-reps=948)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.8%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1024 entries): PASSED | gas 37227 | static count + memory 37227: equal
+  [MK total] med=0.0000180 s  min=0.0000177  max=0.0000206  CV=2.6%  (samples=31, inner-reps=539)
+  [MK analysis] med=0.0000026 s  min=0.0000026  max=0.0000030  CV=2.2%  (samples=31, inner-reps=3108)
+  [S] equals the C++ reference (1024 entries): PASSED | gas 100836 | static count + memory 100836: equal
+  [S total] med=0.0000864 s  min=0.0000786  max=0.0000894  CV=2.0%  (samples=31, inner-reps=135)
+  [S analysis] med=0.0000245 s  min=0.0000241  max=0.0000263  CV=1.8%  (samples=31, inner-reps=368)
+  [Hh total] med=0.0000009 s  min=0.0000009  max=0.0000011  CV=2.7%  (samples=31, inner-reps=2166)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=16.0%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000010 s  min=0.0000010  max=0.0000011  CV=5.5%  (samples=31, inner-reps=1921)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.0%  (samples=31, inner-reps=20000)
+---- R = 32 samples, C = 32 features, data: random ----
+Bytecode: V=16403 K=27588 MV=27 MK=9166 S=81844 bytes | 1024 entries x 32 elements = 32768 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 5796 (header layout) | gas 6450 (packed layout)
+  [V] equals the C++ reference (1024 entries): PASSED | gas 395967 | static count + memory 395967: equal
+  [V total] med=0.0000964 s  min=0.0000952  max=0.0001028  CV=1.8%  (samples=31, inner-reps=98)
+  [V analysis] med=0.0000105 s  min=0.0000105  max=0.0000119  CV=2.3%  (samples=31, inner-reps=809)
+  [K] equals the C++ reference (1024 entries): PASSED | gas 149645 | static count + memory 149645: equal
+  [K total] med=0.0000807 s  min=0.0000736  max=0.0000974  CV=5.1%  (samples=31, inner-reps=142)
+  [K analysis] med=0.0000158 s  min=0.0000157  max=0.0000174  CV=2.0%  (samples=31, inner-reps=540)
+  [MV] equals the C++ reference (1024 entries): PASSED | gas 54230 | static count + memory 54230: equal
+  [MV total] med=0.0000186 s  min=0.0000167  max=0.0000213  CV=3.3%  (samples=31, inner-reps=633)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.3%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1024 entries): PASSED | gas 63908 | static count + memory 63908: equal
+  [MK total] med=0.0000301 s  min=0.0000297  max=0.0000343  CV=2.5%  (samples=31, inner-reps=327)
+  [MK analysis] med=0.0000052 s  min=0.0000052  max=0.0000058  CV=2.3%  (samples=31, inner-reps=1538)
+  [S] equals the C++ reference (1024 entries): PASSED | gas 155077 | static count + memory 155077: equal
+  [S total] med=0.0001373 s  min=0.0001248  max=0.0001501  CV=2.5%  (samples=31, inner-reps=84)
+  [S analysis] med=0.0000380 s  min=0.0000376  max=0.0000414  CV=2.0%  (samples=31, inner-reps=234)
+  [Hh total] med=0.0000010 s  min=0.0000010  max=0.0000010  CV=0.9%  (samples=31, inner-reps=2771)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.0%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000011 s  min=0.0000010  max=0.0000012  CV=4.6%  (samples=31, inner-reps=2757)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.0%  (samples=31, inner-reps=20000)
+---- R = 64 samples, C = 32 features, data: random ----
+Bytecode: V=16403 K=36804 MV=27 MK=18382 S=140468 bytes | 1024 entries x 64 elements = 65536 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 6460 (header layout) | gas 7826 (packed layout)
+  [V] equals the C++ reference (1024 entries): PASSED | gas 699735 | static count + memory 699735: equal
+  [V total] med=0.0001335 s  min=0.0001308  max=0.0001412  CV=2.1%  (samples=31, inner-reps=72)
+  [V analysis] med=0.0000105 s  min=0.0000104  max=0.0000118  CV=2.3%  (samples=31, inner-reps=799)
+  [K] equals the C++ reference (1024 entries): PASSED | gas 207150 | static count + memory 207150: equal
+  [K total] med=0.0001053 s  min=0.0000964  max=0.0001143  CV=2.4%  (samples=31, inner-reps=110)
+  [K analysis] med=0.0000211 s  min=0.0000210  max=0.0000234  CV=2.1%  (samples=31, inner-reps=408)
+  [MV] equals the C++ reference (1024 entries): PASSED | gas 97902 | static count + memory 97902: equal
+  [MV total] med=0.0000311 s  min=0.0000275  max=0.0000328  CV=2.8%  (samples=31, inner-reps=383)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.7%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1024 entries): PASSED | gas 117317 | static count + memory 117317: equal
+  [MK total] med=0.0000532 s  min=0.0000522  max=0.0000600  CV=2.3%  (samples=31, inner-reps=185)
+  [MK analysis] med=0.0000102 s  min=0.0000102  max=0.0000117  CV=2.5%  (samples=31, inner-reps=834)
+  [S] equals the C++ reference (1024 entries): PASSED | gas 263633 | static count + memory 263633: equal
+  [S total] med=0.0002404 s  min=0.0002187  max=0.0002528  CV=2.1%  (samples=31, inner-reps=49)
+  [S analysis] med=0.0000647 s  min=0.0000640  max=0.0000696  CV=1.9%  (samples=31, inner-reps=136)
+  [Hh total] med=0.0000011 s  min=0.0000011  max=0.0000011  CV=0.8%  (samples=31, inner-reps=2412)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.3%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000012 s  min=0.0000011  max=0.0000014  CV=4.3%  (samples=31, inner-reps=3374)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=4.9%  (samples=31, inner-reps=20000)
+---- R = 256 samples, C = 32 features, data: random ----
+Bytecode: V=16403 K=92132 MV=27 MK=73710 S=534296 bytes | 1024 entries x 256 elements = 262144 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 10782 (header layout) | gas 17426 (packed layout)
+  [V] equals the C++ reference (1024 entries): PASSED | gas 2522681 | static count + memory 2522681: equal
+  [V total] med=0.0003565 s  min=0.0003463  max=0.0003691  CV=1.2%  (samples=31, inner-reps=16)
+  [V analysis] med=0.0000105 s  min=0.0000104  max=0.0000122  CV=3.2%  (samples=31, inner-reps=773)
+  [K] equals the C++ reference (1024 entries): PASSED | gas 553524 | static count + memory 553524: equal
+  [K total] med=0.0002495 s  min=0.0002269  max=0.0002788  CV=2.7%  (samples=31, inner-reps=47)
+  [K analysis] med=0.0000522 s  min=0.0000521  max=0.0000586  CV=2.2%  (samples=31, inner-reps=166)
+  [MV] equals the C++ reference (1024 entries): PASSED | gas 360272 | static count + memory 360272: equal
+  [MV total] med=0.0001074 s  min=0.0000960  max=0.0001152  CV=2.5%  (samples=31, inner-reps=111)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=2.8%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (1024 entries): PASSED | gas 439115 | static count + memory 439115: equal
+  [MK total] med=0.0001956 s  min=0.0001920  max=0.0002216  CV=2.4%  (samples=31, inner-reps=50)
+  [MK analysis] med=0.0000416 s  min=0.0000415  max=0.0000462  CV=2.1%  (samples=31, inner-reps=201)
+  [S] equals the C++ reference (1024 entries): PASSED | gas 917072 | static count + memory 917072: equal
+  [S total] med=0.0008697 s  min=0.0008041  max=0.0009201  CV=2.3%  (samples=31, inner-reps=13)
+  [S analysis] med=0.0002271 s  min=0.0002235  max=0.0002735  CV=3.9%  (samples=31, inner-reps=40)
+  [Hh total] med=0.0000013 s  min=0.0000013  max=0.0000013  CV=1.0%  (samples=31, inner-reps=1529)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.3%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000018 s  min=0.0000017  max=0.0000021  CV=4.0%  (samples=31, inner-reps=2228)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.7%  (samples=31, inner-reps=20000)
+---- R = 64 samples, C = 64 features, data: MNIST ----
+Bytecode: V=67861 K=125127 MV=28 MK=40914 S=491985 bytes | 4096 entries x 64 elements = 262144 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 50857 (header layout) | gas 56850 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 2823876 | static count + memory 2823876: equal
+  [V total] med=0.0005286 s  min=0.0005177  max=0.0005611  CV=1.5%  (samples=31, inner-reps=19)
+  [V analysis] med=0.0000424 s  min=0.0000423  max=0.0000477  CV=2.3%  (samples=31, inner-reps=204)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 793416 | static count + memory 793416: equal
+  [K total] med=0.0003623 s  min=0.0003394  max=0.0003716  CV=1.6%  (samples=31, inner-reps=31)
+  [K analysis] med=0.0000643 s  min=0.0000642  max=0.0000715  CV=2.1%  (samples=31, inner-reps=135)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 391131 | static count + memory 391131: equal
+  [MV total] med=0.0001110 s  min=0.0000991  max=0.0001199  CV=2.8%  (samples=31, inner-reps=108)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.3%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 433247 | static count + memory 433247: equal
+  [MK total] med=0.0001559 s  min=0.0001540  max=0.0001685  CV=1.9%  (samples=31, inner-reps=63)
+  [MK analysis] med=0.0000216 s  min=0.0000216  max=0.0000243  CV=2.4%  (samples=31, inner-reps=392)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 894298 | static count + memory 894298: equal
+  [S total] med=0.0008282 s  min=0.0007627  max=0.0008880  CV=2.2%  (samples=31, inner-reps=14)
+  [S analysis] med=0.0002144 s  min=0.0002137  max=0.0002308  CV=2.0%  (samples=31, inner-reps=43)
+  [Hh total] med=0.0000040 s  min=0.0000040  max=0.0000041  CV=0.9%  (samples=31, inner-reps=937)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.5%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000044 s  min=0.0000043  max=0.0000051  CV=3.6%  (samples=31, inner-reps=1253)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.4%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 64 features, data: MNIST ----
+Bytecode: V=68117 K=166343 MV=28 MK=81874 S=925137 bytes | 4096 entries x 128 elements = 524288 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 56874 (header layout) | gas 69650 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 5254725 | static count + memory 5254725: equal
+  [V total] med=0.0008238 s  min=0.0008102  max=0.0008868  CV=1.8%  (samples=31, inner-reps=12)
+  [V analysis] med=0.0000424 s  min=0.0000424  max=0.0000487  CV=2.9%  (samples=31, inner-reps=193)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 1194572 | static count + memory 1194572: equal
+  [K total] med=0.0005030 s  min=0.0004709  max=0.0005157  CV=1.3%  (samples=31, inner-reps=24)
+  [K analysis] med=0.0000861 s  min=0.0000859  max=0.0000971  CV=2.4%  (samples=31, inner-reps=101)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 716636 | static count + memory 716636: equal
+  [MV total] med=0.0002113 s  min=0.0001916  max=0.0002367  CV=2.9%  (samples=31, inner-reps=56)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.9%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 801635 | static count + memory 801635: equal
+  [MK total] med=0.0002872 s  min=0.0002846  max=0.0003001  CV=1.1%  (samples=31, inner-reps=34)
+  [MK analysis] med=0.0000434 s  min=0.0000433  max=0.0000486  CV=2.2%  (samples=31, inner-reps=199)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 1659314 | static count + memory 1659314: equal
+  [S total] med=0.0015948 s  min=0.0014859  max=0.0017740  CV=3.1%  (samples=31, inner-reps=8)
+  [S analysis] med=0.0004069 s  min=0.0004032  max=0.0004344  CV=1.7%  (samples=31, inner-reps=22)
+  [Hh total] med=0.0000042 s  min=0.0000042  max=0.0000044  CV=1.0%  (samples=31, inner-reps=898)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.8%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000048 s  min=0.0000048  max=0.0000057  CV=4.1%  (samples=31, inner-reps=769)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.3%  (samples=31, inner-reps=20000)
+---- R = 256 samples, C = 64 features, data: MNIST ----
+Bytecode: V=68629 K=248775 MV=28 MK=163794 S=1791443 bytes | 4096 entries x 256 elements = 1048576 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 69676 (header layout) | gas 98322 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 10117191 | static count + memory 10117191: equal
+  [V total] med=0.0014101 s  min=0.0013844  max=0.0015922  CV=3.2%  (samples=31, inner-reps=8)
+  [V analysis] med=0.0000426 s  min=0.0000424  max=0.0000512  CV=3.8%  (samples=31, inner-reps=188)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 1999956 | static count + memory 1999956: equal
+  [K total] med=0.0007872 s  min=0.0007243  max=0.0008146  CV=1.7%  (samples=31, inner-reps=15)
+  [K analysis] med=0.0001295 s  min=0.0001292  max=0.0001455  CV=2.3%  (samples=31, inner-reps=65)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 1368414 | static count + memory 1368414: equal
+  [MV total] med=0.0003855 s  min=0.0003477  max=0.0004312  CV=3.0%  (samples=31, inner-reps=31)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.9%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 1541483 | static count + memory 1541483: equal
+  [MK total] med=0.0005644 s  min=0.0005513  max=0.0005901  CV=1.2%  (samples=31, inner-reps=18)
+  [MK analysis] med=0.0000867 s  min=0.0000866  max=0.0000978  CV=2.3%  (samples=31, inner-reps=98)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 3193234 | static count + memory 3193234: equal
+  [S total] med=0.0031773 s  min=0.0030832  max=0.0034640  CV=2.3%  (samples=31, inner-reps=4)
+  [S analysis] med=0.0007835 s  min=0.0007768  max=0.0008368  CV=1.4%  (samples=31, inner-reps=12)
+  [Hh total] med=0.0000048 s  min=0.0000047  max=0.0000051  CV=1.4%  (samples=31, inner-reps=755)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.4%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000060 s  min=0.0000059  max=0.0000070  CV=4.3%  (samples=31, inner-reps=797)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.2%  (samples=31, inner-reps=20000)
+---- R = 500 samples, C = 64 features, data: MNIST ----
+Bytecode: V=69605 K=405911 MV=28 MK=319954 S=3581427 bytes | 4096 entries x 500 elements = 2048000 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 96916 (header layout) | gas 164324 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 19409583 | static count + memory 19409583: equal
+  [V total] med=0.0027226 s  min=0.0026711  max=0.0031461  CV=2.9%  (samples=31, inner-reps=4)
+  [V analysis] med=0.0000428 s  min=0.0000424  max=0.0000508  CV=3.5%  (samples=31, inner-reps=188)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 3567045 | static count + memory 3567045: equal
+  [K total] med=0.0013641 s  min=0.0012634  max=0.0014811  CV=2.4%  (samples=31, inner-reps=9)
+  [K analysis] med=0.0002126 s  min=0.0002118  max=0.0002434  CV=2.7%  (samples=31, inner-reps=39)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 2632134 | static count + memory 2632134: equal
+  [MV total] med=0.0007575 s  min=0.0006859  max=0.0008135  CV=2.3%  (samples=31, inner-reps=16)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=3.1%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 2981596 | static count + memory 2981596: equal
+  [MK total] med=0.0011146 s  min=0.0010885  max=0.0012445  CV=2.3%  (samples=31, inner-reps=9)
+  [MK analysis] med=0.0001697 s  min=0.0001691  max=0.0001881  CV=2.1%  (samples=31, inner-reps=49)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 6131628 | static count + memory 6131628: equal
+  [S total] med=0.0061449 s  min=0.0059045  max=0.0065308  CV=1.9%  (samples=31, inner-reps=2)
+  [S analysis] med=0.0015006 s  min=0.0014564  max=0.0016163  CV=2.4%  (samples=31, inner-reps=6)
+  [Hh total] med=0.0000058 s  min=0.0000057  max=0.0000060  CV=0.9%  (samples=31, inner-reps=666)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.1%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000078 s  min=0.0000076  max=0.0000092  CV=4.8%  (samples=31, inner-reps=504)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.4%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 256 features, data: MNIST ----
+Bytecode: V=1114134 K=1703896 MV=31 MK=327653 S=13633492 bytes | 65536 entries x 128 elements = 8388608 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 9130272 (header layout) | gas 9691154 (packed layout)
+  [V] equals the C++ reference (65536 entries): PASSED | gas 92295483 | static count + memory 92295483: equal
+  [V total] med=0.0148295 s  min=0.0146623  max=0.0153505  CV=1.1%  (samples=31, inner-reps=1)
+  [V analysis] med=0.0007057 s  min=0.0006991  max=0.0008322  CV=3.3%  (samples=31, inner-reps=11)
+  [K] equals the C++ reference (65536 entries): PASSED | gas 26233412 | static count + memory 26233412: equal
+  [K total] med=0.0070143 s  min=0.0069008  max=0.0077141  CV=2.1%  (samples=31, inner-reps=2)
+  [K analysis] med=0.0009041 s  min=0.0008912  max=0.0010249  CV=2.7%  (samples=31, inner-reps=10)
+  [MV] equals the C++ reference (65536 entries): PASSED | gas 19092050 | static count + memory 19092050: equal
+  [MV total] med=0.0030876 s  min=0.0029659  max=0.0032920  CV=2.1%  (samples=31, inner-reps=4)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=21.0%  (samples=31, inner-reps=12469)
+  [MK] equals the C++ reference (65536 entries): PASSED | gas 19942235 | static count + memory 19942235: equal
+  [MK total] med=0.0034712 s  min=0.0033845  max=0.0036256  CV=1.6%  (samples=31, inner-reps=3)
+  [MK analysis] med=0.0001736 s  min=0.0001732  max=0.0001957  CV=2.4%  (samples=31, inner-reps=49)
+  [S] equals the C++ reference (65536 entries): PASSED | gas 32827826 | static count + memory 32827826: equal
+  [S total] med=0.0248848 s  min=0.0242183  max=0.0262896  CV=2.0%  (samples=31, inner-reps=1)
+  [S analysis] med=0.0060662 s  min=0.0058180  max=0.0069456  CV=3.8%  (samples=31, inner-reps=2)
+  [Hh total] med=0.0001228 s  min=0.0001210  max=0.0001444  CV=3.5%  (samples=31, inner-reps=59)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.6%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0001309 s  min=0.0001277  max=0.0001643  CV=5.5%  (samples=31, inner-reps=42)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.7%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 64 features, data: Fashion-MNIST ----
+Bytecode: V=68117 K=166343 MV=28 MK=81874 S=925137 bytes | 4096 entries x 128 elements = 524288 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 56874 (header layout) | gas 69650 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 5254725 | static count + memory 5254725: equal
+  [V total] med=0.0008269 s  min=0.0008143  max=0.0008564  CV=1.2%  (samples=31, inner-reps=12)
+  [V analysis] med=0.0000426 s  min=0.0000424  max=0.0000482  CV=2.5%  (samples=31, inner-reps=199)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 1194572 | static count + memory 1194572: equal
+  [K total] med=0.0005036 s  min=0.0004621  max=0.0005664  CV=2.9%  (samples=31, inner-reps=24)
+  [K analysis] med=0.0000860 s  min=0.0000859  max=0.0000973  CV=2.4%  (samples=31, inner-reps=101)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 716636 | static count + memory 716636: equal
+  [MV total] med=0.0002115 s  min=0.0001872  max=0.0002348  CV=3.0%  (samples=31, inner-reps=55)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=1.3%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 801635 | static count + memory 801635: equal
+  [MK total] med=0.0002875 s  min=0.0002841  max=0.0003263  CV=2.5%  (samples=31, inner-reps=35)
+  [MK analysis] med=0.0000434 s  min=0.0000433  max=0.0000486  CV=2.2%  (samples=31, inner-reps=199)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 1659314 | static count + memory 1659314: equal
+  [S total] med=0.0016039 s  min=0.0014728  max=0.0017182  CV=2.5%  (samples=31, inner-reps=8)
+  [S analysis] med=0.0004064 s  min=0.0004024  max=0.0004499  CV=2.2%  (samples=31, inner-reps=23)
+  [Hh total] med=0.0000042 s  min=0.0000042  max=0.0000043  CV=0.8%  (samples=31, inner-reps=799)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.0%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0000048 s  min=0.0000047  max=0.0000057  CV=4.3%  (samples=31, inner-reps=639)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.5%  (samples=31, inner-reps=20000)
+---- R = 500 samples, C = 64 features, data: Fashion-MNIST ----
+Bytecode: V=69605 K=405911 MV=28 MK=319954 S=3581427 bytes | 4096 entries x 500 elements = 2048000 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 96916 (header layout) | gas 164324 (packed layout)
+  [V] equals the C++ reference (4096 entries): PASSED | gas 19409583 | static count + memory 19409583: equal
+  [V total] med=0.0027185 s  min=0.0026444  max=0.0030119  CV=2.1%  (samples=31, inner-reps=4)
+  [V analysis] med=0.0000431 s  min=0.0000424  max=0.0000501  CV=3.5%  (samples=31, inner-reps=193)
+  [K] equals the C++ reference (4096 entries): PASSED | gas 3567045 | static count + memory 3567045: equal
+  [K total] med=0.0013975 s  min=0.0012913  max=0.0014759  CV=3.0%  (samples=31, inner-reps=8)
+  [K analysis] med=0.0002122 s  min=0.0002118  max=0.0002409  CV=2.5%  (samples=31, inner-reps=39)
+  [MV] equals the C++ reference (4096 entries): PASSED | gas 2632134 | static count + memory 2632134: equal
+  [MV total] med=0.0007603 s  min=0.0006889  max=0.0008528  CV=3.1%  (samples=31, inner-reps=16)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=2.9%  (samples=31, inner-reps=20000)
+  [MK] equals the C++ reference (4096 entries): PASSED | gas 2981596 | static count + memory 2981596: equal
+  [MK total] med=0.0011133 s  min=0.0010903  max=0.0011601  CV=1.2%  (samples=31, inner-reps=9)
+  [MK analysis] med=0.0001694 s  min=0.0001691  max=0.0001873  CV=1.9%  (samples=31, inner-reps=50)
+  [S] equals the C++ reference (4096 entries): PASSED | gas 6131628 | static count + memory 6131628: equal
+  [S total] med=0.0061396 s  min=0.0058982  max=0.0068052  CV=2.8%  (samples=31, inner-reps=2)
+  [S analysis] med=0.0014923 s  min=0.0014616  max=0.0015841  CV=1.8%  (samples=31, inner-reps=6)
+  [Hh total] med=0.0000059 s  min=0.0000057  max=0.0000060  CV=1.0%  (samples=31, inner-reps=648)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.9%  (samples=31, inner-reps=15338)
+  [Hs total] med=0.0000077 s  min=0.0000076  max=0.0000092  CV=4.4%  (samples=31, inner-reps=505)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=5.4%  (samples=31, inner-reps=20000)
+---- R = 128 samples, C = 256 features, data: Fashion-MNIST ----
+Bytecode: V=1114134 K=1703896 MV=31 MK=327653 S=13633492 bytes | 65536 entries x 128 elements = 8388608 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 9130272 (header layout) | gas 9691154 (packed layout)
+  [V] equals the C++ reference (65536 entries): PASSED | gas 92295483 | static count + memory 92295483: equal
+  [V total] med=0.0147946 s  min=0.0146000  max=0.0164864  CV=2.1%  (samples=31, inner-reps=1)
+  [V analysis] med=0.0007051 s  min=0.0006997  max=0.0008199  CV=3.1%  (samples=31, inner-reps=12)
+  [K] equals the C++ reference (65536 entries): PASSED | gas 26233412 | static count + memory 26233412: equal
+  [K total] med=0.0069850 s  min=0.0068764  max=0.0072320  CV=1.2%  (samples=31, inner-reps=2)
+  [K analysis] med=0.0009064 s  min=0.0008924  max=0.0010177  CV=3.0%  (samples=31, inner-reps=9)
+  [MV] equals the C++ reference (65536 entries): PASSED | gas 19092050 | static count + memory 19092050: equal
+  [MV total] med=0.0031312 s  min=0.0030456  max=0.0032388  CV=1.4%  (samples=31, inner-reps=4)
+  [MV analysis] med=0.0000000 s  min=0.0000000  max=0.0000001  CV=2.4%  (samples=31, inner-reps=18797)
+  [MK] equals the C++ reference (65536 entries): PASSED | gas 19942235 | static count + memory 19942235: equal
+  [MK total] med=0.0034376 s  min=0.0033543  max=0.0037327  CV=2.1%  (samples=31, inner-reps=3)
+  [MK analysis] med=0.0001742 s  min=0.0001732  max=0.0001973  CV=2.7%  (samples=31, inner-reps=47)
+  [S] equals the C++ reference (65536 entries): PASSED | gas 32827826 | static count + memory 32827826: equal
+  [S total] med=0.0251443 s  min=0.0244046  max=0.0267444  CV=2.3%  (samples=31, inner-reps=1)
+  [S analysis] med=0.0061140 s  min=0.0058218  max=0.0066211  CV=3.5%  (samples=31, inner-reps=2)
+  [Hh total] med=0.0001228 s  min=0.0001215  max=0.0001263  CV=1.1%  (samples=31, inner-reps=57)
+  [Hh analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=7.1%  (samples=31, inner-reps=20000)
+  [Hs total] med=0.0001302 s  min=0.0001282  max=0.0001582  CV=4.7%  (samples=31, inner-reps=54)
+  [Hs analysis] med=0.0000000 s  min=0.0000000  max=0.0000000  CV=6.9%  (samples=31, inner-reps=20000)
+
+---- shapes at the per-transaction cap (R = 128): each is executed, without timing ----
+---- R = 128 samples, C = 112 features, data: random ----
+Bytecode: V=212117 K=405575 MV=28 MK=143314 S=2773089 bytes | 12544 entries x 128 elements = 1605632 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 395884 (header layout) | gas 449810 (packed layout)
+  [V] equals the C++ reference (12544 entries): PASSED | gas 16314247 | static count + memory 16314247: equal
+  [K] equals the C++ reference (12544 entries): PASSED | gas 3735572 | static count + memory 3735572: equal
+  [MV] equals the C++ reference (12544 entries): PASSED | gas 2351262 | static count + memory 2351262: equal
+  [MK] equals the C++ reference (12544 entries): PASSED | gas 2531627 | static count + memory 2531627: equal
+  [S] equals the C++ reference (12544 entries): PASSED | gas 5321060 | static count + memory 5321060: equal
+---- R = 128 samples, C = 120 features, data: random ----
+Bytecode: V=243733 K=454855 MV=28 MK=153554 S=3163317 bytes | 14400 entries x 128 elements = 1843200 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 509844 (header layout) | gas 574938 (packed layout)
+  [V] equals the C++ reference (14400 entries): PASSED | gas 18783471 | static count + memory 18783471: equal
+  [K] equals the C++ reference (14400 entries): PASSED | gas 4330603 | static count + memory 4330603: equal
+  [MV] equals the C++ reference (14400 entries): PASSED | gas 2747910 | static count + memory 2747910: equal
+  [MK] equals the C++ reference (14400 entries): PASSED | gas 2948482 | static count + memory 2948482: equal
+  [S] equals the C++ reference (14400 entries): PASSED | gas 6140153 | static count + memory 6140153: equal
+---- R = 128 samples, C = 104 features, data: random ----
+Bytecode: V=182677 K=358983 MV=28 MK=133074 S=2408461 bytes | 10816 entries x 128 elements = 1384448 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 302501 (header layout) | gas 346650 (packed layout)
+  [V] equals the C++ reference (10816 entries): PASSED | gas 14028032 | static count + memory 14028032: equal
+  [K] equals the C++ reference (10816 entries): PASSED | gas 3193869 | static count + memory 3193869: equal
+  [MV] equals the C++ reference (10816 entries): PASSED | gas 1994263 | static count + memory 1994263: equal
+  [MK] equals the C++ reference (10816 entries): PASSED | gas 2155812 | static count + memory 2155812: equal
+  [S] equals the C++ reference (10816 entries): PASSED | gas 4570132 | static count + memory 4570132: equal
+---- R = 128 samples, C = 208 features, data: random ----
+Bytecode: V=735125 K=1174343 MV=28 MK=266194 S=9421907 bytes | 43264 entries x 128 elements = 5537792 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 4082407 (header layout) | gas 4389650 (packed layout)
+  [V] equals the C++ reference (43264 entries): PASSED | gas 58984450 | static count + memory 58984450: equal
+  [K] equals the C++ reference (43264 entries): PASSED | gas 15384080 | static count + memory 15384080: equal
+  [MV] equals the C++ reference (43264 entries): PASSED | gas 10688793 | static count + memory 10688793: equal
+  [MK] equals the C++ reference (43264 entries): PASSED | gas 11231015 | static count + memory 11231015: equal
+  [S] equals the C++ reference (43264 entries): PASSED | gas 20641433 | static count + memory 20641433: equal
+---- R = 128 samples, C = 216 features, data: random ----
+Bytecode: V=792853 K=1255879 MV=28 MK=276434 S=10158247 bytes | 46656 entries x 128 elements = 5971968 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 4722837 (header layout) | gas 5065434 (packed layout)
+  [V] equals the C++ reference (46656 entries): PASSED | gas 63929328 | static count + memory 63929328: equal
+  [K] equals the C++ reference (46656 entries): PASSED | gas 16906099 | static count + memory 16906099: equal
+  [MV] equals the C++ reference (46656 entries): PASSED | gas 11840775 | static count + memory 11840775: equal
+  [MK] equals the C++ reference (46656 entries): PASSED | gas 12427402 | static count + memory 12427402: equal
+  [S] equals the C++ reference (46656 entries): PASSED | gas 22566616 | static count + memory 22566616: equal
+---- R = 128 samples, C = 240 features, data: random ----
+Bytecode: V=979093 K=1516615 MV=28 MK=307154 S=12533155 bytes | 57600 entries x 128 elements = 7372800 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 7103776 (header layout) | gas 7568658 (packed layout)
+  [V] equals the C++ reference (57600 entries): PASSED | gas 80198203 | static count + memory 80198203: equal
+  [K] equals the C++ reference (57600 entries): PASSED | gas 22136196 | static count + memory 22136196: equal
+  [MV] equals the C++ reference (57600 entries): PASSED | gas 15870802 | static count + memory 15870802: equal
+  [MK] equals the C++ reference (57600 entries): PASSED | gas 16606875 | static count + memory 16606875: equal
+  [S] equals the C++ reference (57600 entries): PASSED | gas 29096331 | static count + memory 29096331: equal
+---- R = 128 samples, C = 248 features, data: random ----
+Bytecode: V=1045525 K=1608903 MV=28 MK=317394 S=13380087 bytes | 61504 entries x 128 elements = 7872512 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 8069200 (header layout) | gas 8580570 (packed layout)
+  [V] equals the C++ reference (61504 entries): PASSED | gas 86117803 | static count + memory 86117803: equal
+  [K] equals the C++ reference (61504 entries): PASSED | gas 24119787 | static count + memory 24119787: equal
+  [MV] equals the C++ reference (61504 entries): PASSED | gas 17424066 | static count + memory 17424066: equal
+  [MK] equals the C++ reference (61504 entries): PASSED | gas 18215682 | static count + memory 18215682: equal
+  [S] equals the C++ reference (61504 entries): PASSED | gas 31543217 | static count + memory 31543217: equal
+---- R = 128 samples, C = 232 features, data: random ----
+Bytecode: V=914837 K=1427015 MV=28 MK=296914 S=11713871 bytes | 53824 entries x 128 elements = 6889472 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 6228049 (header layout) | gas 6649370 (packed layout)
+  [V] equals the C++ reference (53824 entries): PASSED | gas 74530732 | static count + memory 74530732: equal
+  [K] equals the C++ reference (53824 entries): PASSED | gas 20276589 | static count + memory 20276589: equal
+  [MV] equals the C++ reference (53824 entries): PASSED | gas 14426307 | static count + memory 14426307: equal
+  [MK] equals the C++ reference (53824 entries): PASSED | gas 15109764 | static count + memory 15109764: equal
+  [S] equals the C++ reference (53824 entries): PASSED | gas 26788483 | static count + memory 26788483: equal
+---- R = 128 samples, C = 240 features, data: random ----
+Bytecode: V=979093 K=1516615 MV=28 MK=307154 S=12533155 bytes | 57600 entries x 128 elements = 7372800 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 7103776 (header layout) | gas 7568658 (packed layout)
+  [V] equals the C++ reference (57600 entries): PASSED | gas 80198203 | static count + memory 80198203: equal
+  [K] equals the C++ reference (57600 entries): PASSED | gas 22136196 | static count + memory 22136196: equal
+  [MV] equals the C++ reference (57600 entries): PASSED | gas 15870802 | static count + memory 15870802: equal
+  [MK] equals the C++ reference (57600 entries): PASSED | gas 16606875 | static count + memory 16606875: equal
+  [S] equals the C++ reference (57600 entries): PASSED | gas 29096331 | static count + memory 29096331: equal
+---- R = 128 samples, C = 248 features, data: random ----
+Bytecode: V=1045525 K=1608903 MV=28 MK=317394 S=13380087 bytes | 61504 entries x 128 elements = 7872512 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 8069200 (header layout) | gas 8580570 (packed layout)
+  [V] equals the C++ reference (61504 entries): PASSED | gas 86117803 | static count + memory 86117803: equal
+  [K] equals the C++ reference (61504 entries): PASSED | gas 24119787 | static count + memory 24119787: equal
+  [MV] equals the C++ reference (61504 entries): PASSED | gas 17424066 | static count + memory 17424066: equal
+  [MK] equals the C++ reference (61504 entries): PASSED | gas 18215682 | static count + memory 18215682: equal
+  [S] equals the C++ reference (61504 entries): PASSED | gas 31543217 | static count + memory 31543217: equal
+---- R = 128 samples, C = 232 features, data: random ----
+Bytecode: V=914837 K=1427015 MV=28 MK=296914 S=11713871 bytes | 53824 entries x 128 elements = 6889472 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 6228049 (header layout) | gas 6649370 (packed layout)
+  [V] equals the C++ reference (53824 entries): PASSED | gas 74530732 | static count + memory 74530732: equal
+  [K] equals the C++ reference (53824 entries): PASSED | gas 20276589 | static count + memory 20276589: equal
+  [MV] equals the C++ reference (53824 entries): PASSED | gas 14426307 | static count + memory 14426307: equal
+  [MK] equals the C++ reference (53824 entries): PASSED | gas 15109764 | static count + memory 15109764: equal
+  [S] equals the C++ reference (53824 entries): PASSED | gas 26788483 | static count + memory 26788483: equal
+---- R = 128 samples, C = 184 features, data: random ----
+Bytecode: V=574997 K=945863 MV=28 MK=235474 S=7378775 bytes | 33856 entries x 128 elements = 4333568 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 2548194 (header layout) | gas 2764250 (packed layout)
+  [V] equals the C++ reference (33856 entries): PASSED | gas 45511485 | static count + memory 45511485: equal
+  [K] equals the C++ reference (33856 entries): PASSED | gas 11408139 | static count + memory 11408139: equal
+  [MV] equals the C++ reference (33856 entries): PASSED | gas 7734356 | static count + memory 7734356: equal
+  [MK] equals the C++ reference (33856 entries): PASSED | gas 8158242 | static count + memory 8158242: equal
+  [S] equals the C++ reference (33856 entries): PASSED | gas 15545947 | static count + memory 15545947: equal
+---- R = 128 samples, C = 192 features, data: random ----
+Bytecode: V=626197 K=1019335 MV=28 MK=245714 S=8032171 bytes | 36864 entries x 128 elements = 4718592 multiply-accumulates
+  [H] harness (call-data copy and return only): PASSED | gas 2999982 (header layout) | gas 3244050 (packed layout)
+  [V] equals the C++ reference (36864 entries): PASSED | gas 49780425 | static count + memory 49780425: equal
+  [K] equals the C++ reference (36864 entries): PASSED | gas 12640092 | static count + memory 12640092: equal
+  [MV] equals the C++ reference (36864 entries): PASSED | gas 8640480 | static count + memory 8640480: equal
+  [MK] equals the C++ reference (36864 entries): PASSED | gas 9101427 | static count + memory 9101427: equal
+  [S] equals the C++ reference (36864 entries): PASSED | gas 17136105 | static count + memory 17136105: equal
+
+================ GRAM MATRIX G = A^T A (R samples x C features) ================
+COMPUTE GAS = total gas minus harness gas (identical on every build)
+          data |    R |   C |   mult-acc |    compute V |    compute K |   compute MV |   compute MK |    compute S |  S/V |  S/K | S/MV | S/MK | K/MV
+        random |  128 |   8 |       8192 |        81243 |        31285 |        15986 |        25420 |        48833 | 0.60 | 1.56 | 3.05 | 1.92 | 1.96
+        random |  128 |  16 |      32768 |       324891 |        94063 |        50738 |        69766 |       143273 | 0.44 | 1.52 | 2.82 | 2.05 | 1.85
+        random |  128 |  24 |      73728 |       730971 |       188440 |       104562 |       133423 |       283750 | 0.39 | 1.51 | 2.71 | 2.13 | 1.80
+        random |  128 |  32 |     131072 |      1299483 |       314515 |       177458 |       216490 |       470276 | 0.36 | 1.50 | 2.65 | 2.17 | 1.77
+        random |  128 |  40 |     204800 |      2030427 |       472382 |       269426 |       319061 |       702866 | 0.35 | 1.49 | 2.61 | 2.20 | 1.75
+        random |  128 |  48 |     294912 |      2923803 |       662138 |       380466 |       441233 |       981532 | 0.34 | 1.48 | 2.58 | 2.22 | 1.74
+        random |  128 |  64 |     524288 |      5197851 |      1137698 |       659762 |       744761 |      1677150 | 0.32 | 1.47 | 2.54 | 2.25 | 1.72
+        random |  128 |  96 |    1179648 |     11695131 |      2475705 |      1447218 |      1591248 |      3621900 | 0.31 | 1.46 | 2.50 | 2.28 | 1.71
+        random |  128 | 128 |    2097152 |     20791323 |      4334680 |      2539826 |      2762095 |      6305392 | 0.30 | 1.45 | 2.48 | 2.28 | 1.71
+        random |  128 | 192 |    4718592 |     46780443 |      9640110 |      5640498 |      6101445 |     13892055 | 0.30 | 1.44 | 2.46 | 2.28 | 1.71
+        random |  128 | 256 |    8388608 |     83165211 |     17103140 |      9961778 |     10811963 |     24444050 | 0.29 | 1.43 | 2.45 | 2.26 | 1.72
+        random |   16 |  32 |      16384 |       238619 |       115446 |        26930 |        31757 |        95050 | 0.40 | 0.82 | 3.53 | 2.99 | 4.29
+        random |   32 |  32 |      32768 |       390171 |       143849 |        48434 |        58112 |       148627 | 0.38 | 1.03 | 3.07 | 2.56 | 2.97
+        random |   64 |  32 |      65536 |       693275 |       200690 |        91442 |       110857 |       255807 | 0.37 | 1.27 | 2.80 | 2.31 | 2.19
+        random |  256 |  32 |     262144 |      2511899 |       542742 |       349490 |       428333 |       899646 | 0.36 | 1.66 | 2.57 | 2.10 | 1.55
+         MNIST |   64 |  64 |     262144 |      2773019 |       742559 |       340274 |       382390 |       837448 | 0.30 | 1.13 | 2.46 | 2.19 | 2.18
+         MNIST |  128 |  64 |     524288 |      5197851 |      1137698 |       659762 |       744761 |      1589664 | 0.31 | 1.40 | 2.41 | 2.13 | 1.72
+         MNIST |  256 |  64 |    1048576 |     10047515 |      1930280 |      1298738 |      1471807 |      3094912 | 0.31 | 1.60 | 2.38 | 2.10 | 1.49
+         MNIST |  500 |  64 |    2048000 |     19312667 |      3470129 |      2535218 |      2884680 |      5967304 | 0.31 | 1.72 | 2.35 | 2.07 | 1.37
+         MNIST |  128 | 256 |    8388608 |     83165211 |     17103140 |      9961778 |     10811963 |     23136672 | 0.28 | 1.35 | 2.32 | 2.14 | 1.72
+ Fashion-MNIST |  128 |  64 |     524288 |      5197851 |      1137698 |       659762 |       744761 |      1589664 | 0.31 | 1.40 | 2.41 | 2.13 | 1.72
+ Fashion-MNIST |  500 |  64 |    2048000 |     19312667 |      3470129 |      2535218 |      2884680 |      5967304 | 0.31 | 1.72 | 2.35 | 2.07 | 1.37
+ Fashion-MNIST |  128 | 256 |    8388608 |     83165211 |     17103140 |      9961778 |     10811963 |     23136672 | 0.28 | 1.35 | 2.32 | 2.14 | 1.72
+COMPUTE GAS PER MULTIPLY-ACCUMULATE AND TOTAL EXECUTION GAS (share of the per-transaction cap of 2^24 gas for Path MV)
+          data |    R |   C | V gas/MAC | K gas/MAC | MV gas/MAC | MK gas/MAC | S gas/MAC |    total V |    total K |   total MV |   total MK |    total S | MV of cap
+        random |  128 |   8 |     9.917 |     3.819 |      1.951 |      3.103 |     5.961 |      81875 |      31917 |      16618 |      26052 |      49883 |      0.1%
+        random |  128 |  16 |     9.915 |     2.871 |      1.548 |      2.129 |     4.372 |     326740 |      95912 |      52587 |      71615 |     146107 |      0.3%
+        random |  128 |  24 |     9.914 |     2.556 |      1.418 |      1.810 |     3.849 |     735030 |     192499 |     108621 |     137482 |     289600 |      0.6%
+        random |  128 |  32 |     9.914 |     2.400 |      1.354 |      1.652 |     3.588 |    1307320 |     322352 |     185295 |     224327 |     481046 |      1.1%
+        random |  128 |  40 |     9.914 |     2.307 |      1.316 |      1.558 |     3.432 |    2044378 |     486333 |     283377 |     333012 |     721324 |      1.7%
+        random |  128 |  48 |     9.914 |     2.245 |      1.290 |      1.496 |     3.328 |    2947165 |     685500 |     403828 |     464595 |    1011502 |      2.4%
+        random |  128 |  64 |     9.914 |     2.170 |      1.258 |      1.421 |     3.199 |    5254725 |    1194572 |     716636 |     801635 |    1746800 |      4.3%
+        random |  128 |  96 |     9.914 |     2.099 |      1.227 |      1.349 |     3.070 |   11922138 |    2702712 |    1674225 |    1818255 |    3884574 |     10.0%
+        random |  128 | 128 |     9.914 |     2.067 |      1.211 |      1.317 |     3.007 |   21438583 |    4981940 |    3187086 |    3409355 |    7030402 |     19.0%
+        random |  128 | 192 |     9.914 |     2.043 |      1.195 |      1.293 |     2.944 |   49780425 |   12640092 |    8640480 |    9101427 |   17136105 |     51.5%
+        random |  128 | 256 |     9.914 |     2.039 |      1.188 |      1.289 |     2.914 |   92295483 |   26233412 |   19092050 |   19942235 |   34135204 |    113.8%
+        random |   16 |  32 |    14.564 |     7.046 |      1.644 |      1.938 |     5.801 |     244089 |     120916 |      32400 |      37227 |     100836 |      0.2%
+        random |   32 |  32 |    11.907 |     4.390 |      1.478 |      1.773 |     4.536 |     395967 |     149645 |      54230 |      63908 |     155077 |      0.3%
+        random |   64 |  32 |    10.579 |     3.062 |      1.395 |      1.692 |     3.903 |     699735 |     207150 |      97902 |     117317 |     263633 |      0.6%
+        random |  256 |  32 |     9.582 |     2.070 |      1.333 |      1.634 |     3.432 |    2522681 |     553524 |     360272 |     439115 |     917072 |      2.1%
+         MNIST |   64 |  64 |    10.578 |     2.833 |      1.298 |      1.459 |     3.195 |    2823876 |     793416 |     391131 |     433247 |     894298 |      2.3%
+         MNIST |  128 |  64 |     9.914 |     2.170 |      1.258 |      1.421 |     3.032 |    5254725 |    1194572 |     716636 |     801635 |    1659314 |      4.3%
+         MNIST |  256 |  64 |     9.582 |     1.841 |      1.239 |      1.404 |     2.952 |   10117191 |    1999956 |    1368414 |    1541483 |    3193234 |      8.2%
+         MNIST |  500 |  64 |     9.430 |     1.694 |      1.238 |      1.409 |     2.914 |   19409583 |    3567045 |    2632134 |    2981596 |    6131628 |     15.7%
+         MNIST |  128 | 256 |     9.914 |     2.039 |      1.188 |      1.289 |     2.758 |   92295483 |   26233412 |   19092050 |   19942235 |   32827826 |    113.8%
+ Fashion-MNIST |  128 |  64 |     9.914 |     2.170 |      1.258 |      1.421 |     3.032 |    5254725 |    1194572 |     716636 |     801635 |    1659314 |      4.3%
+ Fashion-MNIST |  500 |  64 |     9.430 |     1.694 |      1.238 |      1.409 |     2.914 |   19409583 |    3567045 |    2632134 |    2981596 |    6131628 |     15.7%
+ Fashion-MNIST |  128 | 256 |     9.914 |     2.039 |      1.188 |      1.289 |     2.758 |   92295483 |   26233412 |   19092050 |   19942235 |   32827826 |    113.8%
+TRACE OF G ON THE IMAGE DATA (sum of the squared pixels, from the reference that all five programs equal)
+         MNIST |   64 |  64 |       76835366
+         MNIST |  128 |  64 |      168148488
+         MNIST |  256 |  64 |      347271971
+         MNIST |  500 |  64 |      679540243
+         MNIST |  128 | 256 |      542477049
+ Fashion-MNIST |  128 |  64 |      222264540
+ Fashion-MNIST |  500 |  64 |      884449575
+ Fashion-MNIST |  128 | 256 |      760980126
+LARGEST FEATURE COUNT WITHIN THE PER-TRANSACTION CAP OF 2^24 = 16777216 GAS (R = 128, C in steps of 8). Whole transaction = intrinsic gas (21000, 16 per non-zero and 4 per zero byte of the call data of the path) + execution gas
+ path | execution gas only: largest C | entries of G |   mult-acc | execution gas at C | at C + 8 | whole transaction: largest C | entries of G |   mult-acc | intrinsic gas at C | transaction gas at C | at C + 8 | confirmed by execution
+    V |                           112 |        12544 |    1605632 |           16314247 | 18783471 |                          104 |        10816 |    1384448 |             436600 |             14464632 | 16782811 | yes
+    K |                           208 |        43264 |    5537792 |           15384080 | 16906099 |                          208 |        43264 |    5537792 |             852060 |             16236140 | 17789907 | yes
+   MV |                           240 |        57600 |    7372800 |           15870802 | 17424066 |                          232 |        53824 |    6889472 |             947772 |             15374079 | 16850646 | yes
+   MK |                           240 |        57600 |    7372800 |           16606875 | 18215682 |                          232 |        53824 |    6889472 |             947772 |             16057536 | 17586719 | yes
+    S |                           184 |        33856 |    4333568 |           15545947 | 17136105 |                          184 |        33856 |    4333568 |             944264 |             16490211 | 18120561 | yes
+TIME, TOTAL of one call in ms (median; bytecode analysis, call-data copy, computation and return)
+          data |    R |   C |        V |        K |       MV |       MK |        S | copy-return, header layout | copy-return, packed layout
+        random |  128 |   8 |   0.0129 |   0.0199 |   0.0058 |   0.0168 |   0.0441 |                     0.0001 |                     0.0002
+        random |  128 |  16 |   0.0520 |   0.0514 |   0.0177 |   0.0394 |   0.1315 |                     0.0002 |                     0.0003
+        random |  128 |  24 |   0.1146 |   0.0950 |   0.0347 |   0.0659 |   0.2631 |                     0.0004 |                     0.0006
+        random |  128 |  32 |   0.2049 |   0.1519 |   0.0595 |   0.1013 |   0.4593 |                     0.0012 |                     0.0013
+        random |  128 |  40 |   0.3261 |   0.2222 |   0.0896 |   0.1425 |   0.6787 |                     0.0019 |                     0.0022
+        random |  128 |  48 |   0.4668 |   0.3100 |   0.1204 |   0.1846 |   0.9615 |                     0.0026 |                     0.0029
+        random |  128 |  64 |   0.8273 |   0.5045 |   0.2142 |   0.2902 |   1.6830 |                     0.0044 |                     0.0049
+        random |  128 |  96 |   1.8719 |   1.0639 |   0.4499 |   0.5710 |   3.6502 |                     0.0096 |                     0.0104
+        random |  128 | 128 |   3.3371 |   1.8524 |   0.7844 |   0.9519 |   6.4285 |                     0.0178 |                     0.0201
+        random |  128 | 192 |   7.6162 |   4.0194 |   1.7727 |   2.0657 |  14.6475 |                     0.0652 |                     0.0690
+        random |  128 | 256 |  14.9584 |   7.0062 |   3.1236 |   3.4523 |  26.2764 |                     0.1227 |                     0.1295
+        random |   16 |  32 |   0.0783 |   0.0675 |   0.0124 |   0.0180 |   0.0864 |                     0.0009 |                     0.0010
+        random |   32 |  32 |   0.0964 |   0.0807 |   0.0186 |   0.0301 |   0.1373 |                     0.0010 |                     0.0011
+        random |   64 |  32 |   0.1335 |   0.1053 |   0.0311 |   0.0532 |   0.2404 |                     0.0011 |                     0.0012
+        random |  256 |  32 |   0.3565 |   0.2495 |   0.1074 |   0.1956 |   0.8697 |                     0.0013 |                     0.0018
+         MNIST |   64 |  64 |   0.5286 |   0.3623 |   0.1110 |   0.1559 |   0.8282 |                     0.0040 |                     0.0044
+         MNIST |  128 |  64 |   0.8238 |   0.5030 |   0.2113 |   0.2872 |   1.5948 |                     0.0042 |                     0.0048
+         MNIST |  256 |  64 |   1.4101 |   0.7872 |   0.3855 |   0.5644 |   3.1773 |                     0.0048 |                     0.0060
+         MNIST |  500 |  64 |   2.7226 |   1.3641 |   0.7575 |   1.1146 |   6.1449 |                     0.0058 |                     0.0078
+         MNIST |  128 | 256 |  14.8295 |   7.0143 |   3.0876 |   3.4712 |  24.8848 |                     0.1228 |                     0.1309
+ Fashion-MNIST |  128 |  64 |   0.8269 |   0.5036 |   0.2115 |   0.2875 |   1.6039 |                     0.0042 |                     0.0048
+ Fashion-MNIST |  500 |  64 |   2.7185 |   1.3975 |   0.7603 |   1.1133 |   6.1396 |                     0.0059 |                     0.0077
+ Fashion-MNIST |  128 | 256 |  14.7946 |   6.9850 |   3.1312 |   3.4376 |  25.1443 |                     0.1228 |                     0.1302
+TIME, ANALYSIS in ms (median; the same bytecode behind a STOP: code analysis and call setup, nothing executed) and its share of the total
+          data |    R |   C |        V |        K |       MV |       MK |        S | share V | share K | share MV | share MK | share S
+        random |  128 |   8 |   0.0007 |   0.0060 |   0.0000 |   0.0052 |   0.0134 |    5.6% |   29.9% |     0.8% |    31.0% |   30.3%
+        random |  128 |  16 |   0.0027 |   0.0137 |   0.0000 |   0.0103 |   0.0372 |    5.1% |   26.7% |     0.3% |    26.1% |   28.3%
+        random |  128 |  24 |   0.0059 |   0.0215 |   0.0000 |   0.0155 |   0.0721 |    5.2% |   22.6% |     0.1% |    23.5% |   27.4%
+        random |  128 |  32 |   0.0106 |   0.0315 |   0.0000 |   0.0207 |   0.1222 |    5.2% |   20.7% |     0.1% |    20.5% |   26.6%
+        random |  128 |  40 |   0.0165 |   0.0437 |   0.0000 |   0.0266 |   0.1752 |    5.0% |   19.6% |     0.1% |    18.7% |   25.8%
+        random |  128 |  48 |   0.0238 |   0.0565 |   0.0000 |   0.0325 |   0.2444 |    5.1% |   18.2% |     0.0% |    17.6% |   25.4%
+        random |  128 |  64 |   0.0424 |   0.0861 |   0.0000 |   0.0433 |   0.4229 |    5.1% |   17.1% |     0.0% |    14.9% |   25.1%
+        random |  128 |  96 |   0.0961 |   0.1612 |   0.0000 |   0.0650 |   0.9201 |    5.1% |   15.2% |     0.0% |    11.4% |   25.2%
+        random |  128 | 128 |   0.1696 |   0.2602 |   0.0000 |   0.0865 |   1.6064 |    5.1% |   14.0% |     0.0% |     9.1% |   25.0%
+        random |  128 | 192 |   0.3902 |   0.5400 |   0.0000 |   0.1301 |   3.5352 |    5.1% |   13.4% |     0.0% |     6.3% |   24.1%
+        random |  128 | 256 |   0.7124 |   0.9057 |   0.0000 |   0.1740 |   6.2588 |    4.8% |   12.9% |     0.0% |     5.0% |   23.8%
+        random |   16 |  32 |   0.0105 |   0.0130 |   0.0000 |   0.0026 |   0.0245 |   13.4% |   19.3% |     0.4% |    14.7% |   28.4%
+        random |   32 |  32 |   0.0105 |   0.0158 |   0.0000 |   0.0052 |   0.0380 |   10.9% |   19.5% |     0.2% |    17.2% |   27.6%
+        random |   64 |  32 |   0.0105 |   0.0211 |   0.0000 |   0.0102 |   0.0647 |    7.9% |   20.0% |     0.1% |    19.2% |   26.9%
+        random |  256 |  32 |   0.0105 |   0.0522 |   0.0000 |   0.0416 |   0.2271 |    2.9% |   20.9% |     0.0% |    21.3% |   26.1%
+         MNIST |   64 |  64 |   0.0424 |   0.0643 |   0.0000 |   0.0216 |   0.2144 |    8.0% |   17.8% |     0.0% |    13.9% |   25.9%
+         MNIST |  128 |  64 |   0.0424 |   0.0861 |   0.0000 |   0.0434 |   0.4069 |    5.1% |   17.1% |     0.0% |    15.1% |   25.5%
+         MNIST |  256 |  64 |   0.0426 |   0.1295 |   0.0000 |   0.0867 |   0.7835 |    3.0% |   16.5% |     0.0% |    15.4% |   24.7%
+         MNIST |  500 |  64 |   0.0428 |   0.2126 |   0.0000 |   0.1697 |   1.5006 |    1.6% |   15.6% |     0.0% |    15.2% |   24.4%
+         MNIST |  128 | 256 |   0.7057 |   0.9041 |   0.0000 |   0.1736 |   6.0662 |    4.8% |   12.9% |     0.0% |     5.0% |   24.4%
+ Fashion-MNIST |  128 |  64 |   0.0426 |   0.0860 |   0.0000 |   0.0434 |   0.4064 |    5.1% |   17.1% |     0.0% |    15.1% |   25.3%
+ Fashion-MNIST |  500 |  64 |   0.0431 |   0.2122 |   0.0000 |   0.1694 |   1.4923 |    1.6% |   15.2% |     0.0% |    15.2% |   24.3%
+ Fashion-MNIST |  128 | 256 |   0.7051 |   0.9064 |   0.0000 |   0.1742 |   6.1140 |    4.8% |   13.0% |     0.0% |     5.1% |   24.3%
+TIME, COMPUTE in ms = (total - analysis) of the path minus (total - analysis) of its copy-and-return program
+          data |    R |   C |        V |        K |       MV |       MK |        S |   S/V |   S/K |  S/MV |  S/MK |  K/MV | ns/MAC V | ns/MAC K | ns/MAC MV | ns/MAC MK | ns/MAC S | ns/gas V | ns/gas K | ns/gas MV | ns/gas MK | ns/gas S
+        random |  128 |   8 |   0.0120 |   0.0138 |   0.0057 |   0.0115 |   0.0306 |  2.54 |  2.21 |  5.40 |  2.67 |  2.44 |    1.470 |    1.689 |     0.691 |     1.399 |    3.730 |    0.148 |    0.442 |     0.354 |     0.451 |    0.626
+        random |  128 |  16 |   0.0492 |   0.0375 |   0.0175 |   0.0289 |   0.0940 |  1.91 |  2.51 |  5.38 |  3.25 |  2.15 |    1.501 |    1.145 |     0.534 |     0.882 |    2.869 |    0.151 |    0.399 |     0.345 |     0.414 |    0.656
+        random |  128 |  24 |   0.1083 |   0.0731 |   0.0343 |   0.0501 |   0.1904 |  1.76 |  2.60 |  5.55 |  3.80 |  2.13 |    1.469 |    0.992 |     0.465 |     0.679 |    2.583 |    0.148 |    0.388 |     0.328 |     0.375 |    0.671
+        random |  128 |  32 |   0.1932 |   0.1193 |   0.0583 |   0.0794 |   0.3358 |  1.74 |  2.81 |  5.76 |  4.23 |  2.05 |    1.474 |    0.910 |     0.445 |     0.606 |    2.562 |    0.149 |    0.379 |     0.329 |     0.367 |    0.714
+        random |  128 |  40 |   0.3078 |   0.1767 |   0.0877 |   0.1140 |   0.5014 |  1.63 |  2.84 |  5.72 |  4.40 |  2.01 |    1.503 |    0.863 |     0.428 |     0.557 |    2.448 |    0.152 |    0.374 |     0.326 |     0.357 |    0.713
+        random |  128 |  48 |   0.4404 |   0.2509 |   0.1178 |   0.1495 |   0.7142 |  1.62 |  2.85 |  6.06 |  4.78 |  2.13 |    1.493 |    0.851 |     0.399 |     0.507 |    2.422 |    0.151 |    0.379 |     0.310 |     0.339 |    0.728
+        random |  128 |  64 |   0.7805 |   0.4141 |   0.2098 |   0.2425 |   1.2552 |  1.61 |  3.03 |  5.98 |  5.18 |  1.97 |    1.489 |    0.790 |     0.400 |     0.462 |    2.394 |    0.150 |    0.364 |     0.318 |     0.326 |    0.748
+        random |  128 |  96 |   1.7663 |   0.8932 |   0.4403 |   0.4965 |   2.7197 |  1.54 |  3.04 |  6.18 |  5.48 |  2.03 |    1.497 |    0.757 |     0.373 |     0.421 |    2.306 |    0.151 |    0.361 |     0.304 |     0.312 |    0.751
+        random |  128 | 128 |   3.1497 |   1.5745 |   0.7666 |   0.8477 |   4.8020 |  1.52 |  3.05 |  6.26 |  5.66 |  2.05 |    1.502 |    0.751 |     0.366 |     0.404 |    2.290 |    0.151 |    0.363 |     0.302 |     0.307 |    0.762
+        random |  128 | 192 |   7.1609 |   3.4142 |   1.7075 |   1.8704 |  11.0433 |  1.54 |  3.23 |  6.47 |  5.90 |  2.00 |    1.518 |    0.724 |     0.362 |     0.396 |    2.340 |    0.153 |    0.354 |     0.303 |     0.307 |    0.795
+        random |  128 | 256 |  14.1233 |   5.9778 |   3.0009 |   3.1556 |  19.8881 |  1.41 |  3.33 |  6.63 |  6.30 |  1.99 |    1.684 |    0.713 |     0.358 |     0.376 |    2.371 |    0.170 |    0.350 |     0.301 |     0.292 |    0.814
+        random |   16 |  32 |   0.0669 |   0.0535 |   0.0115 |   0.0145 |   0.0609 |  0.91 |  1.14 |  5.30 |  4.21 |  4.66 |    4.082 |    3.268 |     0.702 |     0.883 |    3.717 |    0.280 |    0.464 |     0.427 |     0.456 |    0.641
+        random |   32 |  32 |   0.0849 |   0.0639 |   0.0176 |   0.0240 |   0.0984 |  1.16 |  1.54 |  5.60 |  4.10 |  3.64 |    2.590 |    1.951 |     0.536 |     0.731 |    3.002 |    0.218 |    0.445 |     0.363 |     0.412 |    0.662
+        random |   64 |  32 |   0.1220 |   0.0832 |   0.0300 |   0.0420 |   0.1746 |  1.43 |  2.10 |  5.82 |  4.16 |  2.77 |    1.862 |    1.270 |     0.458 |     0.641 |    2.663 |    0.176 |    0.415 |     0.328 |     0.379 |    0.682
+        random |  256 |  32 |   0.3447 |   0.1960 |   0.1061 |   0.1527 |   0.6409 |  1.86 |  3.27 |  6.04 |  4.20 |  1.85 |    1.315 |    0.748 |     0.405 |     0.583 |    2.445 |    0.137 |    0.361 |     0.304 |     0.357 |    0.712
+         MNIST |   64 |  64 |   0.4822 |   0.2940 |   0.1070 |   0.1303 |   0.6095 |  1.26 |  2.07 |  5.70 |  4.68 |  2.75 |    1.839 |    1.122 |     0.408 |     0.497 |    2.325 |    0.174 |    0.396 |     0.314 |     0.341 |    0.728
+         MNIST |  128 |  64 |   0.7772 |   0.4127 |   0.2070 |   0.2396 |   1.1832 |  1.52 |  2.87 |  5.71 |  4.94 |  1.99 |    1.482 |    0.787 |     0.395 |     0.457 |    2.257 |    0.150 |    0.363 |     0.314 |     0.322 |    0.744
+         MNIST |  256 |  64 |   1.3627 |   0.6530 |   0.3807 |   0.4729 |   2.3878 |  1.75 |  3.66 |  6.27 |  5.05 |  1.72 |    1.300 |    0.623 |     0.363 |     0.451 |    2.277 |    0.136 |    0.338 |     0.293 |     0.321 |    0.772
+         MNIST |  500 |  64 |   2.6740 |   1.1457 |   0.7516 |   0.9390 |   4.6365 |  1.73 |  4.05 |  6.17 |  4.94 |  1.52 |    1.306 |    0.559 |     0.367 |     0.459 |    2.264 |    0.138 |    0.330 |     0.296 |     0.326 |    0.777
+         MNIST |  128 | 256 |  14.0011 |   5.9874 |   2.9647 |   3.1749 |  18.6878 |  1.33 |  3.12 |  6.30 |  5.89 |  2.02 |    1.669 |    0.714 |     0.353 |     0.378 |    2.228 |    0.168 |    0.350 |     0.298 |     0.294 |    0.808
+ Fashion-MNIST |  128 |  64 |   0.7801 |   0.4134 |   0.2073 |   0.2399 |   1.1927 |  1.53 |  2.88 |  5.75 |  4.97 |  1.99 |    1.488 |    0.789 |     0.395 |     0.458 |    2.275 |    0.150 |    0.363 |     0.314 |     0.322 |    0.750
+ Fashion-MNIST |  500 |  64 |   2.6695 |   1.1794 |   0.7544 |   0.9381 |   4.6397 |  1.74 |  3.93 |  6.15 |  4.95 |  1.56 |    1.303 |    0.576 |     0.368 |     0.458 |    2.265 |    0.138 |    0.340 |     0.298 |     0.325 |    0.778
+ Fashion-MNIST |  128 | 256 |  13.9668 |   5.9559 |   3.0084 |   3.1406 |  18.9002 |  1.35 |  3.17 |  6.28 |  6.02 |  1.98 |    1.665 |    0.710 |     0.359 |     0.374 |    2.253 |    0.168 |    0.348 |     0.302 |     0.290 |    0.817
+
+*** ALL CHECKS PASSED -> gas is valid; timing numbers are valid for this build ***

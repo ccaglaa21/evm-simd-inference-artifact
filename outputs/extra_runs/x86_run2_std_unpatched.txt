@@ -1,0 +1,73 @@
+---- reference: standard instructions ----
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512] repetitions 512 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 70459 | static count + memory 70459: equal | copy-and-return gas 60210 | fingerprint dfd0fed073d930d3 | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512 total] med=0.000014612 s  min=0.000014284  max=0.000015929  CV=1.9%  (samples=31, inner-reps=599)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=512 analysis] med=0.000002220 s  min=0.000002201  max=0.000002394  CV=2.0%  (samples=31, inner-reps=1798)
+  [copy-and-return total] med=0.000004139 s  min=0.000004037  max=0.000004178  CV=0.9%  (samples=31, inner-reps=1809)
+  [copy-and-return analysis] med=0.000000041 s  min=0.000000035  max=0.000000042  CV=5.7%  (samples=31, inner-reps=20000)
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096] repetitions 4096 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 142139 | static count + memory 142139: equal | copy-and-return gas 60210 | fingerprint 31afc628c09d6f3a | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096 total] med=0.000086802 s  min=0.000085140  max=0.000103680  CV=3.9%  (samples=31, inner-reps=107)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=4096 analysis] med=0.000017610 s  min=0.000017601  max=0.000019745  CV=2.7%  (samples=31, inner-reps=222)
+  [copy-and-return total] med=0.000004098 s  min=0.000004012  max=0.000004146  CV=1.0%  (samples=31, inner-reps=262)
+  [copy-and-return analysis] med=0.000000040 s  min=0.000000034  max=0.000000043  CV=5.7%  (samples=31, inner-reps=20000)
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768] repetitions 32768 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 715579 | static count + memory 715579: equal | copy-and-return gas 60210 | fingerprint fd5c585d53e34795 | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768 total] med=0.000672110 s  min=0.000665110  max=0.000726834  CV=2.7%  (samples=31, inner-reps=15)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, n=32768 analysis] med=0.000141555 s  min=0.000140883  max=0.000158190  CV=2.3%  (samples=31, inner-reps=38)
+  [copy-and-return total] med=0.000004105 s  min=0.000004009  max=0.000004178  CV=1.2%  (samples=31, inner-reps=803)
+  [copy-and-return analysis] med=0.000000040 s  min=0.000000036  max=0.000000043  CV=5.4%  (samples=31, inner-reps=20000)
+[REF_OP, DUP, ADD, n=0] repetitions 16384 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 6 | gas 98343 | static count + memory 98343: equal | copy-and-return gas 24 | fingerprint b589956b9afda6e3 | PASSED
+  [REF_OP, DUP, ADD, n=0 total] med=0.000073338 s  min=0.000072219  max=0.000084343  CV=3.0%  (samples=31, inner-reps=125)
+  [REF_OP, DUP, ADD, n=0 analysis] med=0.000013557 s  min=0.000013483  max=0.000014351  CV=1.1%  (samples=31, inner-reps=645)
+  [copy-and-return total] med=0.000000060 s  min=0.000000057  max=0.000000064  CV=3.3%  (samples=31, inner-reps=8131)
+  [copy-and-return analysis] med=0.000000040 s  min=0.000000039  max=0.000000041  CV=0.9%  (samples=31, inner-reps=20000)
+[REF_OP, DUP, MUL, n=0] repetitions 16384 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 8 | gas 131111 | static count + memory 131111: equal | copy-and-return gas 24 | fingerprint d019112e015b6df6 | PASSED
+  [REF_OP, DUP, MUL, n=0 total] med=0.000228117 s  min=0.000225098  max=0.000242626  CV=1.3%  (samples=31, inner-reps=41)
+  [REF_OP, DUP, MUL, n=0 analysis] med=0.000013593 s  min=0.000013511  max=0.000013973  CV=0.6%  (samples=31, inner-reps=669)
+  [copy-and-return total] med=0.000000061 s  min=0.000000057  max=0.000000067  CV=4.6%  (samples=31, inner-reps=10918)
+  [copy-and-return analysis] med=0.000000041 s  min=0.000000039  max=0.000000042  CV=1.7%  (samples=31, inner-reps=20000)
+[REF_OP, DUP, DUP, DUP, MULMOD, POP, n=0] repetitions 16384 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 19 | gas 311335 | static count + memory 311335: equal | copy-and-return gas 24 | fingerprint b45ceedab1fd8583 | PASSED
+  [REF_OP, DUP, DUP, DUP, MULMOD, POP, n=0 total] med=0.001081602 s  min=0.001067463  max=0.001116125  CV=0.9%  (samples=31, inner-reps=10)
+  [REF_OP, DUP, DUP, DUP, MULMOD, POP, n=0 analysis] med=0.000033911 s  min=0.000033697  max=0.000036650  CV=1.5%  (samples=31, inner-reps=280)
+  [copy-and-return total] med=0.000000059 s  min=0.000000056  max=0.000000065  CV=3.5%  (samples=31, inner-reps=7279)
+  [copy-and-return analysis] med=0.000000040 s  min=0.000000039  max=0.000000041  CV=0.8%  (samples=31, inner-reps=20000)
+[REF_OP, PUSH, PUSH, KECCAK256 of one word, POP, n=0] repetitions 16384 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 44 | gas 720935 | static count + memory 720935: equal | copy-and-return gas 24 | fingerprint 3464d62b89cd5a00 | PASSED
+  [REF_OP, PUSH, PUSH, KECCAK256 of one word, POP, n=0 total] med=0.004858930 s  min=0.004778613  max=0.005914343  CV=3.9%  (samples=31, inner-reps=3)
+  [REF_OP, PUSH, PUSH, KECCAK256 of one word, POP, n=0 analysis] med=0.000060263 s  min=0.000060237  max=0.000070187  CV=3.3%  (samples=31, inner-reps=79)
+  [copy-and-return total] med=0.000000064 s  min=0.000000054  max=0.000000067  CV=5.6%  (samples=31, inner-reps=15749)
+  [copy-and-return analysis] med=0.000000040 s  min=0.000000039  max=0.000000041  CV=1.5%  (samples=31, inner-reps=20000)
+[REF_WALK, PUSH MLOAD POP, sequential words, n=448] repetitions 28672 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 8 | gas 2007176 | static count + memory 2007176: equal | copy-and-return gas 1777800 | fingerprint cb449810012963e7 | PASSED
+  [REF_WALK, PUSH MLOAD POP, sequential words, n=448 total] med=0.000190569 s  min=0.000186136  max=0.000200132  CV=1.8%  (samples=31, inner-reps=49)
+  [REF_WALK, PUSH MLOAD POP, sequential words, n=448 analysis] med=0.000062548 s  min=0.000062069  max=0.000065994  CV=1.6%  (samples=31, inner-reps=148)
+  [copy-and-return total] med=0.000044055 s  min=0.000042156  max=0.000062625  CV=9.3%  (samples=31, inner-reps=81)
+  [copy-and-return analysis] med=0.000000043 s  min=0.000000035  max=0.000000046  CV=7.7%  (samples=31, inner-reps=20000)
+[REF_WALK, PUSH MLOAD POP, all addresses of the hostile view, n=448] repetitions 28672 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 8 | gas 6995986 | static count + memory 6995986: equal | copy-and-return gas 6766610 | fingerprint e7ac51d6751bbd70 | PASSED
+  [REF_WALK, PUSH MLOAD POP, all addresses of the hostile view, n=448 total] med=0.000330890 s  min=0.000308173  max=0.000436112  CV=9.8%  (samples=31, inner-reps=21)
+  [REF_WALK, PUSH MLOAD POP, all addresses of the hostile view, n=448 analysis] med=0.000063475 s  min=0.000062228  max=0.000073390  CV=5.4%  (samples=31, inner-reps=150)
+  [copy-and-return total] med=0.000145228 s  min=0.000121661  max=0.000278283  CV=25.3%  (samples=31, inner-reps=36)
+  [copy-and-return analysis] med=0.000000047 s  min=0.000000039  max=0.000000060  CV=7.6%  (samples=31, inner-reps=20000)
+[REF_LOOP, JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI, n=65536] repetitions 65536 | per repetition: 0 groups of eight, 0 entries, 0 strided elements, instruction gas 26 | gas 1703969 | static count + memory 1703969: equal | copy-and-return gas 24 | fingerprint 171bb79dc8e18503 | PASSED
+  [REF_LOOP, JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI, n=65536 total] med=0.000860711 s  min=0.000844425  max=0.001160113  CV=11.1%  (samples=31, inner-reps=10)
+  [REF_LOOP, JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI, n=65536 analysis] med=0.000000049 s  min=0.000000046  max=0.000000059  CV=5.1%  (samples=31, inner-reps=20000)
+  [copy-and-return total] med=0.000000068 s  min=0.000000067  max=0.000000081  CV=4.1%  (samples=31, inner-reps=2044)
+  [copy-and-return analysis] med=0.000000041 s  min=0.000000040  max=0.000000043  CV=1.8%  (samples=31, inner-reps=20000)
+the cases of the added instructions are left out (ONLY_STD is set)
+---- reference again at the end of the run (a check for drift of the machine during the run) ----
+[REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096] repetitions 4096 | per repetition: 1 groups of eight, 0 entries, 0 strided elements, instruction gas 20 | gas 142139 | static count + memory 142139: equal | copy-and-return gas 60210 | fingerprint f1961940d9805d7f | PASSED
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 total] med=0.000092106 s  min=0.000081874  max=0.000117590  CV=10.0%  (samples=31, inner-reps=107)
+  [REF_STEP, PUSH MLOAD PUSH MLOAD MUL ADD, end of run, n=4096 analysis] med=0.000019123 s  min=0.000018218  max=0.000022245  CV=4.0%  (samples=31, inner-reps=320)
+  [copy-and-return total] med=0.000004781 s  min=0.000004305  max=0.000005397  CV=6.6%  (samples=31, inner-reps=668)
+  [copy-and-return analysis] med=0.000000049 s  min=0.000000043  max=0.000000065  CV=8.6%  (samples=31, inner-reps=20000)
+TIME OF ONE REPETITION = ((total - analysis) of the program minus (total - analysis) of its copy-and-return program) / repetitions; ms columns are medians for one call of the whole program
+instruction | variant | n | repetitions | groups | entries | strided | instruction gas | total ms | analysis ms | copy-return ms | compute ms | ns per repetition | ns per instruction gas
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 512 | 512 | 1 | 0 | 0 | 20 | 0.01461 | 0.00222 | 0.00410 | 0.00829 | 16.196 | 0.8098
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 4096 | 4096 | 1 | 0 | 0 | 20 | 0.08680 | 0.01761 | 0.00406 | 0.06513 | 15.902 | 0.7951
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD | 32768 | 32768 | 1 | 0 | 0 | 20 | 0.67211 | 0.14155 | 0.00407 | 0.52649 | 16.067 | 0.8034
+REF_OP | DUP, ADD | 0 | 16384 | 0 | 0 | 0 | 6 | 0.07334 | 0.01356 | 0.00002 | 0.05976 | 3.648 | 0.6079
+REF_OP | DUP, MUL | 0 | 16384 | 0 | 0 | 0 | 8 | 0.22812 | 0.01359 | 0.00002 | 0.21450 | 13.092 | 1.6365
+REF_OP | DUP, DUP, DUP, MULMOD, POP | 0 | 16384 | 0 | 0 | 0 | 19 | 1.08160 | 0.03391 | 0.00002 | 1.04767 | 63.945 | 3.3655
+REF_OP | PUSH, PUSH, KECCAK256 of one word, POP | 0 | 16384 | 0 | 0 | 0 | 44 | 4.85893 | 0.06026 | 0.00002 | 4.79864 | 292.886 | 6.6565
+REF_WALK | PUSH MLOAD POP, sequential words | 448 | 28672 | 0 | 0 | 0 | 8 | 0.19057 | 0.06255 | 0.04401 | 0.08401 | 2.930 | 0.3662
+REF_WALK | PUSH MLOAD POP, all addresses of the hostile view | 448 | 28672 | 0 | 0 | 0 | 8 | 0.33089 | 0.06347 | 0.14518 | 0.12223 | 4.263 | 0.5329
+REF_LOOP | JUMPDEST PUSH SWAP SUB DUP PUSH JUMPI | 65536 | 65536 | 0 | 0 | 0 | 26 | 0.86071 | 0.00005 | 0.00003 | 0.86064 | 13.132 | 0.5051
+REF_STEP | PUSH MLOAD PUSH MLOAD MUL ADD, end of run | 4096 | 4096 | 1 | 0 | 0 | 20 | 0.09211 | 0.01912 | 0.00473 | 0.06825 | 16.663 | 0.8331
+
+*** ALL CHECKS PASSED -> gas is valid; timing numbers are valid for this build ***
