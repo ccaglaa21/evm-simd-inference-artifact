@@ -174,7 +174,7 @@ schematic that the paper does not use.
 | Gas, accuracy and safety programs, x86-64 (`run_all.sh`, AVX2 and scalar build, sanitized builds) | Intel i5-1135G7 inside a VirtualBox virtual machine | `outputs/MANIFEST.txt` |
 | Gas, accuracy and safety programs, AArch64 (three runs, NEON and scalar build) | the same runner | `outputs/arm64/MANIFEST_run<r>.txt` |
 
-The 39 gas, accuracy and safety files are byte-identical between the two
+The 41 gas, accuracy and safety files are byte-identical between the two
 x86-64 builds (`outputs/FALLBACK_COMPARISON.txt`), between the two AArch64
 builds (`outputs/arm64/FALLBACK_COMPARISON_run<r>.txt`) and between the two
 architectures (`outputs/arm64/ARM64_COMPARISON_run<r>.txt`). The gas tables of
@@ -208,6 +208,7 @@ commits its files only when it is started by hand.
 | Cold and marginal cost with weights as contract code: Path S, Path N, Path N16, deployment figures (Section 5.4, Fig. 8) | `mnist_swar_codecopy`, `mnist_codecopy`, `mnist_codecopy16` | files of the same names |
 | Cold cost with weights in storage, marginal cost of Path B | `mnist_rowmacc` (Path N), `mnist_loops` (Paths S and B) | files of the same names |
 | Fashion-MNIST contract of Path N16 | `mnist_codecopy16 fashion` | `fashion_codecopy16.txt` |
+| Network contract with the matrix-level instruction, Path M: one `XMATMUL` per layer, conversion between the layers with standard instructions | `mnist_matmul`, `mnist_matmul fashion` | `mnist_matmul.txt`, `fashion_matmul.txt` |
 | Whole transactions as a share of the cap, call-data floor of EIP-7623 | `tx_overhead.py` | `tx_overhead.txt` |
 | The 41 gas between the two datasets | `argmax_updates.py` | `argmax_updates.txt` |
 | Execution fidelity, quantization match and task accuracy on the 500 canonical images (Table 4) | `test_fullnet_500_acc`, `fashion_onchain_acc`, `seedchk_evm` (second seed, 100 images) | files of the same names |
@@ -223,9 +224,9 @@ commits its files only when it is started by hand.
 | Equivalence of the builds (Section 5.5) | `run_all.sh`, `compare_outputs.sh`, the ARM workflow | `FALLBACK_COMPARISON.txt`, `arm64/` |
 | Sanitized builds, 44 program runs (Section 5.5) | `run_all.sh` with `RUN_SANITIZE=1` | `SANITIZE_SUMMARY.txt`, `sanitize_avx2/`, `sanitize_scalar/` |
 
-All paths in the last column are under `outputs/`. The remaining `atv_*`, `mnist_*` and `int8_*` programs and scripts are earlier studies and cross-checks. `run_all.sh` runs them as well, and their outputs are part of the 39 compared files.
+All paths in the last column are under `outputs/`. The remaining `atv_*`, `mnist_*` and `int8_*` programs and scripts are earlier studies and cross-checks. `run_all.sh` runs them as well, and their outputs are part of the 41 compared files.
 
-The integer networks take their rescaling shifts from the first 100 training images and add the output-layer bias to the output scores. The programs of the table above (`mnist_codecopy`, `mnist_codecopy16`, `mnist_swar_codecopy`, `mnist_rowmacc`, `mnist_loops`, `test_fullnet_500_acc`, `fashion_onchain_acc`, `seedchk_evm`) and the Python simulations implement this model, and `mnist_codecopy` and `mnist_codecopy16` also compare the ten output scores of the contract with the C++ reference. Eight earlier studies (`mnist_sload`, `mnist_layers`, `mnist_e2e_cb`, `mnist_loader_loop`, `mnist_unrolled_simd`, `mnist_batch_marginal`, `mnist_deploy_cb`, `mnist_swar_baseline`) read the same weight files and keep the instruction sequence without the output-layer bias, in the contract and in their own reference alike. The paper takes no number from them.
+The integer networks take their rescaling shifts from the first 100 training images and add the output-layer bias to the output scores. The programs of the table above (`mnist_codecopy`, `mnist_codecopy16`, `mnist_matmul`, `mnist_swar_codecopy`, `mnist_rowmacc`, `mnist_loops`, `test_fullnet_500_acc`, `fashion_onchain_acc`, `seedchk_evm`) and the Python simulations implement this model, and `mnist_codecopy`, `mnist_codecopy16` and `mnist_matmul` also compare the ten output scores of the contract with the C++ reference. Eight earlier studies (`mnist_sload`, `mnist_layers`, `mnist_e2e_cb`, `mnist_loader_loop`, `mnist_unrolled_simd`, `mnist_batch_marginal`, `mnist_deploy_cb`, `mnist_swar_baseline`) read the same weight files and keep the instruction sequence without the output-layer bias, in the contract and in their own reference alike. The paper takes no number from them.
 
 ## What the artifact does not contain
 

@@ -2,15 +2,15 @@
 # tx_overhead.py -- What a whole transaction adds to the execution gas of the network contracts, and a test of
 # the call-data floor of EIP-7623 for every whole transaction reported in the paper.
 #
-# The network programs (mnist_swar_codecopy, mnist_codecopy, mnist_codecopy16) report the execution gas of the
+# The network programs (mnist_swar_codecopy, mnist_codecopy, mnist_codecopy16, mnist_matmul) report the execution gas of the
 # call. A transaction that carries one image also pays the intrinsic gas (21000) and its call data (16 gas per
 # non-zero byte, 4 per zero byte). The call data of an image is known from the image alone: a pixel is 0..255 and
 # occupies one byte that is non-zero when the pixel is, and every other byte of the payload is zero. The payload
-# has 32 bytes per 8 pixels (Paths S and N) or per 16 pixels (Path N16).
+# has 32 bytes per 8 pixels (Paths S and N) or per 16 pixels (Paths N16 and M).
 #
 # EIP-7623 charges a transaction  21000 + max(4 * tokens + execution, 10 * tokens)  with
 # tokens = zero bytes + 4 * non-zero bytes. The floor (second term) decides only when execution < 6 * tokens.
-# The script tests this for the three cold network transactions and for the five Gram-matrix transactions at the
+# The script tests this for the four cold network transactions and for the five Gram-matrix transactions at the
 # per-transaction cap (table of gram_views).
 #
 # Every number is read from data/ and outputs/; nothing is typed in except the protocol constants above.
@@ -33,7 +33,8 @@ def main():
     cap = grab("mnist_codecopy.txt", r"EIP-7825 cap (\d+)")
     rows = [("S", 8, grab("mnist_swar_codecopy.txt", r"\[N= 1\] cold/warm = (\d+)/")),
             ("N", 8, grab("mnist_codecopy.txt", r"\[N= 1\] cold/warm = (\d+)/")),
-            ("N16", 16, grab("mnist_codecopy16.txt", r"\[N= 1\] cold/warm = (\d+)/"))]
+            ("N16", 16, grab("mnist_codecopy16.txt", r"\[N= 1\] cold/warm = (\d+)/")),
+            ("M", 16, grab("mnist_matmul.txt", r"\[N= 1\] cold/warm = (\d+)/"))]      # 784 pixels of two bytes, the same 1568 bytes as Path N16
     w("WHOLE TRANSACTION OF THE NETWORK CONTRACTS (weights as contract code, cold, first test image)")
     w("intrinsic gas %d | call data %d gas per non-zero byte and %d per zero byte | cap %d | non-zero pixels of the image: %d of 784" % (G_TX, G_NZ, G_Z, cap, nz))
     w(" path | call data bytes | non-zero | call data gas | intrinsic + call data | execution gas | share of cap | transaction gas | share of cap")
@@ -44,6 +45,7 @@ def main():
         checks.append(("network, Path %s" % name, (nbytes - nz) + 4 * nz, ex))
     w("ratio Path S / Path N16: execution gas %.2f | whole transaction %.2f" % (tx["S"][0] / tx["N16"][0], tx["S"][1] / tx["N16"][1]))
     w("ratio Path S / Path N:   execution gas %.2f | whole transaction %.2f" % (tx["S"][0] / tx["N"][0], tx["S"][1] / tx["N"][1]))
+    w("ratio Path S / Path M:   execution gas %.2f | whole transaction %.2f" % (tx["S"][0] / tx["M"][0], tx["S"][1] / tx["M"][1]))
 
     L = open("outputs/scaling_runs/x86_run1_gram_avx2.txt").read().split("\n")
     i = next(n for n, x in enumerate(L) if x.startswith("LARGEST FEATURE COUNT"))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# fig_cold_cost.py -- Figure: cold single-image inference cost of five deployable contracts of the MNIST
+# fig_cold_cost.py -- Figure: cold single-image inference cost of six deployable contracts of the MNIST
 # network, named by their execution path and by the place of the weights (storage slots or contract code).
 # Every number is read from the output files of run_all.sh; nothing is typed in.
 # Usage (from the repository root): python3 training/fig_cold_cost.py
@@ -19,6 +19,7 @@ bars = [   # label, gas, colour, hatch
     ("Path S,\ncode",             grab("mnist_swar_codecopy.txt", r"\[N= 1\] cold/warm = (\d+)/"),              BLACK, None),
     ("Path N,\ncode",             grab("mnist_codecopy.txt",      r"\[N= 1\] cold/warm = (\d+)/"),              RED,   None),
     ("Path N16,\ncode",           grab("mnist_codecopy16.txt",    r"\[N= 1\] cold/warm = (\d+)/"),              RED,   "////"),
+    ("Path M,\ncode",             grab("mnist_matmul.txt",        r"\[N= 1\] cold/warm = (\d+)/"),              RED,   "...."),
 ]
 cap = grab("mnist_codecopy.txt", r"EIP-7825 cap (\d+)")
 for name, gas, _, _ in bars: print("%-18s %10d  %.1f%% of the cap" % (name.replace("\n", " "), gas, 100.0 * gas / cap))

@@ -22,7 +22,7 @@
 #   RUN_FALLBACK=1  builds a second libevmone WITHOUT AVX2 (-O3 -fno-tree-vectorize -fno-tree-slp-vectorize,
 #                   no -mavx2 and no SIMDPP_ARCH_X86_AVX2, so every instruction runs its scalar fallback and the
 #                   compiler does not auto-vectorize it; the manifest records the count of ymm instructions in the
-#                   library, which must be 0), reruns the 32 gas programs against it into /out/fallback/ and
+#                   library, which must be 0), reruns the gas programs against it into /out/fallback/ and
 #                   compares each output with the AVX2 run (FALLBACK_COMPARISON.txt); with RUN_TIMING=1 it also runs
 #                   the two timing programs against the fallback build (fallback/atv_wallclock.txt,
 #                   fallback/rowmacc_wallclock.txt, timing only, not compared); about 13 minutes (one more build)
@@ -54,7 +54,7 @@ MAN="$OUT/MANIFEST.txt"
 } >> "$MAN"
 
 KERNEL_PROGS="atv_closed_form atv_cost_split atv_three_paths atv_price_sweep atv_int8 atv_solidity_scope gram_select"
-MNIST_PROGS="mnist_sload mnist_layers mnist_e2e_cb mnist_loader_loop mnist_unrolled_simd mnist_batch_marginal mnist_deploy_cb mnist_swar_baseline mnist_rowmacc mnist_codecopy mnist_codecopy16 mnist_loops mnist_swar_codecopy test_fullnet_500_acc fashion_onchain_acc seedchk_evm"
+MNIST_PROGS="mnist_sload mnist_layers mnist_e2e_cb mnist_loader_loop mnist_unrolled_simd mnist_batch_marginal mnist_deploy_cb mnist_swar_baseline mnist_rowmacc mnist_codecopy mnist_codecopy16 mnist_matmul mnist_loops mnist_swar_codecopy test_fullnet_500_acc fashion_onchain_acc seedchk_evm"
 SEC_PROGS="test_security_opcodes test_security_matrix sec_oob sec_xgather sec_xgather2 sec_xtranspose_big sec_xmacc_n sec_xmacc_v sec_xmatmul sec_fuzz_views sec_jumpdest sec_fuzz sec_fuzz_lanes sec_saturate"
 ALL_PROGS="$KERNEL_PROGS $MNIST_PROGS $SEC_PROGS"
 
@@ -112,6 +112,7 @@ for n in $KERNEL_PROGS; do run_cpp "$n"; done
 echo "== MNIST / Fashion-MNIST programs =="
 for n in $MNIST_PROGS; do run_cpp "$n"; done
 run_cpp_as mnist_codecopy16 fashion_codecopy16 fashion
+run_cpp_as mnist_matmul fashion_matmul fashion
 echo "== security programs =="
 for n in $SEC_PROGS; do run_cpp "$n"; done
 echo "== Python (canonical weight files only) =="
@@ -198,6 +199,7 @@ if [ "${RUN_FALLBACK:-0}" = "1" ]; then
                                # memory of the container (-m 6g) free for the large K=4096 kernel programs
       for n in $ALL_PROGS; do run_cpp "$n" "$OUT/fallback"; done
       run_cpp_as mnist_codecopy16 fashion_codecopy16 fashion "$OUT/fallback"
+      run_cpp_as mnist_matmul fashion_matmul fashion "$OUT/fallback"
       if [ "${RUN_TIMING:-0}" = "1" ]; then
         echo "== wall-clock on the fallback build (timing only) =="
         run_cpp atv_wallclock "$OUT/fallback"
@@ -252,7 +254,7 @@ if [ "${RUN_SANITIZE:-0}" = "1" ]; then
   SAN_COMMON="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer"
   SAN_AVX2="-march=native -mavx2 -mfma -DSIMDPP_ARCH_X86_AVX2 $SAN_COMMON"
   SAN_SCALAR="-fno-tree-vectorize -fno-tree-slp-vectorize $SAN_COMMON"
-  SANITIZE_PROGS="${SANITIZE_PROGS:-$SEC_PROGS atv_three_paths atv_closed_form mnist_unrolled_simd mnist_swar_baseline mnist_rowmacc mnist_codecopy16 mnist_loops test_fullnet_500_acc}"
+  SANITIZE_PROGS="${SANITIZE_PROGS:-$SEC_PROGS atv_three_paths atv_closed_form mnist_unrolled_simd mnist_swar_baseline mnist_rowmacc mnist_codecopy16 mnist_matmul mnist_loops test_fullnet_500_acc}"
   ASAN_RT=$(gcc -print-file-name=libasan.so); UBSAN_RT=$(gcc -print-file-name=libubsan.so)
   : > "$OUT/SANITIZE_SUMMARY.txt"
   for variant in avx2 scalar; do
