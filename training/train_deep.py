@@ -55,8 +55,9 @@ W1q=np.round(W1*S).astype(np.int32); W2q=np.round(W2*S).astype(np.int32); W3q=np
 b1i=np.round(b1*255*S).astype(np.int64)
 print(f"W1q:{W1q.min()}/{W1q.max()} W2q:{W2q.min()}/{W2q.max()} W3q:{W3q.min()}/{W3q.max()}")
 
-# SHIFT calibration: bring every layer output down to 16 bits
-s=Xte_raw[0].astype(np.int32)
+# SHIFT calibration: bring every layer output down to 16 bits. The shifts are taken from the largest activation
+# over the first 100 images of the TRAINING set, so that no test image takes part in the calibration.
+s=Xtr_raw[:100].astype(np.int64)
 z1s=s@W1q+b1i; a1s=np.maximum(0,z1s)
 SHIFT1=0
 while a1s.max()>>SHIFT1 > 32767: SHIFT1+=1
@@ -69,12 +70,14 @@ z2s=a1_small@W2q+b2i; a2s=np.maximum(0,z2s)
 SHIFT2=0
 while a2s.max()>>SHIFT2 > 32767: SHIFT2+=1
 print(f"SHIFT1={SHIFT1}, SHIFT2={SHIFT2}")
+# output-layer bias at the scale of a2*W3q, 255*S^3/2^(SHIFT1+SHIFT2); the contracts add it to the output scores
+b3i=np.round(b3*(255*S*S*S/(2**(SHIFT1+SHIFT2)))).astype(np.int64)
 
 # Full quantized inference (Python reference)
 def qinfer(img):
     z1=img@W1q+b1i; a1=np.clip(np.maximum(0,z1)>>SHIFT1,0,32767).astype(np.int64)
     z2=a1@W2q+b2i;  a2=np.clip(np.maximum(0,z2)>>SHIFT2,0,32767).astype(np.int64)
-    z3=a2@W3q
+    z3=a2@W3q+b3i
     return int(np.argmax(z3))
 
 N_test=1000; cq=0; mf=0
@@ -93,8 +96,6 @@ np.savetxt('deep_W2.txt',W2q.flatten(),fmt='%d')
 np.savetxt('deep_W3.txt',W3q.flatten(),fmt='%d')
 np.savetxt('deep_b1.txt',b1i,fmt='%d')
 np.savetxt('deep_b2.txt',b2i,fmt='%d')
-# output-layer bias at the scale of a2*W3q, 255*S^3/2^(SHIFT1+SHIFT2); not used by the contracts, written for output_bias.py
-b3i=np.round(b3*(255*S*S*S/(2**(SHIFT1+SHIFT2)))).astype(np.int64)
 np.savetxt('deep_b3.txt',b3i,fmt='%d')
 with open('deep_meta.txt','w') as f:
     f.write(f"{S} {SHIFT1} {SHIFT2} {H1} {H2}\n")

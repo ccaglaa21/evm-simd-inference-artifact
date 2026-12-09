@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# output_bias.py -- effect of the omitted output-layer bias on the 500 canonical images of each dataset.
+# output_bias.py -- effect of the output-layer bias on the 500 canonical images of each dataset.
 #
-# The contracts compute the output scores as z3 = a2 W3q without the bias b3 of the floating-point model
-# (the argmax is taken over z3). This script runs the same integer pipeline in Python, once as the contracts
-# do it (b3 omitted) and once with b3 added at the scale of the products a2 W3q, which is
+# The contracts compute the output scores as z3 = a2 W3q + b3 (the argmax is taken over z3). Earlier releases
+# of the artifact left the bias b3 of the floating-point model out. This script runs the same integer pipeline
+# in Python, once without b3 and once as the contracts do it, with b3 at the scale of the products a2 W3q, which is
 #     255 S^3 / 2^(SHIFT1+SHIFT2)      (a2 carries 255 S^2 / 2^(SHIFT1+SHIFT2), W3q carries S),
 # and reports, for both, the agreement with the float prediction of deep_ref.txt / fashion_ref.txt (the same
 # references as the C++ accuracy programs), the label accuracy, and the largest |score| reached, against the
@@ -36,7 +36,7 @@ def analyse(prefix, batchfile, reffile, label):
     scale3 = 255 * S * S * S // (1 << (SH1 + SH2))
     print(f"=== {label} ({prefix}_*): S={S} SHIFT1={SH1} SHIFT2={SH2} layers {I}->{H1}->{H2}->10, images={n_img} ===")
     print(f"  b3 range [{min(b3)}, {max(b3)}] at the scale 255 S^3 / 2^(SHIFT1+SHIFT2) = {scale3}")
-    for name, use_b3 in (("b3 omitted (as the contracts compute)", False), ("b3 added at the consistent scale", True)):
+    for name, use_b3 in (("b3 omitted", False), ("b3 added at the consistent scale (as the contracts compute)", True)):
         match = acc = 0; zmax = 0; changed = 0
         for k in range(n_img):
             x = imgs[k]

@@ -214,7 +214,7 @@ commits its files only when it is started by hand.
 | The 14 images on which the integer and the floating-point model of Fashion-MNIST disagree | `fashion_diag.py` | `fashion_diag.txt` |
 | Accuracy on the 10,000 test images and quantization loss over five seeds (Table 4) | `seed_sweep.py`, `seed_sweep_fashion.py` | files of the same names |
 | Calibration of the shifts from training images | `seed_sweep_fashion_cal.py` | `seed_sweep_fashion_cal.txt` |
-| Effect of the omitted output-layer bias (Section 5.4, Section S4) | `output_bias.py` | `output_bias.txt` |
+| Effect of the output-layer bias (Section 5.4, Section S4) | `output_bias.py` | `output_bias.txt` |
 | Clipped activations, worst-case bound of the accumulators (Section 4.2, Section S4) | `bias_scale.py`, `overflow_bound.py` | files of the same names |
 | Break-even prices of a precompile (Section 5.6, Section S4) | `precompile_bound.py` | `precompile_bound.txt` |
 | Strided group-level kernel (Table S5) | `atv_closed_form` | `atv_closed_form.txt` |
@@ -225,13 +225,14 @@ commits its files only when it is started by hand.
 
 All paths in the last column are under `outputs/`. The remaining `atv_*`, `mnist_*` and `int8_*` programs and scripts are earlier studies and cross-checks. `run_all.sh` runs them as well, and their outputs are part of the 39 compared files.
 
+The integer networks take their rescaling shifts from the first 100 training images and add the output-layer bias to the output scores. The programs of the table above (`mnist_codecopy`, `mnist_codecopy16`, `mnist_swar_codecopy`, `mnist_rowmacc`, `mnist_loops`, `test_fullnet_500_acc`, `fashion_onchain_acc`, `seedchk_evm`) and the Python simulations implement this model, and `mnist_codecopy` and `mnist_codecopy16` also compare the ten output scores of the contract with the C++ reference. Eight earlier studies (`mnist_sload`, `mnist_layers`, `mnist_e2e_cb`, `mnist_loader_loop`, `mnist_unrolled_simd`, `mnist_batch_marginal`, `mnist_deploy_cb`, `mnist_swar_baseline`) read the same weight files and keep the instruction sequence without the output-layer bias, in the contract and in their own reference alike. The paper takes no number from them.
+
 ## What the artifact does not contain
 
 The timed experiments were run without core pinning and without control of the
 frequency governor, and the AArch64 times come from a hosted virtual machine.
 No network of several nodes, no second client and no precompile implementation
-are part of the artifact. The network contracts have no output-layer bias, and
-`output_bias.py` reports the effect of this omission with an integer simulation.
+are part of the artifact.
 
 ## License
 

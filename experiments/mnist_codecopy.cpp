@@ -1,5 +1,5 @@
 // mnist_codecopy.cpp — Path N with the weights stored as contract code (the code-as-storage pattern)
-// and read with EXTCODECOPY instead of SLOAD. The 13,840 packed words (442,880 bytes) are split into
+// and read with EXTCODECOPY instead of SLOAD. The 13,850 packed words (443,200 bytes) are split into
 // data contracts of at most 24,575 bytes each (EIP-170), each prefixed with a STOP byte so that the data
 // cannot be executed. The inference contract copies every data contract into memory with one EXTCODECOPY
 // (cold account access 2,600 gas, copy 3 gas per word) and then runs the looped Path N body of
@@ -69,9 +69,10 @@ int main() {
     { std::ifstream f("deep_W1.txt"); for (auto& x : W1) f >> x; }
     { std::ifstream f("deep_W2.txt"); for (auto& x : W2) f >> x; }
     { std::ifstream f("deep_W3.txt"); for (auto& x : W3) f >> x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
     { std::ifstream f("deep_b1.txt"); for (auto& x : b1) f >> x; }
     { std::ifstream f("deep_b2.txt"); for (auto& x : b2) f >> x; }
+    { std::ifstream f("deep_b3.txt"); for (auto& x : b3) f >> x; }
     std::ifstream bf("mnist_batch.txt"); int Nb, wsc; bf >> Nb >> wsc;
     const int N_RUN = std::min(Nb, 500);
     std::vector<std::vector<int>> imgs(N_RUN, std::vector<int>(I));
@@ -81,7 +82,7 @@ int main() {
         std::vector<int>& g = imgs[im];
         std::vector<int> h1r(H1); for (int n = 0; n < H1; ++n) { long long s = b1[n]; for (int i = 0; i < I; ++i) s += (long long)g[i] * W1[i * H1 + n]; h1r[n] = rss(s, SHIFT1); }
         std::vector<int> h2r(H2); for (int n = 0; n < H2; ++n) { long long s = b2[n]; for (int i = 0; i < H1; ++i) s += (long long)h1r[i] * W2[i * H2 + n]; h2r[n] = rss(s, SHIFT2); }
-        sc.assign(10, 0); for (int c = 0; c < 10; ++c) { long long s = 0; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
+        sc.assign(10, 0); for (int c = 0; c < 10; ++c) { long long s = b3[c]; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
         return (int)(std::max_element(sc.begin(), sc.end()) - sc.begin());
     };
     auto cppPred = [&](int im) -> int { std::vector<long long> sc; return cppScores(im, sc); };
@@ -93,7 +94,8 @@ int main() {
     const int W2M = B1M + H1 * 32;
     const int B2M = W2M + H2 * (H1 / 8) * 32;
     const int W3M = B2M + H2 * 32;
-    const int DATA_END = W3M + 10 * (H2 / 8) * 32;
+    const int B3M = W3M + 10 * (H2 / 8) * 32;                 // output-layer bias, one 32-bit value per word
+    const int DATA_END = B3M + 10 * 32;
     const int H1OUT = DATA_END, H2OUT = H1OUT + (H1 / 8) * 32, SCO = H2OUT + (H2 / 8) * 32;
     const int SACC = SCO + 10 * 32, NCNT = SACC + (H1 / 8) * 32, MAXV = NCNT + 32, MAXI = MAXV + 32, CNT2 = MAXI + 32;
     const int NIMG = CNT2 + 32, ICNT = NIMG + 32, PREDS = ICNT + 32;
@@ -105,6 +107,7 @@ int main() {
     for (int n = 0; n < H2; ++n) for (int gw = 0; gw < H1 / 8; ++gw) { std::vector<uint8_t> w(32, 0); for (int l = 0; l < 8; ++l) put16(w, l, W2[(gw * 8 + l) * H2 + n]); WLOAD.push_back({w, W2M + (n * (H1 / 8) + gw) * 32}); }
     for (int n = 0; n < H2; ++n) { std::vector<uint8_t> w(32, 0); put32(w, 0, b2[n]); WLOAD.push_back({w, B2M + n * 32}); }
     for (int c = 0; c < 10; ++c) for (int gw = 0; gw < H2 / 8; ++gw) { std::vector<uint8_t> w(32, 0); for (int l = 0; l < 8; ++l) put16(w, l, W3[(gw * 8 + l) * 10 + c]); WLOAD.push_back({w, W3M + (c * (H2 / 8) + gw) * 32}); }
+    for (int c = 0; c < 10; ++c) { std::vector<uint8_t> w(32, 0); put32(w, 0, b3[c]); WLOAD.push_back({w, B3M + c * 32}); }
     const int matWords = (int)WLOAD.size();
     struct Seg { int s0, cnt, base; };
     std::vector<Seg> segs;
@@ -166,7 +169,8 @@ int main() {
         P1(0); PUSH(NCNT); B_(0x52);
         int co = (int)code.size(); B_(0x5B);
         PUSH(NCNT); B_(0x51); P1(10); B_(0x11); B_(0x15); P3(0); int co_ph = (int)code.size() - 3; B_(0x57);
-        P1(0); PUSH(H2OUT); PUSH(NCNT); B_(0x51); PUSH((H2 / 8) * 32); B_(0x02); PUSH(W3M); B_(0x01); PUSH(H2 / 8); B_(0xE6);
+        PUSH(NCNT); B_(0x51); P1(32); B_(0x02); PUSH(B3M); B_(0x01); B_(0x51);                 // [acc] = output-layer bias
+        PUSH(H2OUT); PUSH(NCNT); B_(0x51); PUSH((H2 / 8) * 32); B_(0x02); PUSH(W3M); B_(0x01); PUSH(H2 / 8); B_(0xE6);
         B_(0xCD);
         PUSH(NCNT); B_(0x51); P1(32); B_(0x02); PUSH(SCO); B_(0x01); B_(0x52);
         PUSH(NCNT); B_(0x51); P1(1); B_(0x01); PUSH(NCNT); B_(0x52);
@@ -252,6 +256,19 @@ int main() {
     printf("[CHECK 1] 20 images, C++ == contract (code-as-storage, EXTCODECOPY loader): %d/20 %s\n", ok, ok == 20 ? "PASSED" : "FAILED");
     if (ok != 20) { printf("*** CHECK 1 FAILED -> no measurement ***\n"); vm->destroy(vm); dlclose(h); return 1; }
     bool fail = false;
+    // CHECK 7: the ten output scores of the contract equal the C++ scores (20 images). The contract returns the
+    // prediction only, so the same code is run with a tail that returns the score words instead.
+    { std::vector<uint8_t> cs = codeD; for (int t = 0; t < 13; ++t) cs.pop_back();
+      uint8_t t3[] = {0x61, 0x01, 0x40, 0x62, (uint8_t)(SCO >> 16), (uint8_t)(SCO >> 8), (uint8_t)SCO, 0xF3}; for (uint8_t x : t3) cs.push_back(x);   // RETURN(SCO, 320)
+      int good = 0;
+      for (int im = 0; im < std::min(N_RUN, 20); ++im) {
+          std::vector<uint8_t> cd; imgWords(im, cd); std::vector<long long> sc; cppScores(im, sc); host.recorded_account_accesses.clear();
+          evmc_message msg{}; msg.kind = EVMC_CALL; msg.gas = GBIG; msg.recipient = ADDR; msg.code_address = ADDR; msg.input_data = cd.data(); msg.input_size = cd.size();
+          auto res = vm->execute(vm, &IF, host.to_context(), EVMC_SHANGHAI, &msg, cs.data(), cs.size()); bool eq = res.status_code == 0 && res.output_size == 320;
+          for (int c = 0; c < 10 && eq; ++c) { int32_t v = 0; for (int b = 28; b < 32; ++b) v = (int32_t)(((uint32_t)v << 8) | res.output_data[c * 32 + b]); if ((long long)v != sc[c]) eq = false; }
+          good += eq; if (res.release) res.release(&res); }
+      printf("[CHECK 7] 20 images, the ten output scores (output-layer bias included) == C++: %d/20 %s\n", good, good == 20 ? "PASSED" : "FAILED");
+      if (good != 20) fail = true; }
     printf("[CHECK 5] EIP-170 (<24,576): inference contract %zu B, largest data contract %zu B %s\n", codeD.size(), dcode[0].size(), (codeD.size() < 24576 && dcode[0].size() <= 24576) ? "PASSED" : "FAILED");
     if (codeD.size() >= 24576 || dcode[0].size() > 24576) fail = true;
 
@@ -278,8 +295,8 @@ int main() {
     long long D[5]; for (int i = 0; i < 5; ++i) D[i] = GD_w[i] - memgas(MSD[i]);
     long long m01 = D[1] - D[0], m12 = (D[2] - D[1]) / 2, m23 = (D[3] - D[2]) / 4, m34 = (D[4] - D[3]) / 8;
     bool lin = (m01 == m12 && m12 == m23 && m23 == m34);
-    printf("[CHECK 6] marginal per image (memory-stripped): %lld %lld %lld %lld -> %s | equals the Path N marginal of mnist_rowmacc (220,548): %s\n", m01, m12, m23, m34, lin ? "EXACTLY CONSTANT" : "FAILED", m01 == 220548 ? "yes" : "NO");
-    if (!lin || m01 != 220548) fail = true;
+    printf("[CHECK 6] marginal per image (memory-stripped): %lld %lld %lld %lld -> %s | equals the Path N marginal of mnist_rowmacc (220,748): %s\n", m01, m12, m23, m34, lin ? "EXACTLY CONSTANT" : "FAILED", m01 == 220748 ? "yes" : "NO");
+    if (!lin || m01 != 220748) fail = true;
 
     // components of the cold single-image run
     long long copyWords = 0; for (int d = 0; d < NDATA; ++d) copyWords += (dlen[d] + 31) / 32;
@@ -292,8 +309,8 @@ int main() {
     printf("  single image, cold: total %lld = weight read %lld (%d cold account accesses x 2,600 + %lld copied words x 3) + memory %lld (MSIZE %lld) + the rest %lld\n", GD_c[0], readCold, NDATA, copyWords, mem1, MSD[0], rest);
     printf("  single image, warm: total %lld (weight read %lld)\n", GD_w[0], readWarm);
     printf("  weight-read share of the cold total: %.2f%%\n", 100.0 * readCold / GD_c[0]);
-    printf("  anchors (mnist_rowmacc, SLOAD weights, same body): cold 32,206,012 | warm 4,526,012 | SLOAD cold read 13,840 x 2,100 = 29,064,000 | marginal 220,548\n");
-    printf("  cold single-image ratio, SLOAD / code-as-storage: %.2fx\n", 32206012.0 / GD_c[0]);
+    printf("  anchors (mnist_rowmacc, SLOAD weights, same body): cold 32,228,181 | warm 4,528,181 | SLOAD cold read 13,850 x 2,100 = 29,085,000 | marginal 220,748\n");
+    printf("  cold single-image ratio, SLOAD / code-as-storage: %.2fx\n", 32228181.0 / GD_c[0]);
     printf("  EIP-7825 cap %lld: single image %s (%.1f%% of the cap) | batch of 16 cold %lld %s\n", CAP, GD_c[0] < CAP ? "FITS in one transaction" : "does NOT fit", 100.0 * GD_c[0] / CAP, GD_c[4], GD_c[4] < CAP ? "fits" : "does not fit");
     printf("  marginal per image %lld | code %zu B | memory map compact (data at %d..%d, scratch to %d)\n", m01, codeD.size(), W1M, DATA_END, PREDS);
     // deployment, from the gas schedule (not measured): code deposit 200 gas per byte + 32,000 per creation

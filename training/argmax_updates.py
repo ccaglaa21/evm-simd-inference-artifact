@@ -5,7 +5,7 @@
 # The only branch of the contract that depends on the input is in its argmax loop: the loop starts with the
 # score of class 0 and stores a new running maximum (value and index) whenever a later class has a larger score.
 # This script recomputes the integer scores of the first test image of each dataset with the arithmetic of the
-# contract (the C++ reference of mnist_codecopy16.cpp: 32-bit sums, right shift, clip to 0..32767, no output
+# contract (the C++ reference of mnist_codecopy16.cpp: 32-bit sums, right shift, clip to 0..32767, output-layer
 # bias), counts these updates and sets them against the measured gas of the two contracts.
 #
 # Every number is read from data/ and outputs/; nothing is typed in.
@@ -16,12 +16,12 @@ import re
 def scores(pfx, batch):
     S, SH1, SH2, H1, H2 = [int(x) for x in open("data/%smeta.txt" % pfx).read().split()[:5]]
     rd = lambda n: [int(x) for x in open("data/%s%s.txt" % (pfx, n)).read().split()]
-    W1, W2, W3, b1, b2 = rd("W1"), rd("W2"), rd("W3"), rd("b1"), rd("b2")
+    W1, W2, W3, b1, b2, b3 = rd("W1"), rd("W2"), rd("W3"), rd("b1"), rd("b2"), rd("b3")
     g = [int(x) for x in open("data/" + batch).read().split()[14:14 + 784]]     # first image
     rss = lambda v, sh: min(max(v, 0) >> sh, 32767)
     h1 = [rss(b1[n] + sum(g[i] * W1[i * H1 + n] for i in range(784)), SH1) for n in range(H1)]
     h2 = [rss(b2[n] + sum(h1[i] * W2[i * H2 + n] for i in range(H1)), SH2) for n in range(H2)]
-    return [sum(h2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
+    return [b3[c] + sum(h2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
 
 
 def updates(sc):

@@ -27,7 +27,7 @@ def analyse(prefix, batchfile, label):
     S, SH1, SH2, H1, H2 = read_ints(prefix + "_meta.txt")[:5]
     I = 784
     W1 = read_ints(prefix + "_W1.txt"); W2 = read_ints(prefix + "_W2.txt"); W3 = read_ints(prefix + "_W3.txt")
-    b1 = read_ints(prefix + "_b1.txt"); b2 = read_ints(prefix + "_b2.txt")
+    b1 = read_ints(prefix + "_b1.txt"); b2 = read_ints(prefix + "_b2.txt"); b3 = read_ints(prefix + "_b3.txt")
     assert len(W1) == I * H1 and len(W2) == H1 * H2 and len(W3) == H2 * 10
 
     # (a) worst-case bounds: sum of |w| times the largest admissible input, plus |bias|
@@ -39,7 +39,7 @@ def analyse(prefix, batchfile, label):
         return best
     B1 = bound(W1, I, H1, 255, b1)
     B2 = bound(W2, H1, H2, 32767, b2)
-    B3 = bound(W3, H2, 10, 32767, None)
+    B3 = bound(W3, H2, 10, 32767, b3)
 
     # (b) observed maxima on the 500 canonical images, exact integer pipeline
     toks = open(batchfile).read().split()
@@ -75,14 +75,14 @@ def analyse(prefix, batchfile, label):
         z2 = [b2[n] + sum(a1[i] * W2[i * H2 + n] for i in range(H1)) for n in range(H2)]
         obs[1] = max(obs[1], max(abs(v) for v in z2))
         a2 = [rss(v, SH2) for v in z2]
-        z3 = [sum(a2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
+        z3 = [b3[c] + sum(a2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
         obs[2] = max(obs[2], max(abs(v) for v in z3))
         for n in range(H1):
             m8, m16 = lane_max(img, W1, H1, n, b1[n]); lane8[0] = max(lane8[0], m8); lane16[0] = max(lane16[0], m16)
         for n in range(H2):
             m8, m16 = lane_max(a1, W2, H2, n, b2[n]); lane8[1] = max(lane8[1], m8); lane16[1] = max(lane16[1], m16)
         for c in range(10):
-            m8, m16 = lane_max(a2, W3, 10, c, 0); lane8[2] = max(lane8[2], m8); lane16[2] = max(lane16[2], m16)
+            m8, m16 = lane_max(a2, W3, 10, c, b3[c]); lane8[2] = max(lane8[2], m8); lane16[2] = max(lane16[2], m16)
 
     print(f"=== {label} ({prefix}_*): S={S} SHIFT1={SH1} SHIFT2={SH2} layers {I}->{H1}->{H2}->10, images={n_img} ===")
     print(f"  weight ranges: W1 [{min(W1)},{max(W1)}]  W2 [{min(W2)},{max(W2)}]  W3 [{min(W3)},{max(W3)}]")

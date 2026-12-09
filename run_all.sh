@@ -146,7 +146,7 @@ if [ "${RUN_TRAIN:-0}" = "1" ]; then
     for n in train_deep train_deep_fashion seedchk_write deep_reference; do run_py "$n"; done
     cp deep_W1.txt deep_W2.txt deep_W3.txt deep_b1.txt deep_b2.txt deep_b3.txt deep_meta.txt deep_ref.txt \
        fashion_W1.txt fashion_W2.txt fashion_W3.txt fashion_b1.txt fashion_b2.txt fashion_b3.txt fashion_meta.txt fashion_batch.txt fashion_ref.txt \
-       seedchk_W1.txt seedchk_W2.txt seedchk_W3.txt seedchk_b1.txt seedchk_b2.txt seedchk_meta.txt seedchk_imgs.txt "$OUT/data_regen/" 2>/dev/null
+       seedchk_W1.txt seedchk_W2.txt seedchk_W3.txt seedchk_b1.txt seedchk_b2.txt seedchk_b3.txt seedchk_meta.txt seedchk_imgs.txt "$OUT/data_regen/" 2>/dev/null
     echo "regenerated weight files:   $OUT/data_regen/ (copy them into data/ and rerun the artifact)" >> "$MAN"
   else
     echo "mnist_data/ or fashion_data/ not mounted; training skipped"

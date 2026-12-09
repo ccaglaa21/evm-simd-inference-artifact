@@ -1,5 +1,5 @@
 // seedchk_evm.cpp — SPOT-CHECK 2/2: full-network inference in the EVM with the Fashion seed-31337 weights
-// (SHIFT 7/12, different from the canonical); measures that execution fidelity is not
+// (SHIFT 8/13, the canonical Fashion-MNIST model has 8/12); measures that execution fidelity is not
 // specific to seed 42. The SIMD body is IDENTICAL to mnist_e2e_cb/mnist_sload (verified machinery).
 // CHECKS: (1) EVM == seedchk_imgs int16 prediction 100/100
 //          (2) EVM == in-program C++ integer reference 100/100
@@ -30,13 +30,14 @@ int main(){
 
     int S,SHIFT1,SHIFT2,H1,H2;
     { std::ifstream f("seedchk_meta.txt"); f>>S>>SHIFT1>>SHIFT2>>H1>>H2; }
-    printf("seedchk meta: S=%d SHIFT=%d/%d H=%d/%d (expected 7/12)\n",S,SHIFT1,SHIFT2,H1,H2);
+    printf("seedchk meta: S=%d SHIFT=%d/%d H=%d/%d (expected 8/13)\n",S,SHIFT1,SHIFT2,H1,H2);
     const int I=784;
     std::vector<int> W1(H1*I), W2(H2*H1), W3(H2*10);
     { std::ifstream f("seedchk_W1.txt"); for(auto&x:W1) f>>x; }
     { std::ifstream f("seedchk_W2.txt"); for(auto&x:W2) f>>x; }
     { std::ifstream f("seedchk_W3.txt"); for(auto&x:W3) f>>x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
+    { std::ifstream f("seedchk_b3.txt"); for(auto&x:b3) f>>x; }
     { std::ifstream f("seedchk_b1.txt"); for(auto&x:b1) f>>x; }
     { std::ifstream f("seedchk_b2.txt"); for(auto&x:b2) f>>x; }
     std::ifstream imf("seedchk_imgs.txt"); int N; imf>>N;
@@ -94,7 +95,7 @@ int main(){
     };
 
     int INP=0, W1M=10000, B1M=420000, H1OUT=430000, W2M=440000, B2M=480000, H2OUT=490000;
-    int W3M=495000, SCO=500000;
+    int W3M=495000, B3M=498000, SCO=500000;   // B3M: output-layer bias
     int ACC=900000, SACC=900100, NCNT=901000, GCNT=901100;
     int MAXV=900200, MAXI=900232, CNT2=900264;
 
@@ -104,6 +105,7 @@ int main(){
     for(int n=0;n<H2;++n) for(int gw=0; gw<H1/8; ++gw){ std::vector<uint8_t> w(32,0); for(int l=0;l<8;++l) put16(w,l,W2[(gw*8+l)*H2+n]); WLOAD.push_back({w, W2M+(n*(H1/8)+gw)*32}); }
     for(int n=0;n<H2;++n){ std::vector<uint8_t> w(32,0); put32(w,0,b2[n]); WLOAD.push_back({w, B2M+n*32}); }
     for(int c=0;c<10;++c) for(int gw=0; gw<H2/8; ++gw){ std::vector<uint8_t> w(32,0); for(int l=0;l<8;++l) put16(w,l,W3[(gw*8+l)*10+c]); WLOAD.push_back({w, W3M+(c*(H2/8)+gw)*32}); }
+    for(int c=0;c<10;++c){ std::vector<uint8_t> w(32,0); put32(w,0,b3[c]); WLOAD.push_back({w, B3M+c*32}); }
     int matWords=(int)WLOAD.size();
 
     auto PUSHslot=[&](uint32_t sl){ code.push_back(0x7F); for(int i=0;i<28;++i) code.push_back(0); code.push_back((sl>>24)&0xFF); code.push_back((sl>>16)&0xFF); code.push_back((sl>>8)&0xFF); code.push_back(sl&0xFF); };
@@ -115,7 +117,7 @@ int main(){
     int co_start=(int)code.size(); code.push_back(0x5B);
     PUSH(NCNT); code.push_back(0x51); P1(10); code.push_back(0x11); code.push_back(0x15);
     P3(0); int co_ph=(int)code.size()-3; code.push_back(0x57);
-    P1(0); PUSH(ACC); code.push_back(0x52);
+    PUSH(NCNT); code.push_back(0x51); P1(32); code.push_back(0x02); PUSH(B3M); code.push_back(0x01); code.push_back(0x51); PUSH(ACC); code.push_back(0x52);   // acc = output-layer bias
     P1(0); PUSH(GCNT); code.push_back(0x52);
     int ci_start=(int)code.size(); code.push_back(0x5B);
     PUSH(GCNT); code.push_back(0x51); PUSH(H2/8); code.push_back(0x11); code.push_back(0x15);
@@ -186,7 +188,7 @@ int main(){
         std::vector<int>& img=imgs[im];
         std::vector<int> h1r(H1); for(int n=0;n<H1;++n){ long long s=b1[n]; for(int i=0;i<I;++i) s+=(long long)img[i]*W1[i*H1+n]; h1r[n]=rss(s,SHIFT1);}
         std::vector<int> h2r(H2); for(int n=0;n<H2;++n){ long long s=b2[n]; for(int i=0;i<H1;++i) s+=(long long)h1r[i]*W2[i*H2+n]; h2r[n]=rss(s,SHIFT2);}
-        std::vector<long long> scr(10); for(int c=0;c<10;++c){ long long s=0; for(int i=0;i<H2;++i) s+=(long long)h2r[i]*W3[i*10+c]; scr[c]=s;}
+        std::vector<long long> scr(10); for(int c=0;c<10;++c){ long long s=b3[c]; for(int i=0;i<H2;++i) s+=(long long)h2r[i]*W3[i*10+c]; scr[c]=s;}
         int cpp_pred=(int)(std::max_element(scr.begin(),scr.end())-scr.begin());
         // calldata
         std::vector<uint8_t> cd(I/8*32,0);
@@ -200,7 +202,7 @@ int main(){
     printf("[CHECK 2] EVM == C++ integer reference: %d/%d %s\n",okCpp,N,okCpp==N?"PASSED":"FAILED");
     printf("[CHECK 3] repeat-run gas identical (im=0): %lld/%lld %s\n",g0a,g0b,g0a==g0b?"PASSED":"FAILED");
     if(okPy==N&&okCpp==N&&g0a==g0b)
-        printf("\n*** SPOT-CHECK PASSED: execution fidelity is NOT specific to seed 42 (seed-31337, SHIFT 7/12) ***\n");
+        printf("\n*** SPOT-CHECK PASSED: execution fidelity is NOT specific to seed 42 (seed-31337, SHIFT 8/13) ***\n");
     else
         printf("\n*** FAILED -> the seed-accuracy chain could not be linked to the EVM, inspect ***\n");
     vm->destroy(vm); dlclose(h); return 0;

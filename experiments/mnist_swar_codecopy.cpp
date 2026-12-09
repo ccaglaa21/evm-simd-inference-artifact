@@ -5,11 +5,11 @@
 //
 // The contract is the S2 contract of mnist_loops (batch loop, loop per neuron, groups of a neuron unrolled,
 // standard instructions only) with one change: the looped SLOAD loader is replaced by one EXTCODECOPY per data
-// contract. The 14,052 weight and bias words of the Path S layout (449,664 bytes) are split into data contracts
+// contract. The 14,062 weight and bias words of the Path S layout (449,984 bytes) are split into data contracts
 // of at most 24,575 bytes, each prefixed with a STOP byte. Memory map, body and calldata are those of S2.
 // CHECKS: (1) 20 images, C++ reference == contract (2) cold-warm == data contracts x 2,500 at every batch size
 // (3) MSIZE == expected (4) repeat runs identical (5) code sizes under 24,576 (6) marginal cost per image
-// constant over N = 1, 2, 4, 8, 16 and equal to the S2 marginal of mnist_loops (427,553, same body).
+// constant over N = 1, 2, 4, 8, 16 and equal to the S2 marginal of mnist_loops (427,813, same body).
 // Compile with -DLOCAL_TEST to dump the bytecode, data contracts and calldata instead of running evmone.
 #ifndef LOCAL_TEST
 #include <evmc/evmc.h>
@@ -62,9 +62,10 @@ int main() {
     { std::ifstream f("deep_W1.txt"); for (auto& x : W1) f >> x; }
     { std::ifstream f("deep_W2.txt"); for (auto& x : W2) f >> x; }
     { std::ifstream f("deep_W3.txt"); for (auto& x : W3) f >> x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
     { std::ifstream f("deep_b1.txt"); for (auto& x : b1) f >> x; }
     { std::ifstream f("deep_b2.txt"); for (auto& x : b2) f >> x; }
+    { std::ifstream f("deep_b3.txt"); for (auto& x : b3) f >> x; }
     std::ifstream bf("mnist_batch.txt"); int Nb, wsc; bf >> Nb >> wsc;
     const int N_RUN = std::min(Nb, 500);
     std::vector<std::vector<int>> imgs(N_RUN, std::vector<int>(I));
@@ -74,15 +75,15 @@ int main() {
         std::vector<int>& g = imgs[im];
         std::vector<int> h1r(H1); for (int n = 0; n < H1; ++n) { long long s = b1[n]; for (int i = 0; i < I; ++i) s += (long long)g[i] * W1[i * H1 + n]; h1r[n] = rss(s, SHIFT1); }
         std::vector<int> h2r(H2); for (int n = 0; n < H2; ++n) { long long s = b2[n]; for (int i = 0; i < H1; ++i) s += (long long)h1r[i] * W2[i * H2 + n]; h2r[n] = rss(s, SHIFT2); }
-        std::vector<long long> sc(10); for (int c = 0; c < 10; ++c) { long long s = 0; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
+        std::vector<long long> sc(10); for (int c = 0; c < 10; ++c) { long long s = b3[c]; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
         return (int)(std::max_element(sc.begin(), sc.end()) - sc.begin());
     };
 
     // ======================= S2: packed-multiplication scalar, loop per neuron, unrolled groups =======================
     const int OFF = 32768;
     const int L1 = 8, LW1 = 32, G1 = I / L1, L2 = 7, LW2 = 36, G2 = (H1 + L2 - 1) / L2, L3 = 7, G3 = (H2 + L3 - 1) / L3, WIN1 = 32, WIN2 = 4;
-    const int XIN = 0, W1S = XIN + G1 * 32, B1S = W1S + H1 * G1 * 32, W2S = B1S + H1 * 32, B2S = W2S + H2 * G2 * 32, W3S = B2S + H2 * 32;
-    const int X2 = W3S + 10 * G3 * 32, X3 = X2 + G2 * 32, CORR = X3 + G3 * 32, SCOS = CORR + 3 * 32, SMAXV = SCOS + 10 * 32, SMAXI = SMAXV + 32;
+    const int XIN = 0, W1S = XIN + G1 * 32, B1S = W1S + H1 * G1 * 32, W2S = B1S + H1 * 32, B2S = W2S + H2 * G2 * 32, W3S = B2S + H2 * 32, B3S = W3S + 10 * G3 * 32;
+    const int X2 = B3S + 10 * 32, X3 = X2 + G2 * 32, CORR = X3 + G3 * 32, SCOS = CORR + 3 * 32, SMAXV = SCOS + 10 * 32, SMAXI = SMAXV + 32;
     const int SCNT = SMAXI + 32, SNIMG = SCNT + 32, SICNT = SNIMG + 32, SCNT2 = SICNT + 32, SPREDS = SCNT2 + 32;
     std::vector<Word> SSLOT; std::vector<int> SADDR;
     for (int n = 0; n < H1; ++n) for (int g = 0; g < G1; ++g) { Word w{}; for (int k = 0; k < L1; ++k) or_bits(w, LW1 * k, (uint64_t)(W1[(g * L1 + k) * H1 + n] + OFF), LW1); SSLOT.push_back(w); SADDR.push_back(W1S + (n * G1 + g) * 32); }
@@ -90,6 +91,7 @@ int main() {
     for (int n = 0; n < H2; ++n) for (int g = 0; g < G2; ++g) { Word w{}; for (int k = 0; k < L2; ++k) { int i = g * L2 + k; if (i < H1) or_bits(w, LW2 * k, (uint64_t)(W2[i * H2 + n] + OFF), LW2); } SSLOT.push_back(w); SADDR.push_back(W2S + (n * G2 + g) * 32); }
     for (int n = 0; n < H2; ++n) { SSLOT.push_back(word_i256(b2[n])); SADDR.push_back(B2S + n * 32); }
     for (int c = 0; c < 10; ++c) for (int g = 0; g < G3; ++g) { Word w{}; for (int k = 0; k < L3; ++k) { int i = g * L3 + k; if (i < H2) or_bits(w, LW2 * k, (uint64_t)(W3[i * 10 + c] + OFF), LW2); } SSLOT.push_back(w); SADDR.push_back(W3S + (c * G3 + g) * 32); }
+    for (int c = 0; c < 10; ++c) { SSLOT.push_back(word_i256(b3[c])); SADDR.push_back(B3S + c * 32); }           // output-layer bias
     const int sslots = (int)SSLOT.size();
     Word ONES8{}; for (int k = 0; k < L1; ++k) or_bits(ONES8, LW1 * k, 1, LW1);
     Word ONES7{}; for (int k = 0; k < L2; ++k) or_bits(ONES7, LW2 * k, 1, LW2);
@@ -158,7 +160,7 @@ int main() {
     emitCorrection(X2, G2, ONES7, 216, true, CORR + 32);
     layerS2(H2, W2S, G2, X2, G2, WIN2, 216, true, CORR + 32, B2S, SHIFT2, X3, L3);
     emitCorrection(X3, G3, ONES7, 216, true, CORR + 64);
-    layerS2(10, W3S, G3, X3, G3, WIN2, 216, true, CORR + 64, -1, -1, SCOS, 0);
+    layerS2(10, W3S, G3, X3, G3, WIN2, 216, true, CORR + 64, B3S, -1, SCOS, 0);
     // argmax: branchless, signed, first maximum wins (same idiom as the unrolled Path S)
     gs.PUSH(SCOS); gs.MLOAD(); gs.PUSH(SMAXV); gs.MSTORE(); gs.P1(0); gs.PUSH(SMAXI); gs.MSTORE();
     for (int c = 1; c < 10; ++c) {
@@ -241,8 +243,8 @@ int main() {
     long long D[5]; for (int i = 0; i < 5; ++i) D[i] = Gw[i] - memgas(MS[i]);
     long long m01 = D[1] - D[0], m12 = (D[2] - D[1]) / 2, m23 = (D[3] - D[2]) / 4, m34 = (D[4] - D[3]) / 8;
     bool lin = (m01 == m12 && m12 == m23 && m23 == m34);
-    printf("[CHECK 6] marginal per image (memory-stripped): %lld %lld %lld %lld -> %s | equals the S2 marginal of mnist_loops (427,553): %s\n", m01, m12, m23, m34, lin ? "EXACTLY CONSTANT" : "FAILED", m01 == 427553 ? "yes" : "NO");
-    if (!lin || m01 != 427553) fail = true;
+    printf("[CHECK 6] marginal per image (memory-stripped): %lld %lld %lld %lld -> %s | equals the S2 marginal of mnist_loops (427,813): %s\n", m01, m12, m23, m34, lin ? "EXACTLY CONSTANT" : "FAILED", m01 == 427813 ? "yes" : "NO");
+    if (!lin || m01 != 427813) fail = true;
 
     long long copyWords = 0; for (int dd = 0; dd < NDATA; ++dd) copyWords += (dlen[dd] + 31) / 32;
     const long long readCold = (long long)NDATA * 2600 + 3 * copyWords;      // account access (cold) + copy cost
@@ -250,12 +252,12 @@ int main() {
     long long rest = Gc[0] - readCold - mem1;
     const long long CAP = 16777216;
     // anchors measured by mnist_codecopy and mnist_codecopy16 (Path N, weights as code) and by mnist_rowmacc (Path N, weights in storage)
-    const double N8 = 736301.0, N16 = 390285.0, NSTORE = 32206012.0;
+    const double N8 = 737107.0, N16 = 390823.0, NSTORE = 32228181.0;
     printf("\n================ PATH S WITH THE WEIGHTS AS CONTRACT CODE (EXTCODECOPY loader, S2 body) ================\n");
     printf("  single image, cold: total %lld = weight read %lld (%d cold account accesses x 2,600 + %lld copied words x 3) + memory %lld (MSIZE %lld) + the rest %lld\n", Gc[0], readCold, NDATA, copyWords, mem1, MS[0], rest);
     printf("  single image, warm: %lld | batch of 16, cold: %lld | marginal per image %lld | code %zu B\n", Gw[0], Gc[4], m01, codeS.size());
     printf("  share of the EIP-7825 per-transaction cap (16,777,216): %.1f%%\n", 100.0 * Gc[0] / CAP);
-    printf("  anchors, Path N cold single image: weights in storage 32,206,012 | weights as code, 8 lanes 736,301 | weights as code, 16 lanes 390,285\n");
+    printf("  anchors, Path N cold single image: weights in storage 32,228,181 | weights as code, 8 lanes 737,107 | weights as code, 16 lanes 390,823\n");
     printf("  RATIOS (cold single image, weights as code): Path S / Path N (8 lanes) = %.2fx | Path S / Path N (16 lanes) = %.2fx\n", Gc[0] / N8, Gc[0] / N16);
     printf("  RATIOS (storage pattern alone): Path N in storage / Path S as code = %.2fx | Path N in storage / Path N as code (8 lanes) = %.2fx\n", NSTORE / Gc[0], NSTORE / N8);
     if (fail) printf("\n*** AT LEAST ONE CHECK FAILED -> numbers are UNRELIABLE, do NOT record ***\n");

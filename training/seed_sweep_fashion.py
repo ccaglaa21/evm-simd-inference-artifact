@@ -57,7 +57,7 @@ def train_and_quant(seed):
     S=4096
     W1q=np.round(W1*S).astype(np.int64);W2q=np.round(W2*S).astype(np.int64);W3q=np.round(W3*S).astype(np.int64)
     b1i=np.round(b1*255*S).astype(np.int64)
-    s0=Xte_raw[0].astype(np.int64);z1s=s0@W1q+b1i;a1s=np.maximum(0,z1s)
+    s0=Xtr_raw[:100].astype(np.int64);z1s=s0@W1q+b1i;a1s=np.maximum(0,z1s)
     SHIFT1=0
     while a1s.max()>>SHIFT1>32767: SHIFT1+=1
     a1_=np.clip(a1s>>SHIFT1,0,32767)
@@ -88,9 +88,10 @@ def eval_seed(fp,qp,shifts):
     imgs=Xte_raw.astype(np.int64)
     q1=np.clip(np.maximum(0,imgs@W1q+b1i)>>S1,0,32767)
     q2=np.clip(np.maximum(0,q1@W2q+b2i)>>S2,0,32767)
-    pq=np.argmax(q2@W3q,axis=1)
+    b3i=np.round(b3*(255*S*S*S/(2**(S1+S2)))).astype(np.int64)   # output-layer bias at the scale of q2*W3q
+    pq=np.argmax(q2@W3q+b3i,axis=1)
     r={}
-    lm=[lane_max(imgs,W1q,b1i),lane_max(q1,W2q,b2i),lane_max(q2,W3q,None)]
+    lm=[lane_max(imgs,W1q,b1i),lane_max(q1,W2q,b2i),lane_max(q2,W3q,b3i)]
     r["lane_max"]=max(max(a,b) for a,b in lm); r["lane_pct"]=100.0*r["lane_max"]/LIM32
     for tag,n in (("500",500),("10k",len(yte))):
         r["facc_"+tag]=int((pf[:n]==yte[:n]).sum())

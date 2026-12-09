@@ -1,7 +1,8 @@
-# seed_sweep_fashion_cal.py — CALIBRATION EXPERIMENT: single-test-image
-# calibration (CANONICAL) vs training-set-100-image-max calibration (NEW).
+# seed_sweep_fashion_cal.py: CALIBRATION EXPERIMENT. The canonical method takes the shifts from the first 100
+# training images (CANONICAL); the alternative takes them from the first test image (ONE TEST IMAGE), as the
+# earlier releases of the artifact did. Both use the output-layer bias.
 # Read-only. CHECK: the canonical method at seed 42 reproduces the shipped fashion_* files exactly.
-# Question: does the Fashion loss range (0.05-2.41 points) narrow with the NEW method?
+# Question: how much does the Fashion-MNIST loss depend on the calibration images?
 import numpy as np, struct, time
 DATA='fashion_data'
 def read_images(path):
@@ -82,24 +83,25 @@ def evalq(fp,qp,shifts):
     imgs=Xte_raw.astype(np.int64)
     q1=np.clip(np.maximum(0,imgs@W1q+b1i)>>S1,0,32767)
     q2=np.clip(np.maximum(0,q1@W2q+b2i)>>S2,0,32767)
-    pq=np.argmax(q2@W3q,axis=1)
+    b3i=np.round(b3*(255*S*S*S/(2**(S1+S2)))).astype(np.int64)   # output-layer bias at the scale of q2*W3q
+    pq=np.argmax(q2@W3q+b3i,axis=1)
     n=len(yte)
-    lm=max(max(a,b) for a,b in (lane_max(imgs,W1q,b1i),lane_max(q1,W2q,b2i),lane_max(q2,W3q,None)))
+    lm=max(max(a,b) for a,b in (lane_max(imgs,W1q,b1i),lane_max(q1,W2q,b2i),lane_max(q2,W3q,b3i)))
     print(f"    max |lane partial sum|+|bias| over 10k images {lm} ({100.0*lm/LIM32:.2f}% of 2^31-1, {'no lane reaches the clamp' if lm<=LIM32 else 'A LANE REACHES THE CLAMP'})", flush=True)
     return (int((pf==yte).sum()), int((pq==yte).sum()), int((pq==pf).sum()),
             int((pf[:500]==yte[:500]).sum()), int((pq[:500]==yte[:500]).sum()), int((pq[:500]==pf[:500]).sum()))
 
 seeds=[42,7,123,2024,31337]
-print("seed | CANONICAL SH/loss(points,10k) | NEW SH/loss | agree10k C->N")
+print("seed | CANONICAL SH/loss(points,10k) | ONE TEST IMAGE SH/loss | agree10k C->T")
 rowsK=[];rowsY=[]
 for sd in seeds:
     t0=time.time()
     fp=train(sd)
-    # CANONICAL: a single TEST image (Xte_raw[0]) — train_deep_fashion verbatim
-    qpK,shK=quantize(fp, Xte_raw[0].astype(np.int64)[None,:])
+    # CANONICAL: the first 100 images of the TRAINING set (via the max activation), train_deep_fashion verbatim
+    qpK,shK=quantize(fp, Xtr_raw[:100].astype(np.int64))
     fK=evalq(fp,qpK,shK)
-    # NEW: the first 100 images of the TRAINING set (via the max activation)
-    qpY,shY=quantize(fp, Xtr_raw[:100].astype(np.int64))
+    # ONE TEST IMAGE: the first image of the TEST set (the method of the earlier releases)
+    qpY,shY=quantize(fp, Xte_raw[0].astype(np.int64)[None,:])
     fY=evalq(fp,qpY,shY)
     kK=(fK[0]-fK[1])/100.0; kY=(fY[0]-fY[1])/100.0
     rowsK.append((sd,shK[1],shK[2],fK)); rowsY.append((sd,shY[1],shY[2],fY))
@@ -111,5 +113,5 @@ for sd in seeds:
 lossK=np.array([ (r[3][0]-r[3][1])/100.0 for r in rowsK])
 lossY=np.array([ (r[3][0]-r[3][1])/100.0 for r in rowsY])
 print(f"\nLOSS (10k, points): CANONICAL range [{lossK.min():.2f},{lossK.max():.2f}] mean {lossK.mean():.2f}±{lossK.std():.2f}")
-print(f"                    NEW       range [{lossY.min():.2f},{lossY.max():.2f}] mean {lossY.mean():.2f}±{lossY.std():.2f}")
-print("(The NEW method calibrates from TRAINING data -> the test leakage is also removed.)")
+print(f"                    ONE TEST IMAGE range [{lossY.min():.2f},{lossY.max():.2f}] mean {lossY.mean():.2f}±{lossY.std():.2f}")
+print("(The canonical method calibrates from TRAINING data, so no test image takes part in it.)")

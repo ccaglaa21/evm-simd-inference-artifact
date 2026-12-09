@@ -8,6 +8,7 @@ W2=np.array([int(x) for x in open('deep_W2.txt').read().split()],dtype=np.int64)
 W3=np.array([int(x) for x in open('deep_W3.txt').read().split()],dtype=np.int64).reshape(H2,10)
 b1=np.array([int(x) for x in open('deep_b1.txt').read().split()],dtype=np.int64)
 b2=np.array([int(x) for x in open('deep_b2.txt').read().split()],dtype=np.int64)
+b3=np.array([int(x) for x in open('deep_b3.txt').read().split()],dtype=np.int64)   # output-layer bias, as in the contracts
 print(f"meta: S={S} SHIFT1={S1} SHIFT2={S2} H1={H1} H2={H2}")
 print(f"W1{W1.shape} W2{W2.shape} W3{W3.shape}  max|W| per layer: {np.abs(W1).max()},{np.abs(W2).max()},{np.abs(W3).max()}")
 
@@ -26,7 +27,7 @@ print(f"mnist_batch: tokens consumed={p}, in file={len(toks)} (should be equal/c
 def infer(A,B,C):
     z1=imgs@A+b1; h1=np.clip(np.maximum(0,z1)>>S1,0,32767)
     z2=h1@B+b2;   h2=np.clip(np.maximum(0,z2)>>S2,0,32767)
-    z3=h2@C
+    z3=h2@C+b3
     return np.argmax(z3,axis=1)
 
 # --- CHECK: int16 -> reproduce the EVM's 98% + compare with deep_ref ---

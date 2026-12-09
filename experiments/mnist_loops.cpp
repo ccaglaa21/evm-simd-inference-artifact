@@ -6,7 +6,7 @@
 // contracts here keep the loop structure of the row-level contract of mnist_rowmacc (batch loop, loop per
 // neuron) but unroll the groups of one neuron inside the loop body, which is the natural way to write a
 // deployable contract without a row-level instruction. They are compared, per image and without memory,
-// with the row-level contract (marginal 220,548) and with the per-group loops (Path B 2,158,766,
+// with the row-level contract (marginal 220,748) and with the per-group loops (Path B 2,158,766,
 // byte-extraction scalar 20,038,957).
 //   B2  fixed-width XMACC, memory map and looped segment loader of mnist_rowmacc, 98/16/8 groups per neuron
 //   S2  Path S lanes (layer 1: 8 x 32-bit, window 32; layers 2-3: 7 x 36-bit, window 4), memory map and
@@ -76,9 +76,10 @@ int main() {
     { std::ifstream f("deep_W1.txt"); for (auto& x : W1) f >> x; }
     { std::ifstream f("deep_W2.txt"); for (auto& x : W2) f >> x; }
     { std::ifstream f("deep_W3.txt"); for (auto& x : W3) f >> x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
     { std::ifstream f("deep_b1.txt"); for (auto& x : b1) f >> x; }
     { std::ifstream f("deep_b2.txt"); for (auto& x : b2) f >> x; }
+    { std::ifstream f("deep_b3.txt"); for (auto& x : b3) f >> x; }
     std::ifstream bf("mnist_batch.txt"); int Nb, wsc; bf >> Nb >> wsc;
     const int N_RUN = std::min(Nb, 500);
     std::vector<std::vector<int>> imgs(N_RUN, std::vector<int>(I));
@@ -88,13 +89,13 @@ int main() {
         std::vector<int>& g = imgs[im];
         std::vector<int> h1r(H1); for (int n = 0; n < H1; ++n) { long long s = b1[n]; for (int i = 0; i < I; ++i) s += (long long)g[i] * W1[i * H1 + n]; h1r[n] = rss(s, SHIFT1); }
         std::vector<int> h2r(H2); for (int n = 0; n < H2; ++n) { long long s = b2[n]; for (int i = 0; i < H1; ++i) s += (long long)h1r[i] * W2[i * H2 + n]; h2r[n] = rss(s, SHIFT2); }
-        std::vector<long long> sc(10); for (int c = 0; c < 10; ++c) { long long s = 0; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
+        std::vector<long long> sc(10); for (int c = 0; c < 10; ++c) { long long s = b3[c]; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
         return (int)(std::max_element(sc.begin(), sc.end()) - sc.begin());
     };
     const uint8_t xgtcfg = (1 << 5) | 2;
 
     // ======================= B2: fixed-width XMACC, loop per neuron, unrolled groups =======================
-    const int INP = 0, W1M = 10000, B1M = 420000, H1OUT = 430000, W2M = 440000, B2M = 480000, H2OUT = 490000, W3M = 495000, SCO = 500000;
+    const int INP = 0, W1M = 10000, B1M = 420000, H1OUT = 430000, W2M = 440000, B2M = 480000, H2OUT = 490000, W3M = 495000, B3M = 498000, SCO = 500000;
     const int SACC = 900100, NCNT = 901000, GCNT = 901100, MAXV = 900200, MAXI = 900232, CNT2 = 900264, NIMG = 901232, ICNT = 901264, PREDS = 901296;
     std::vector<Word> BSLOT; std::vector<int> BADDR;
     for (int n = 0; n < H1; ++n) for (int gw = 0; gw < I / 8; ++gw) { int v[8]; for (int l = 0; l < 8; ++l) v[l] = W1[(gw * 8 + l) * H1 + n]; BSLOT.push_back(word_lanes16(v, 8)); BADDR.push_back(W1M + (n * (I / 8) + gw) * 32); }
@@ -102,6 +103,7 @@ int main() {
     for (int n = 0; n < H2; ++n) for (int gw = 0; gw < H1 / 8; ++gw) { int v[8]; for (int l = 0; l < 8; ++l) v[l] = W2[(gw * 8 + l) * H2 + n]; BSLOT.push_back(word_lanes16(v, 8)); BADDR.push_back(W2M + (n * (H1 / 8) + gw) * 32); }
     for (int n = 0; n < H2; ++n) { BSLOT.push_back(word_lane32(b2[n])); BADDR.push_back(B2M + n * 32); }
     for (int c = 0; c < 10; ++c) for (int gw = 0; gw < H2 / 8; ++gw) { int v[8]; for (int l = 0; l < 8; ++l) v[l] = W3[(gw * 8 + l) * 10 + c]; BSLOT.push_back(word_lanes16(v, 8)); BADDR.push_back(W3M + (c * (H2 / 8) + gw) * 32); }
+    for (int c = 0; c < 10; ++c) { BSLOT.push_back(word_lane32(b3[c])); BADDR.push_back(B3M + c * 32); }       // output-layer bias
     const int bslots = (int)BSLOT.size();
     Gen gb;
     emitLoopLoader(gb, segments(BADDR), GCNT);
@@ -134,7 +136,7 @@ int main() {
     layerB2(H2, H1 / 8, H1OUT, W2M, B2M, H2OUT, SHIFT2);
     {   // layer 3: 10 classes, loop per class, 8 groups unrolled, signed score words
         Gen::Loop L = gb.loopHead(NCNT, 10);
-        gb.CNTx(NCNT, (H2 / 8) * 32, W3M); gb.P1(0);                                          // [wbase, acc = 0]
+        gb.CNTx(NCNT, (H2 / 8) * 32, W3M); gb.CNTx(NCNT, 32, B3M); gb.MLOAD();                // [wbase, acc = output-layer bias]
         for (int g = 0; g < H2 / 8; ++g) { gb.PUSH(H2OUT + g * 32); gb.MLOAD(); gb.DUP(3); if (g) { gb.PUSH(g * 32); gb.ADD(); } gb.MLOAD(); gb.B(0xCB); }
         gb.B(0xCD); gb.SWAP(1); gb.POP(); gb.P1(3); gb.B(0x0B);                               // XSUM32, SIGNEXTEND(3)
         gb.CNTx(NCNT, 32, SCO); gb.MSTORE();
@@ -164,8 +166,8 @@ int main() {
     // ======================= S2: packed-multiplication scalar, loop per neuron, unrolled groups =======================
     const int OFF = 32768;
     const int L1 = 8, LW1 = 32, G1 = I / L1, L2 = 7, LW2 = 36, G2 = (H1 + L2 - 1) / L2, L3 = 7, G3 = (H2 + L3 - 1) / L3, WIN1 = 32, WIN2 = 4;
-    const int XIN = 0, W1S = XIN + G1 * 32, B1S = W1S + H1 * G1 * 32, W2S = B1S + H1 * 32, B2S = W2S + H2 * G2 * 32, W3S = B2S + H2 * 32;
-    const int X2 = W3S + 10 * G3 * 32, X3 = X2 + G2 * 32, CORR = X3 + G3 * 32, SCOS = CORR + 3 * 32, SMAXV = SCOS + 10 * 32, SMAXI = SMAXV + 32;
+    const int XIN = 0, W1S = XIN + G1 * 32, B1S = W1S + H1 * G1 * 32, W2S = B1S + H1 * 32, B2S = W2S + H2 * G2 * 32, W3S = B2S + H2 * 32, B3S = W3S + 10 * G3 * 32;
+    const int X2 = B3S + 10 * 32, X3 = X2 + G2 * 32, CORR = X3 + G3 * 32, SCOS = CORR + 3 * 32, SMAXV = SCOS + 10 * 32, SMAXI = SMAXV + 32;
     const int SCNT = SMAXI + 32, SGCNT = SCNT + 32, SNIMG = SGCNT + 32, SICNT = SNIMG + 32, SCNT2 = SICNT + 32, SPREDS = SCNT2 + 32;
     std::vector<Word> SSLOT; std::vector<int> SADDR;
     for (int n = 0; n < H1; ++n) for (int g = 0; g < G1; ++g) { Word w{}; for (int k = 0; k < L1; ++k) or_bits(w, LW1 * k, (uint64_t)(W1[(g * L1 + k) * H1 + n] + OFF), LW1); SSLOT.push_back(w); SADDR.push_back(W1S + (n * G1 + g) * 32); }
@@ -173,6 +175,7 @@ int main() {
     for (int n = 0; n < H2; ++n) for (int g = 0; g < G2; ++g) { Word w{}; for (int k = 0; k < L2; ++k) { int i = g * L2 + k; if (i < H1) or_bits(w, LW2 * k, (uint64_t)(W2[i * H2 + n] + OFF), LW2); } SSLOT.push_back(w); SADDR.push_back(W2S + (n * G2 + g) * 32); }
     for (int n = 0; n < H2; ++n) { SSLOT.push_back(word_i256(b2[n])); SADDR.push_back(B2S + n * 32); }
     for (int c = 0; c < 10; ++c) for (int g = 0; g < G3; ++g) { Word w{}; for (int k = 0; k < L3; ++k) { int i = g * L3 + k; if (i < H2) or_bits(w, LW2 * k, (uint64_t)(W3[i * 10 + c] + OFF), LW2); } SSLOT.push_back(w); SADDR.push_back(W3S + (c * G3 + g) * 32); }
+    for (int c = 0; c < 10; ++c) { SSLOT.push_back(word_i256(b3[c])); SADDR.push_back(B3S + c * 32); }           // output-layer bias
     const int sslots = (int)SSLOT.size();
     Word ONES8{}; for (int k = 0; k < L1; ++k) or_bits(ONES8, LW1 * k, 1, LW1);
     Word ONES7{}; for (int k = 0; k < L2; ++k) or_bits(ONES7, LW2 * k, 1, LW2);
@@ -226,7 +229,7 @@ int main() {
     emitCorrection(X2, G2, ONES7, 216, true, CORR + 32);
     layerS2(H2, W2S, G2, X2, G2, WIN2, 216, true, CORR + 32, B2S, SHIFT2, X3, L3);
     emitCorrection(X3, G3, ONES7, 216, true, CORR + 64);
-    layerS2(10, W3S, G3, X3, G3, WIN2, 216, true, CORR + 64, -1, -1, SCOS, 0);
+    layerS2(10, W3S, G3, X3, G3, WIN2, 216, true, CORR + 64, B3S, -1, SCOS, 0);
     // argmax: branchless, signed, first maximum wins (same idiom as the unrolled Path S)
     gs.PUSH(SCOS); gs.MLOAD(); gs.PUSH(SMAXV); gs.MSTORE(); gs.P1(0); gs.PUSH(SMAXI); gs.MSTORE();
     for (int c = 1; c < 10; ++c) {
@@ -322,10 +325,10 @@ int main() {
     }
     printf("\n================ LOOP PER NEURON, UNROLLED INNER BODY ================\n");
     printf("  marginal cost per image: B2 (fixed-width XMACC) %lld | S2 (packed scalar) %lld\n", mB, mS);
-    printf("  anchors (marginal, per-group loops): Path B 2,158,766 | byte-extraction scalar 20,038,957 | row-level Path N 220,548\n");
-    printf("  anchors (unrolled, single image, incl. loader): Path B 612,633 | Path S 438,926 | Path N 305,395\n");
+    printf("  anchors (marginal, per-group loops): Path B 2,158,766 | byte-extraction scalar 20,038,957 | row-level Path N 220,748\n");
+    printf("  anchors (unrolled, single image, incl. loader): Path B 612,633 | Path S 438,926 | Path N 305,515\n");
     printf("  RATIOS: S2/B2 = %.2fx | B2/N = %.2fx | S2/N = %.2fx | per-group B / B2 = %.2fx | byte-extraction scalar / S2 = %.2fx\n",
-           (double)mS / mB, (double)mB / 220548.0, (double)mS / 220548.0, 2158766.0 / mB, 20038957.0 / mS);
+           (double)mS / mB, (double)mB / 220748.0, (double)mS / 220748.0, 2158766.0 / mB, 20038957.0 / mS);
     printf("  single image: B2 cold %lld, warm %lld | S2 cold %lld, warm %lld | code B2 %zu B, S2 %zu B\n", coldB1, warmB1, coldS1, warmS1, codeB.size(), codeS.size());
     if (fail) printf("\n*** AT LEAST ONE CHECK FAILED -> numbers are UNRELIABLE, do NOT record ***\n");
     else printf("\n*** ALL CHECKS PASSED -> numbers are valid ***\n");

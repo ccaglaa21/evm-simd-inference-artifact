@@ -68,9 +68,10 @@ int main() {
     { std::ifstream f("deep_W1.txt"); for (auto& x : W1) f >> x; }
     { std::ifstream f("deep_W2.txt"); for (auto& x : W2) f >> x; }
     { std::ifstream f("deep_W3.txt"); for (auto& x : W3) f >> x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
     { std::ifstream f("deep_b1.txt"); for (auto& x : b1) f >> x; }
     { std::ifstream f("deep_b2.txt"); for (auto& x : b2) f >> x; }
+    { std::ifstream f("deep_b3.txt"); for (auto& x : b3) f >> x; }
     std::ifstream bf("mnist_batch.txt"); int Nb, wsc; bf >> Nb >> wsc;
     const int N_RUN = std::min(Nb, 500);
     std::vector<std::vector<int>> imgs(N_RUN, std::vector<int>(I));
@@ -80,14 +81,14 @@ int main() {
         std::vector<int>& g = imgs[im];
         std::vector<int> h1r(H1); for (int n = 0; n < H1; ++n) { long long s = b1[n]; for (int i = 0; i < I; ++i) s += (long long)g[i] * W1[i * H1 + n]; h1r[n] = rss(s, SHIFT1); }
         std::vector<int> h2r(H2); for (int n = 0; n < H2; ++n) { long long s = b2[n]; for (int i = 0; i < H1; ++i) s += (long long)h1r[i] * W2[i * H2 + n]; h2r[n] = rss(s, SHIFT2); }
-        sc.assign(10, 0); for (int c = 0; c < 10; ++c) { long long s = 0; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
+        sc.assign(10, 0); for (int c = 0; c < 10; ++c) { long long s = b3[c]; for (int i = 0; i < H2; ++i) s += (long long)h2r[i] * W3[i * 10 + c]; sc[c] = s; }
         return (int)(std::max_element(sc.begin(), sc.end()) - sc.begin());
     };
     auto cppPred = [&](int im) -> int { std::vector<long long> sc; return cppScores(im, sc); };
 
     // memory map: identical to the Path B programs
     const int INP = 0, W1M = 10000, B1M = 420000, H1OUT = 430000, W2M = 440000, B2M = 480000, H2OUT = 490000;
-    const int W3M = 495000, SCO = 500000;
+    const int W3M = 495000, B3M = 498000, SCO = 500000;       // B3M: output-layer bias, one 32-bit value per word
     const int ACC = 900000, SACC = 900100, NCNT = 901000, GCNT = 901100;
     const int MAXV = 900200, MAXI = 900232, CNT2 = 900264;
     const int NIMG = 901232, ICNT = 901264, PREDS = 901296;
@@ -99,11 +100,12 @@ int main() {
     for (int n = 0; n < H2; ++n) for (int gw = 0; gw < H1 / 8; ++gw) { std::vector<uint8_t> w(32, 0); for (int l = 0; l < 8; ++l) put16(w, l, W2[(gw * 8 + l) * H2 + n]); WLOAD.push_back({w, W2M + (n * (H1 / 8) + gw) * 32}); }
     for (int n = 0; n < H2; ++n) { std::vector<uint8_t> w(32, 0); put32(w, 0, b2[n]); WLOAD.push_back({w, B2M + n * 32}); }
     for (int c = 0; c < 10; ++c) for (int gw = 0; gw < H2 / 8; ++gw) { std::vector<uint8_t> w(32, 0); for (int l = 0; l < 8; ++l) put16(w, l, W3[(gw * 8 + l) * 10 + c]); WLOAD.push_back({w, W3M + (c * (H2 / 8) + gw) * 32}); }
+    for (int c = 0; c < 10; ++c) { std::vector<uint8_t> w(32, 0); put32(w, 0, b3[c]); WLOAD.push_back({w, B3M + c * 32}); }
     const int matWords = (int)WLOAD.size();
     struct Seg { int s0, cnt, base; };
     std::vector<Seg> segs;
     for (int sl = 0; sl < matWords; ++sl) { if (segs.empty() || WLOAD[sl].second != WLOAD[sl - 1].second + 32) segs.push_back({sl, 1, WLOAD[sl].second}); else segs.back().cnt++; }
-    if (segs.size() != 5) { printf("*** layout is not contiguous, stop ***\n"); return 1; }
+    if (segs.size() != 6) { printf("*** layout is not contiguous, stop ***\n"); return 1; }
     const long long MACS = (long long)I * H1 + (long long)H1 * H2 + (long long)H2 * 10;
 
     // ================= N-unrolled (straight-line, static prediction) =================
@@ -131,7 +133,8 @@ int main() {
     const long long g_l1 = k.g;
     unrolled_layer(H2, H1 / 8, H1OUT, W2M, B2M, H2OUT, SHIFT2);
     for (int c = 0; c < 10; ++c) {
-        k.P1(0); k.PUSH(H2OUT); k.PUSH(W3M + c * (H2 / 8) * 32); k.PUSH(H2 / 8); k.XN(H2 / 8);
+        k.PUSH(B3M + c * 32); k.op(0x51); k.mem(B3M + c * 32 + 32);                 // [acc] = output-layer bias
+        k.PUSH(H2OUT); k.PUSH(W3M + c * (H2 / 8) * 32); k.PUSH(H2 / 8); k.XN(H2 / 8);
         k.op(0xCD); k.P1(3); k.op(0x0B);                                           // XSUM32, SIGNEXTEND(3)
         k.PUSH(SCO + c * 32); k.op(0x52); k.mem(SCO + c * 32 + 32);
     }
@@ -199,7 +202,8 @@ int main() {
         P1(0); PUSH(NCNT); B_(0x52);
         int co = (int)code.size(); B_(0x5B);
         PUSH(NCNT); B_(0x51); P1(10); B_(0x11); B_(0x15); P3(0); int co_ph = (int)code.size() - 3; B_(0x57);
-        P1(0); PUSH(H2OUT); PUSH(NCNT); B_(0x51); PUSH((H2 / 8) * 32); B_(0x02); PUSH(W3M); B_(0x01); PUSH(H2 / 8); B_(0xE6);
+        PUSH(NCNT); B_(0x51); P1(32); B_(0x02); PUSH(B3M); B_(0x01); B_(0x51);                 // [acc] = output-layer bias
+        PUSH(H2OUT); PUSH(NCNT); B_(0x51); PUSH((H2 / 8) * 32); B_(0x02); PUSH(W3M); B_(0x01); PUSH(H2 / 8); B_(0xE6);
         B_(0xCD);
         PUSH(NCNT); B_(0x51); P1(32); B_(0x02); PUSH(SCO); B_(0x01); B_(0x52);
         PUSH(NCNT); B_(0x51); P1(1); B_(0x01); PUSH(NCNT); B_(0x52);

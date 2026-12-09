@@ -1,7 +1,9 @@
 # seedchk_write.py — SPOT-CHECK 1/2: retrains Fashion seed-31337 (deterministic),
 # writes the weights with the seedchk_* prefix (fashion_* UNTOUCHED). Also writes the first 100 test
 # images + int16-simulation predictions; 2/2 runs them in the C++ EVM and compares.
-# Reason for the choice: seed-31337 chose BOTH SHIFTs differently from the canonical (7/12) -> the most demanding case.
+# Reason for the choice: another seed and another second shift than the canonical Fashion-MNIST model (8/13 against 8/12).
+# The shifts come from the first 100 training images and the output-layer bias is part of the integer model,
+# as in train_deep_fashion.py.
 import numpy as np, struct
 DATA='fashion_data'
 def read_images(path):
@@ -42,7 +44,7 @@ for e in range(25):
 S=4096
 W1q=np.round(W1*S).astype(np.int64);W2q=np.round(W2*S).astype(np.int64);W3q=np.round(W3*S).astype(np.int64)
 b1i=np.round(b1*255*S).astype(np.int64)
-s0=Xte_raw[0].astype(np.int64);z1s=s0@W1q+b1i;a1s=np.maximum(0,z1s)
+s0=Xtr_raw[:100].astype(np.int64);z1s=s0@W1q+b1i;a1s=np.maximum(0,z1s)
 SHIFT1=0
 while a1s.max()>>SHIFT1>32767: SHIFT1+=1
 a1_=np.clip(a1s>>SHIFT1,0,32767)
@@ -51,7 +53,8 @@ b2i=np.round(b2*(255*S*S/(2**SHIFT1))).astype(np.int64)
 z2s=a1_@W2q+b2i;a2s=np.maximum(0,z2s)
 SHIFT2=0
 while a2s.max()>>SHIFT2>32767: SHIFT2+=1
-assert (SHIFT1,SHIFT2)==(7,12), f"the sweep gave 7/12, got {SHIFT1}/{SHIFT2} — STOP, report"
+assert (SHIFT1,SHIFT2)==(8,13), f"the sweep gave 8/13, got {SHIFT1}/{SHIFT2}: STOP, report"
+b3i=np.round(b3*(255*S*S*S/(2**(SHIFT1+SHIFT2)))).astype(np.int64)   # output-layer bias at the scale of a2*W3q
 print(f"SHIFT={SHIFT1}/{SHIFT2} (consistent with the sweep)")
 
 np.savetxt('seedchk_W1.txt',W1q.flatten(),fmt='%d')
@@ -59,6 +62,7 @@ np.savetxt('seedchk_W2.txt',W2q.flatten(),fmt='%d')
 np.savetxt('seedchk_W3.txt',W3q.flatten(),fmt='%d')
 np.savetxt('seedchk_b1.txt',b1i,fmt='%d')
 np.savetxt('seedchk_b2.txt',b2i,fmt='%d')
+np.savetxt('seedchk_b3.txt',b3i,fmt='%d')
 with open('seedchk_meta.txt','w') as f: f.write(f"{S} {SHIFT1} {SHIFT2} {H1} {H2}\n")
 N=100
 with open('seedchk_imgs.txt','w') as f:
@@ -67,7 +71,7 @@ with open('seedchk_imgs.txt','w') as f:
         img=Xte_raw[n].astype(np.int64)
         a1=np.clip(np.maximum(0,img@W1q+b1i)>>SHIFT1,0,32767)
         a2=np.clip(np.maximum(0,a1@W2q+b2i)>>SHIFT2,0,32767)
-        pq=int(np.argmax(a2@W3q))
+        pq=int(np.argmax(a2@W3q+b3i))
         f.write(f"{int(yte[n])} {pq}\n")
         f.write(" ".join(map(str,img.tolist()))+"\n")
-print(f"Written: seedchk_W1/W2/W3, seedchk_b1/b2, seedchk_meta, seedchk_imgs ({N} images + int16 predictions)")
+print(f"Written: seedchk_W1/W2/W3, seedchk_b1/b2/b3, seedchk_meta, seedchk_imgs ({N} images + int16 predictions)")

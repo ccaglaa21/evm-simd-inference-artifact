@@ -3,7 +3,7 @@
 # saturation counts, on the 500 canonical images of each dataset.
 #
 # The integer pipeline of the contracts is  z1 = x W1q + b1i,  a1 = clip(relu(z1) >> SHIFT1),
-# z2 = a1 W2q + b2i,  a2 = clip(relu(z2) >> SHIFT2),  z3 = a2 W3q,  with x in 0..255 and
+# z2 = a1 W2q + b2i,  a2 = clip(relu(z2) >> SHIFT2),  z3 = a2 W3q + b3i,  with x in 0..255 and
 # W*q = round(W * S).  Since a1 ~ a1_float * 255 S / 2^SHIFT1 and W2q ~ W2 * S, the product
 # a1 W2q carries the scale 255 S^2 / 2^SHIFT1, so the bias of layer 2 must carry the same scale:
 #     b2i (consistent) = round(b2 * 255 S^2 / 2^SHIFT1).
@@ -30,7 +30,7 @@ def analyse(prefix, batchfile, reffile, label):
     S, SH1, SH2, H1, H2 = read_ints(prefix + "_meta.txt")[:5]
     I = 784
     W1 = read_ints(prefix + "_W1.txt"); W2 = read_ints(prefix + "_W2.txt"); W3 = read_ints(prefix + "_W3.txt")
-    b1 = read_ints(prefix + "_b1.txt"); b2 = read_ints(prefix + "_b2.txt")
+    b1 = read_ints(prefix + "_b1.txt"); b2 = read_ints(prefix + "_b2.txt"); b3 = read_ints(prefix + "_b3.txt")
     toks = open(batchfile).read().split()
     p = 0; Nb = int(toks[p]); p += 2
     imgs = []
@@ -56,7 +56,7 @@ def analyse(prefix, batchfile, reffile, label):
                 a1 = np.minimum(np.maximum(z1, 0) >> SH1, 32767)
                 z2 = a1 @ np.array(W2, dtype=np.int64).reshape(H1, H2) + np.array(b2v, dtype=np.int64)
                 a2 = np.minimum(np.maximum(z2, 0) >> SH2, 32767)
-                z3 = a2 @ np.array(W3, dtype=np.int64).reshape(H2, 10)
+                z3 = a2 @ np.array(W3, dtype=np.int64).reshape(H2, 10) + np.array(b3, dtype=np.int64)
                 pred = int(np.argmax(z3)); sat1 += int(np.sum((np.maximum(z1, 0) >> SH1) > 32767)); sat2 += int(np.sum((np.maximum(z2, 0) >> SH2) > 32767))
                 zero1 += int(np.sum(a1 == 0)); zero2 += int(np.sum(a2 == 0)); z2mag.append(int(np.median(np.abs(z2))))
             else:
@@ -64,7 +64,7 @@ def analyse(prefix, batchfile, reffile, label):
                 a1 = [min(max(v, 0) >> SH1, 32767) for v in z1]
                 z2 = [b2v[n] + sum(a1[i] * W2[i * H2 + n] for i in range(H1)) for n in range(H2)]
                 a2 = [min(max(v, 0) >> SH2, 32767) for v in z2]
-                z3 = [sum(a2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
+                z3 = [b3[c] + sum(a2[i] * W3[i * 10 + c] for i in range(H2)) for c in range(10)]
                 pred = max(range(10), key=lambda c: (z3[c], -c)); sat1 += sum(1 for v in z1 if (max(v, 0) >> SH1) > 32767); sat2 += sum(1 for v in z2 if (max(v, 0) >> SH2) > 32767)
                 zero1 += sum(1 for v in a1 if v == 0); zero2 += sum(1 for v in a2 if v == 0); z2mag.append(sorted(abs(v) for v in z2)[H2 // 2])
             match += (pred == pfloat[k]); acc += (pred == labels[k])

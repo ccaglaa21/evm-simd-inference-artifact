@@ -27,7 +27,8 @@ int main(){
     { std::ifstream f("deep_W1.txt"); for(auto&x:W1) f>>x; }
     { std::ifstream f("deep_W2.txt"); for(auto&x:W2) f>>x; }
     { std::ifstream f("deep_W3.txt"); for(auto&x:W3) f>>x; }
-    std::vector<long long> b1(H1), b2(H2);
+    std::vector<long long> b1(H1), b2(H2), b3(10);
+    { std::ifstream f("deep_b3.txt"); for(auto&x:b3) f>>x; }
     { std::ifstream f("deep_b1.txt"); for(auto&x:b1) f>>x; }
     { std::ifstream f("deep_b2.txt"); for(auto&x:b2) f>>x; }
     // read ALL images (500)
@@ -53,7 +54,7 @@ int main(){
     std::vector<int> h2_ref(H2);
     for(int n=0;n<H2;++n){ long long s=b2[n]; for(int i=0;i<H1;++i) s+=(long long)h1_ref[i]*W2[i*H2+n]; h2_ref[n]=rss(s,SHIFT2); }
     std::vector<long long> score_ref(10);
-    for(int c=0;c<10;++c){ long long s=0; for(int i=0;i<H2;++i) s+=(long long)h2_ref[i]*W3[i*10+c]; score_ref[c]=s; } // bias=0, no ReLU
+    for(int c=0;c<10;++c){ long long s=b3[c]; for(int i=0;i<H2;++i) s+=(long long)h2_ref[i]*W3[i*10+c]; score_ref[c]=s; } // output-layer bias, no ReLU
     int pred_ref = std::max_element(score_ref.begin(),score_ref.end())-score_ref.begin();
 
     std::vector<uint8_t> code;
@@ -105,6 +106,7 @@ int main(){
     // MEMORY
     int INP=0, W1M=10000, B1M=420000, H1OUT=430000, W2M=440000, B2M=480000, H2OUT=490000;
     int W3M=495000;       // W3 (10 classes x 8 groups = 80 words) -> each class H2=64 inputs=8 groups
+    int B3M=498000;       // output-layer bias (10 words, int32 in lane 0)
     int SCO=500000;       // 10 scores (1 word each, int32 raw score in lane 0)
     int ACC=900000, SACC=900100, NCNT=901000, GCNT=901100;
 
@@ -120,20 +122,21 @@ int main(){
     // W3: output layer. 10 classes, each with H2=64 inputs (8 groups). Layout: class c, group g, 8 lanes.
     // W3[i*10+c]: i=input(0..63), c=class. The 8-wide group of a class: lane l -> input (gw*8+l), class c.
     for(int c=0;c<10;++c) for(int gw=0; gw<H2/8; ++gw){ std::vector<uint8_t> w(32,0); for(int l=0;l<8;++l) put16(w,l,W3[(gw*8+l)*10+c]); P32(w); PUSH(W3M+(c*(H2/8)+gw)*32); code.push_back(0x52); }
+    for(int c=0;c<10;++c){ std::vector<uint8_t> w(32,0); put32(w,0,b3[c]); P32(w); PUSH(B3M+c*32); code.push_back(0x52); }
 
     // LAYERS 1, 2
     emit_layer(H1, I/8, INP, W1M, B1M, H1OUT, ACC, SACC, NCNT, GCNT, SHIFT1);
     emit_layer(H2, H1/8, H1OUT, W2M, B2M, H2OUT, ACC, SACC, NCNT, GCNT, SHIFT2);
 
-    // OUTPUT LAYER: 10 classes, raw score (bias=0, no ReLU, no shift)
-    // For each class c: acc=0, 8 groups of XMACC (H2OUT input), XSUM32 -> raw score -> SCO+c*32 (lane 0)
+    // OUTPUT LAYER: 10 classes, raw score (output-layer bias, no ReLU, no shift)
+    // For each class c: acc=bias, 8 groups of XMACC (H2OUT input), XSUM32 -> raw score -> SCO+c*32 (lane 0)
     // Could be unrolled (10 is small), but done as a loop for consistency. NCNT=class counter.
     P1(0); PUSH(NCNT); code.push_back(0x52); // c=0
     int co_start=(int)code.size(); code.push_back(0x5B);
     PUSH(NCNT); code.push_back(0x51); P1(10); code.push_back(0x11); code.push_back(0x15); // c<10?
     P3(0); int co_ph=(int)code.size()-3; code.push_back(0x57);
-    // acc=0
-    P1(0); PUSH(ACC); code.push_back(0x52);
+    // acc = output-layer bias of class c
+    PUSH(NCNT); code.push_back(0x51); P1(32); code.push_back(0x02); PUSH(B3M); code.push_back(0x01); code.push_back(0x51); PUSH(ACC); code.push_back(0x52);
     P1(0); PUSH(GCNT); code.push_back(0x52);
     int ci_start=(int)code.size(); code.push_back(0x5B);
     PUSH(GCNT); code.push_back(0x51); PUSH(H2/8); code.push_back(0x11); code.push_back(0x15); // g<8?
@@ -203,7 +206,7 @@ int main(){
         std::vector<int> h2r(H2);
         for(int n=0;n<H2;++n){ long long s=b2[n]; for(int i=0;i<H1;++i) s+=(long long)h1r[i]*W2[i*H2+n]; h2r[n]=rss(s,SHIFT2); }
         std::vector<long long> scr(10);
-        for(int cc=0;cc<10;++cc){ long long s=0; for(int i=0;i<H2;++i) s+=(long long)h2r[i]*W3[i*10+cc]; scr[cc]=s; }
+        for(int cc=0;cc<10;++cc){ long long s=b3[cc]; for(int i=0;i<H2;++i) s+=(long long)h2r[i]*W3[i*10+cc]; scr[cc]=s; }
         int cpp_pred = std::max_element(scr.begin(),scr.end())-scr.begin();
 
         // calldata = image. IMPORTANT: P32 writes the word REVERSED (PUSH32 i=31..0).
